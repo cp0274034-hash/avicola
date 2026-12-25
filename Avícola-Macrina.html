@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#143628">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Granja Avícola La Macrina • Sistema Integral</title>
+<style>
+:root{--g:#143628;--gm:#1e4d3a;--gl:#e8f3ee;--gold:#d97706;--goldl:#fef3c7;--bg:#f1f5f3;--card:#ffffff;--txt:#1e293b;--mut:#64748b;--bdr:#cbd5e1;--red:#dc2626;--blue:#0284c7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--txt);padding-bottom:92px}
+body.no-nav{padding-bottom:24px}
+.hdr{background:linear-gradient(135deg,#143628,#1e4d3a);color:#fff;padding:12px 14px;border-bottom:3px solid var(--gold);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;box-shadow:0 3px 12px rgba(0,0,0,.22)}
+.hdr-l{display:flex;align-items:center;gap:10px}
+.logo{width:46px;height:46px;border-radius:50%;background:#fff;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.hdr h1{margin:0;font-size:14px;font-weight:900;letter-spacing:.4px;text-transform:uppercase}
+.hdr p{margin:2px 0 0;font-size:10px;color:#fcd34d;font-weight:700}
+.badge{font-size:10px;font-weight:800;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.15);display:flex;align-items:center;gap:5px;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px #4ade80}
+.dot.off{background:#f87171;box-shadow:none}
+.wrap{max-width:600px;margin:0 auto;padding:12px}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 3px 10px rgba(0,0,0,.05);border:1px solid #e2e8f0;animation:slideUp .25s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ctitle{font-size:13px;font-weight:900;color:var(--g);text-transform:uppercase;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid var(--gl);padding-bottom:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.kpi{background:var(--gl);border-left:4px solid var(--g);border-radius:10px;padding:10px}
+.kpi.gold{background:var(--goldl);border-left-color:var(--gold)}
+.kpi.blue{background:#e0f2fe;border-left-color:var(--blue)}
+.kpi.red{background:#fee2e2;border-left-color:var(--red)}
+.kpi small{display:block;font-size:10px;font-weight:800;color:var(--mut);text-transform:uppercase}
+.kpi strong{font-size:18px;font-weight:900;color:var(--g);display:block;margin-top:2px}
+.kpi span{font-size:11px;color:var(--txt);font-weight:600}
+.pbar{height:7px;background:#cbd5e1;border-radius:99px;overflow:hidden;margin-top:6px}
+.pfill{height:100%;background:linear-gradient(90deg,var(--g),#22c55e);transition:width .35s ease}
+label{display:block;font-size:11px;font-weight:800;color:var(--mut);margin-bottom:4px;text-transform:uppercase}
+input,select,textarea{width:100%;padding:11px;border:1.5px solid var(--bdr);border-radius:10px;font-size:15px;font-weight:700;color:var(--txt);background:#fff;margin-bottom:10px;transition:border-color .2s}
+input:focus,select:focus{outline:none;border-color:var(--g)}
+.qbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.qbtn{padding:10px 4px;border:1.5px solid var(--g);background:var(--gl);color:var(--g);border-radius:9px;font-weight:900;font-size:13px;cursor:pointer;transition:all .12s}
+.qbtn:active{transform:scale(.95);background:var(--g);color:#fff}
+.btn{width:100%;padding:13px;border:none;border-radius:11px;font-size:14px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:transform .12s,box-shadow .12s}
+.btn:active{transform:scale(.97)}
+.btn-g{background:linear-gradient(135deg,#143628,#1e4d3a);color:#fff;box-shadow:0 3px 8px rgba(20,54,40,.25)}
+.btn-gold{background:linear-gradient(135deg,#d97706,#b45309);color:#fff;box-shadow:0 3px 8px rgba(217,119,6,.25)}
+.btn-blue{background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;box-shadow:0 3px 8px rgba(2,132,199,.25)}
+.btn-wa{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;box-shadow:0 3px 8px rgba(22,163,74,.25)}
+.btn-out{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn-sm{padding:8px 10px;font-size:12px;border-radius:8px;width:auto}
+.btn-xl{padding:16px;font-size:16px;border-radius:12px}
+.prev{background:var(--gl);border:1.5px dashed var(--g);border-radius:10px;padding:9px 12px;display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--g);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{background:var(--gl);border:1.5px solid var(--g);padding:6px 10px;border-radius:8px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px;cursor:pointer}
+.chip:active{background:var(--g);color:#fff}
+.chip b{color:var(--red);cursor:pointer;font-size:14px}
+.ftabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px}
+.ftab{padding:7px 4px;border:1.5px solid var(--bdr);border-radius:8px;background:#f8fafc;font-size:11px;font-weight:800;color:var(--mut);cursor:pointer;text-align:center}
+.ftab.act{border-color:var(--g);background:var(--g);color:#fff}
+.item{border:1.5px solid #e2e8f0;border-radius:12px;padding:12px;margin-bottom:10px;background:#fff;transition:transform .15s}
+.item.st-asig{border-left:6px solid var(--gold);background:#fffbeb}
+.item.st-ruta{border-left:6px solid var(--blue);background:#f0f9ff}
+.item.st-ent{border-left:6px solid #16a34a;background:#f0fdf4}
+.item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.tag{font-size:10px;font-weight:900;padding:3px 8px;border-radius:99px;text-transform:uppercase;display:inline-block}
+.t-ok{background:#dcfce7;color:#166534}
+.t-ver{background:#fef3c7;color:#92400e}
+.t-cred{background:#fee2e2;color:#991b1b}
+.t-ab{background:#e0f2fe;color:#075985}
+.del{background:none;border:none;color:var(--red);font-size:16px;font-weight:900;cursor:pointer;padding:2px 6px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--g);border-top:3px solid var(--gold);display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 10px;z-index:60;box-shadow:0 -4px 14px rgba(0,0,0,.22)}
+.nbtn{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);border-radius:12px;color:#fff;padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.nbtn span.ico{font-size:20px;line-height:1}
+.nbtn span.lbl{font-size:11px;font-weight:900}
+.nbtn.act{background:var(--gold);border-color:#fff}
+.hide{display:none!important}
+.toast{position:fixed;top:72px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:800;z-index:95;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.bcv-bar{background:var(--goldl);border:1.5px solid var(--gold);border-radius:10px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.bcv-bar input{margin:0;width:110px;padding:6px 8px;font-size:14px;text-align:right}
+.pay-opts{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}
+.popt{padding:12px;border:2px solid var(--bdr);border-radius:10px;text-align:left;font-size:14px;font-weight:900;cursor:pointer;background:#fff}
+.popt.sel{border-color:var(--g);background:var(--gl);color:var(--g)}
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.88);z-index:100;display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto}
+.modal{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:440px;border:2px solid var(--gold);max-height:94vh;overflow-y:auto;animation:slideUp .2s ease}
+@media print{
+  body{background:#fff;padding:0}
+  .hdr,.nav,.no-print,.modal-bg,.toast{display:none!important}
+  #print-area{display:block!important}
+}
+#print-area{display:none}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-l">
+    <div class="logo" id="hdr-logo">
+      <svg viewBox="0 0 100 100" width="42" height="42">
+        <circle cx="50" cy="50" r="46" fill="#143628" stroke="#d97706" stroke-width="4"/>
+        <circle cx="50" cy="50" r="39" fill="#ffffff"/>
+        <path d="M36 62 C32 50, 38 35, 50 32 C54 24, 62 24, 60 32 C68 36, 70 48, 63 60 L66 68 L34 68 Z" fill="#143628"/>
+        <polygon points="60,31 69,34 60,37" fill="#d97706"/>
+        <path d="M47 26 Q50 18 53 25 Q56 19 58 26" fill="#dc2626"/>
+        <text x="50" y="81" font-size="10" font-weight="900" text-anchor="middle" fill="#143628">LA MACRINA</text>
+      </svg>
+    </div>
+    <div>
+      <h1>Granja Avícola La Macrina</h1>
+      <p id="rol-sub">El Merey de Amana • Maturín</p>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:6px">
+    <button type="button" id="btn-push" onclick="activarPush()" style="background:var(--gold);border:none;color:#fff;font-size:10px;font-weight:900;padding:6px 9px;border-radius:99px;cursor:pointer">🔔 Alertas</button>
+    <div class="badge"><span class="dot" id="net-dot"></span><span id="net-txt">En línea</span></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Guardado</div>
+
+<div id="pin-modal" class="modal-bg hide">
+  <div class="modal" style="text-align:center">
+    <div style="font-size:38px;margin-bottom:6px">👑</div>
+    <h2 style="margin:0 0 6px;color:var(--g);font-size:18px">ACCESO GERENCIA</h2>
+    <p style="margin:0 0 14px;font-size:12px;color:var(--mut)">Ingresa el PIN de seguridad</p>
+    <input type="password" id="pin-inp" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align:center;font-size:26px;letter-spacing:10px" onkeydown="if(event.key==='Enter')validarPin()">
+    <button type="button" class="btn btn-g btn-xl" onclick="validarPin()">🔓 Entrar</button>
+  </div>
+</div>
+
+<div id="log-modal" class="modal-bg hide">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h3 style="margin:0;color:var(--g);font-size:16px" id="lm-titulo">Entregar Pedido</h3>
+      <button type="button" onclick="cerrarModalLog()" style="background:none;border:none;font-size:22px;font-weight:900;color:var(--red);cursor:pointer">✕</button>
+    </div>
+    <div id="lm-info" style="background:var(--gl);padding:10px;border-radius:10px;font-size:13px;font-weight:800;margin-bottom:12px;color:var(--g)"></div>
+
+    <label style="font-size:12px;color:var(--txt)">1. ¿CUÁNTOS KILOS PESÓ EN EL CLIENTE?</label>
+    <input type="number" id="lm-kg" inputmode="decimal" placeholder="Ej. 42.50" step="0.01" oninput="calcModalLog()" style="font-size:24px;padding:14px;border:2px solid var(--g);text-align:center">
+
+    <div style="background:#0f172a;color:#fff;border-radius:12px;padding:12px;margin-bottom:12px;text-align:center">
+      <div style="font-size:11px;color:#94a3b8">TOTAL A COBRAR AL CLIENTE</div>
+      <div style="font-size:24px;font-weight:900;color:#fcd34d" id="lm-tot-usd">$ 0.00</div>
+      <div style="font-size:15px;font-weight:800;color:#4ade80" id="lm-tot-bs">Bs 0,00</div>
+    </div>
+
+    <label style="font-size:12px;color:var(--txt)">2. ¿CÓMO PAGÓ EL CLIENTE?</label>
+    <div class="pay-opts">
+      <div class="popt sel" id="opt-VERIFICAR" onclick="selPagoLog('VERIFICAR')">✅ Pagó Completo al Momento</div>
+      <div class="popt" id="opt-ABONADO" onclick="selPagoLog('ABONADO')">🔵 Dio un Abono (Pago Parcial)</div>
+      <div class="popt" id="opt-CREDITO" onclick="selPagoLog('CREDITO')">🔴 Quedó a Crédito (Confianza)</div>
+    </div>
+
+    <div id="lm-pago-extra">
+      <div id="lm-abono-box" class="hide" style="background:var(--goldl);padding:10px;border-radius:10px;margin-bottom:10px">
+        <div class="grid2">
+          <div>
+            <label>Moneda del Abono</label>
+            <select id="lm-abono-mon" onchange="calcAbonoLog()" style="margin:0">
+              <option value="USD">Dólares ($)</option>
+              <option value="BS">Bolívares (Bs)</option>
+            </select>
+          </div>
+          <div>
+            <label>Monto Recibido</label>
+            <input type="number" id="lm-pagado" inputmode="decimal" placeholder="0.00" step="0.01" oninput="calcAbonoLog()" style="margin:0">
+          </div>
+        </div>
+        <div id="lm-abono-conv" style="font-size:11px;font-weight:800;color:#92400e;margin-top:6px">Equivale a: $0.00 | Resta: $0.00</div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label>Forma de Pago</label>
+          <select id="lm-metodo">
+            <option value="Pago Móvil (Bs)">Pago Móvil</option>
+            <option value="Efectivo Divisas ($)">Dólares Efectivo</option>
+            <option value="Transferencia (Bs)">Transferencia</option>
+            <option value="Efectivo Bs">Bolívares Efectivo</option>
+          </select>
+        </div>
+        <div>
+          <label>Últimos dígitos Ref.</label>
+          <input type="text" id="lm-ref" placeholder="Ej. 4589">
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-wa btn-xl" onclick="confirmarEntregaLog()">✅ LISTO: GUARDAR Y AVISAR</button>
+  </div>
+</div>
+
+<div id="ticket-modal" class="modal-bg hide">
+  <div class="modal">
+    <div id="ticket-body"></div>
+    <button type="button" class="btn btn-out" style="margin-top:12px" onclick="document.getElementById('ticket-modal').classList.add('hide')">Cerrar Nota</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- ================= VISTA 1: PLANTA (CONTROL TOTAL) ================= -->
+  <div id="view-planta">
+    <div class="grid2" style="margin-bottom:10px">
+      <div class="kpi">
+        <small>Pollos Beneficiados Hoy</small>
+        <strong id="p-aves">0</strong>
+        <span id="p-am">AM: 0 | PM: 0</span>
+        <div class="pbar"><div class="pfill" id="p-bar" style="width:0%"></div></div>
+      </div>
+      <div class="kpi gold">
+        <small>Peso Interno Planta</small>
+        <strong id="p-kg">0.00 kg</strong>
+        <span id="p-prom">Prom: 0.00 kg/ave</span>
+      </div>
+    </div>
+
+    <div class="card" style="border:2px solid var(--gold)">
+      <div class="ctitle"><span>📦 Pedidos por Entregar a Logística</span><span id="p-ped-cnt" style="color:var(--gold)">0</span></div>
+      <p style="margin:0 0 8px;font-size:11px;color:var(--mut)">Entrega solo las <b>unidades y sacos/bolsas</b> al chofer. Él los pesa en el destino.</p>
+      <div id="p-lista-pedidos"><p style="text-align:center;color:var(--mut);font-size:12px">No hay pedidos pendientes de carga</p></div>
+    </div>
+
+    <div class="card">
+      <div class="ctitle"><span>⚖️ Contabilidad Pesaje Planta</span><span id="modo-lbl" style="color:var(--gold);font-size:11px">ROMANA 300KG</span></div>
+      <div class="grid2">
+        <div>
+          <label>Turno</label>
+          <select id="p-turno">
+            <option value="AM">Mañana (AM)</option>
+            <option value="PM">Tarde (PM)</option>
+          </select>
+        </div>
+        <div>
+          <label>Tipo de Pesaje</label>
+          <select id="p-bascula" onchange="cambiarBascula()">
+            <option value="Romana 300kg">Romana 300 kg (Lotes)</option>
+            <option value="Digital 50kg">Peso Digital 50 kg (1x1)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="box-romana">
+        <label>Selección Rápida de Aves</label>
+        <div class="qbtns">
+          <button type="button" class="qbtn" onclick="setAves(20)">20 aves</button>
+          <button type="button" class="qbtn" onclick="setAves(10)">10 aves</button>
+          <button type="button" class="qbtn" onclick="setAves(5)">5 aves</button>
+          <button type="button" class="qbtn" onclick="setAves(1)">1 ave</button>
+        </div>
+        <div class="grid2">
+          <div>
+            <label>Aves en tanda</label>
+            <input type="number" id="r-aves" value="20" min="1" oninput="calcPrev()">
+          </div>
+          <div>
+            <label>Tara Saco/Bolsa (kg)</label>
+            <input type="number" id="r-tara" value="0.20" step="0.01" min="0" oninput="calcPrev()">
+          </div>
+        </div>
+        <label>Peso Bruto en Romana (kg)</label>
+        <input type="number" id="r-bruto" inputmode="decimal" placeholder="Ej. 44.50" step="0.01" min="0" oninput="calcPrev()">
+        <div class="prev">
+          <span>Neto: <b id="prev-neto">0.00 kg</b></span>
+          <span>Prom: <b id="prev-prom">0.00 kg/ave</b></span>
+        </div>
+        <button type="button" class="btn btn-g" onclick="guardarTanda()">➕ Registrar Pesada en Romana</button>
+      </div>
+
+      <div id="box-digital" class="hide">
+        <div style="background:var(--goldl);padding:8px 10px;border-radius:8px;font-size:12px;font-weight:800;color:#92400e;margin-bottom:10px">
+          Modo Peso Digital 50kg • Pollo por Pollo (Tara 0.00 kg) • <span id="ind-cnt">Pollo #1</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-end">
+          <div style="flex:1">
+            <label>Peso del Pollo (kg)</label>
+            <input type="number" id="d-peso" inputmode="decimal" placeholder="Ej. 2.15" step="0.01" min="0" style="margin:0" onkeydown="if(event.key==='Enter')addPollo()">
+          </div>
+          <button type="button" class="btn btn-gold" style="width:auto;padding:12px 18px" onclick="addPollo()">+ Pollo</button>
+        </div>
+        <div id="ind-list" class="chips" style="margin-top:10px"></div>
+        <div class="prev" id="ind-res" style="display:none">
+          <span>Lote: <b id="ind-tot-a">0 aves</b></span>
+          <span>Total: <b id="ind-tot-k">0.00 kg</b></span>
+        </div>
+        <button type="button" class="btn btn-g" id="btn-cerrar-ind" style="display:none" onclick="cerrarIndividual()">✅ Cerrar Tanda Peso Digital</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ctitle"><span>📋 Tandas Pesadas Hoy</span><span id="t-count">0 tandas</span></div>
+      <div id="lista-tandas"><p style="text-align:center;color:var(--mut);font-size:12px">Sin pesadas registradas hoy</p></div>
+    </div>
+
+    <div class="card no-print">
+      <div class="ctitle"><span>🛠️ Nube Permanente & Respaldo (Admin)</span></div>
+      <label>URL Base de Datos Firebase (Opcional - Guardado Eterno)</label>
+      <div style="display:flex;gap:6px;margin-bottom:8px">
+        <input type="url" id="fb-url" placeholder="https://tu-proyecto.firebaseio.com" style="margin:0;font-size:12px">
+        <button type="button" class="btn btn-g btn-sm" onclick="guardarFirebaseUrl()">Guardar</button>
+      </div>
+      <div class="grid2">
+        <button type="button" class="btn btn-out btn-sm" style="width:100%" onclick="exportarRespaldo()">📤 Copiar Respaldo</button>
+        <button type="button" class="btn btn-out btn-sm" style="width:100%" onclick="importarRespaldo()">📥 Restaurar Datos</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= VISTA 2: LOGÍSTICA (MODO CERO ESTRÉS) ================= -->
+  <div id="view-logistica" class="hide">
+    <div style="background:var(--g);color:#fff;padding:12px;border-radius:12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-size:14px;font-weight:900">🚚 MIS ENTREGAS DE HOY</div>
+        <div style="font-size:11px;color:#fcd34d">Tasa BCV: Bs <b id="log-bcv-lbl">52.00</b></div>
+      </div>
+      <button type="button" class="btn btn-gold btn-sm" onclick="syncAll(true)">🔄 Actualizar</button>
+    </div>
+
+    <div id="log-lista-pedidos"></div>
+  </div>
+
+  <!-- ================= VISTA 3: GERENCIA (MODO 15 SEGUNDOS) ================= -->
+  <div id="view-gerencia" class="hide">
+    <div class="card" style="background:linear-gradient(135deg,#143628,#1e4d3a);color:#fff;border:2px solid var(--gold)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span style="font-size:12px;font-weight:900;color:#fcd34d;text-transform:uppercase">👑 Gerencia • Modo 15 Segundos</span>
+        <span style="font-size:11px;font-weight:700" id="g-fecha"></span>
+      </div>
+      <div class="grid2">
+        <div style="background:rgba(255,255,255,.1);padding:10px;border-radius:10px">
+          <small style="font-size:10px;color:#cbd5e1;display:block">PLANTA / PEDIDOS</small>
+          <strong style="font-size:16px;color:#fff" id="g-prod-aves">0 aves planta</strong>
+          <span style="font-size:11px;color:#fcd34d;display:block" id="g-desp-aves">0 aves asignadas</span>
+        </div>
+        <div style="background:rgba(255,255,255,.1);padding:10px;border-radius:10px">
+          <small style="font-size:10px;color:#cbd5e1;display:block">TOTAL FACTURADO</small>
+          <strong style="font-size:18px;color:#fcd34d;display:block" id="g-fact-usd">$ 0.00</strong>
+          <span style="font-size:11px;color:#e2e8f0;display:block" id="g-fact-bs">Bs 0,00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bcv-bar">
+      <div>
+        <div style="font-size:11px;font-weight:900;color:#92400e">🇻🇪 TASA BCV OFICIAL (Bs/$)</div>
+        <div style="font-size:10px;color:#78350f" id="bcv-status">Sincronizando tasa...</div>
+      </div>
+      <input type="number" id="tasa-bcv" inputmode="decimal" step="0.01" value="52.00" onchange="cambiarTasaManual()">
+    </div>
+
+    <div class="card" style="border:2px solid var(--g)">
+      <div class="ctitle"><span>⚡ Asignar Pedido Rápido</span><span style="font-size:11px;color:var(--gold)">Por Unidades</span></div>
+      <div id="g-clientes-freq" class="chips"></div>
+      <div id="g-deuda-aviso" class="hide" style="background:#fee2e2;color:#991b1b;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:800;margin-bottom:8px"></div>
+      <label>Cliente / Pollera / Destino</label>
+      <input type="text" id="g-cli" placeholder="Toca un cliente arriba o escribe aquí" oninput="verificarDeudaCliente(this.value)">
+
+      <label>Toque Rápido: Pollos (Und)</label>
+      <div class="qbtns">
+        <button type="button" class="qbtn" onclick="setPedAves(10)">10 und</button>
+        <button type="button" class="qbtn" onclick="setPedAves(20)">20 und</button>
+        <button type="button" class="qbtn" onclick="setPedAves(30)">30 und</button>
+        <button type="button" class="qbtn" onclick="setPedAves(50)">50 und</button>
+      </div>
+
+      <div class="grid3">
+        <div>
+          <label>Pollos (Und)</label>
+          <input type="number" id="g-aves" inputmode="numeric" value="20" min="1">
+        </div>
+        <div>
+          <label>Precio $/kg</label>
+          <input type="number" id="g-precio" inputmode="decimal" value="4.20" step="0.01" min="0">
+        </div>
+        <div>
+          <label>Sacos/Bolsas</label>
+          <input type="number" id="g-sacos" inputmode="numeric" value="2" min="0">
+        </div>
+      </div>
+      <div class="grid2">
+        <div>
+          <label>Tel. Cliente (Opcional)</label>
+          <input type="tel" id="g-tel" placeholder="04141234567">
+        </div>
+        <div>
+          <label>Nota / Ubicación</label>
+          <input type="text" id="g-nota" placeholder="Ej. Paga Pago Móvil">
+        </div>
+      </div>
+      <button type="button" class="btn btn-g btn-xl" onclick="asignarPedido()">📲 ASIGNAR Y ENVIAR PUSH</button>
+    </div>
+
+    <div class="grid3" style="margin-bottom:10px">
+      <div class="kpi">
+        <small>Confirmado</small>
+        <strong style="font-size:15px;color:#166534" id="g-cobrado">$0.00</strong>
+        <span>En banco</span>
+      </div>
+      <div class="kpi gold">
+        <small>Por Verificar</small>
+        <strong style="font-size:15px;color:#b45309" id="g-verif">$0.00</strong>
+        <span>Revisar pago</span>
+      </div>
+      <div class="kpi red">
+        <small>Por Cobrar</small>
+        <strong style="font-size:15px;color:#991b1b" id="g-pend">$0.00</strong>
+        <span>Crédito/Saldo</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ctitle"><span>🚚 Pedidos y Cuentas</span><span id="g-ped-count">0</span></div>
+      <input type="search" id="g-search" placeholder="🔍 Buscar cliente..." oninput="renderAll()" style="padding:8px 10px;font-size:13px;margin-bottom:8px">
+      <div class="ftabs">
+        <div class="ftab act" id="ft-TODOS" onclick="setFiltroGer('TODOS')">Todos</div>
+        <div class="ftab" id="ft-VERIFICAR" onclick="setFiltroGer('VERIFICAR')">Verificar</div>
+        <div class="ftab" id="ft-DEUDA" onclick="setFiltroGer('DEUDA')">Por Cobrar</div>
+        <div class="ftab" id="ft-CONFIRMADO" onclick="setFiltroGer('CONFIRMADO')">Confirmados</div>
+      </div>
+      <div id="g-lista-pedidos"><p style="text-align:center;color:var(--mut);font-size:12px">Sin pedidos asignados hoy</p></div>
+    </div>
+
+    <div class="card no-print">
+      <div class="ctitle"><span>📑 Reportes, Historial por Fecha y Cierre</span></div>
+      <button type="button" class="btn btn-gold" style="margin-bottom:8px" onclick="imprimirPDF('hoy')">🖨️ Reporte PDF de Hoy (Planilla Oficial)</button>
+      <button type="button" class="btn btn-wa" style="margin-bottom:8px" onclick="enviarResumenWA()">📲 Enviar Resumen Ejecutivo por WhatsApp</button>
+      <button type="button" class="btn btn-out" style="margin-bottom:10px" onclick="cerrarJornada()">🔒 Cerrar Jornada y Archivar en Nube</button>
+
+      <div style="border-top:1px solid #e2e8f0;padding-top:10px">
+        <label>📅 Buscar Jornada por Fecha (Historial Nube)</label>
+        <div style="display:flex;gap:6px;margin-bottom:8px">
+          <input type="date" id="h-fecha-busq" style="margin:0">
+          <button type="button" class="btn btn-g btn-sm" onclick="imprimirPDF('fecha')">🖨️ PDF Fecha</button>
+        </div>
+        <div id="lista-hist" style="font-size:12px;color:var(--mut)">Aún no hay jornadas archivadas</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="nav no-print" id="main-nav">
+  <button type="button" class="nbtn act" id="nav-planta" onclick="setRol('planta')">
+    <span class="ico">🏭</span>
+    <span class="lbl">Planta (Admin)</span>
+  </button>
+  <button type="button" class="nbtn" id="nav-logistica" onclick="setRol('logistica')">
+    <span class="ico">🚚</span>
+    <span class="lbl">Logística</span>
+  </button>
+  <button type="button" class="nbtn" id="nav-gerencia" onclick="setRol('gerencia')">
+    <span class="ico">👑</span>
+    <span class="lbl">Gerencia</span>
+  </button>
+</div>
+
+<div id="print-area"></div>
+
+<script>
+const GERENTE_WA = "584249250611";
+const PIN_GERENCIA = "1401";
+const CLOUD_TOPIC = "granja_la_macrina_maturin_v5_sync";
+const PUSH_TOPIC = "granja_la_macrina_maturin_v5_push";
+const hoyStr = new Date().toISOString().slice(0,10);
+
+let firebaseUrl = localStorage.getItem("macrina_fb_url") || "";
+let state = JSON.parse(localStorage.getItem("macrina_state_v5") || "null") || {
+  fecha: hoyStr,
+  tasaBCV: 52.00,
+  tandas: [],
+  pedidos: [],
+  clientesFreq: ["Pollera El Centro", "Mercado Municipal", "Abasto La Bendición"],
+  preciosCliente: {},
+  historial: [],
+  lastUpdate: 0
+};
+if(!state.clientesFreq) state.clientesFreq = ["Pollera El Centro", "Mercado Municipal", "Abasto La Bendición"];
+if(!state.preciosCliente) state.preciosCliente = {};
+if(state.fecha !== hoyStr){
+  state.fecha = hoyStr;
+}
+
+let indPollos = [];
+let pedidoActivoLogId = null;
+let pagoSelLog = "VERIFICAR";
+let gerenciaDesbloqueada = false;
+let filtroGer = "TODOS";
+
+const q = location.search.toLowerCase();
+const modoUrl = q.includes("gerencia") ? "gerencia" : (q.includes("logistica") ? "logistica" : "planta");
+
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"), 2500);
+}
+
+function vibrar(ms){
+  try{ if(navigator.vibrate) navigator.vibrate(ms || 35); }catch(e){}
+}
+
+function sonarAlerta(){
+  try{
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(880, ctx.currentTime);
+    osc.frequency.setValueAtTime(1150, ctx.currentTime + 0.14);
+    gain.gain.setValueAtTime(0.28, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.38);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.38);
+  }catch(e){}
+}
+
+function activarPush(){
+  vibrar(40);
+  if("Notification" in window){
+    Notification.requestPermission().then(p=>{
+      if(p==="granted"){
+        toast("🔔 Alertas Push activadas");
+        document.getElementById("btn-push").textContent = "🔔 ON";
+        sonarAlerta();
+      } else {
+        toast("⚠️ Permite notificaciones en tu navegador");
+      }
+    });
+  }
+}
+
+async function enviarNotificacionPush(titulo, mensaje, tagDestino){
+  try{
+    await fetch("https://ntfy.sh/" + PUSH_TOPIC, {
+      method: "POST",
+      headers: {
+        "Title": titulo,
+        "Priority": "high",
+        "Tags": tagDestino || "chicken,bell"
+      },
+      body: mensaje
+    });
+  }catch(e){}
+}
+
+function mostrarNotifLocal(titulo, cuerpo){
+  sonarAlerta();
+  vibrar([80,50,80]);
+  toast("🔔 " + titulo);
+  if("Notification" in window && Notification.permission === "granted"){
+    new Notification(titulo, { body: cuerpo });
+  }
+}
+
+function guardarFirebaseUrl(){
+  const u = document.getElementById("fb-url").value.trim().replace(/\/$/,"");
+  firebaseUrl = u;
+  localStorage.setItem("macrina_fb_url", u);
+  toast(u ? "✅ Firebase conectado (Nube Eterna)" : "ℹ️ Firebase desconectado");
+  if(u) pushCloud();
+}
+
+function saveLocal(notifInfo){
+  state.lastUpdate = Date.now();
+  localStorage.setItem("macrina_state_v5", JSON.stringify(state));
+  renderAll();
+  pushCloud(notifInfo);
+}
+
+async function pushCloud(notifInfo){
+  try{
+    if(!navigator.onLine) return;
+    if(firebaseUrl){
+      await fetch(firebaseUrl + "/macrina_data.json", {
+        method: "PUT",
+        body: JSON.stringify(state)
+      });
+    }
+    await fetch("https://ntfy.sh/" + CLOUD_TOPIC, {
+      method: "POST",
+      body: JSON.stringify({ts: state.lastUpdate, notif: notifInfo || null, data: state})
+    });
+    if(notifInfo){
+      enviarNotificacionPush(notifInfo.titulo, notifInfo.mensaje, notifInfo.tag);
+    }
+  }catch(e){}
+}
+
+async function syncAll(manual){
+  try{
+    if(!navigator.onLine) return;
+    if(firebaseUrl){
+      const r = await fetch(firebaseUrl + "/macrina_data.json");
+      const fbData = await r.json();
+      if(fbData && fbData.lastUpdate > (state.lastUpdate || 0)){
+        state = fbData;
+        localStorage.setItem("macrina_state_v5", JSON.stringify(state));
+        renderAll();
+        if(manual) toast("✅ Sincronizado con Firebase");
+        return;
+      }
+    }
+    const res = await fetch("https://ntfy.sh/" + CLOUD_TOPIC + "/json?poll=1&since=12h");
+    const txt = await res.text();
+    const lines = txt.trim().split("
+").filter(Boolean);
+    if(lines.length){
+      const last = JSON.parse(lines[lines.length-1]);
+      if(last.message){
+        const parsed = JSON.parse(last.message);
+        if(parsed.data && parsed.ts > (state.lastUpdate || 0)){
+          state = parsed.data;
+          localStorage.setItem("macrina_state_v5", JSON.stringify(state));
+          renderAll();
+          if(parsed.notif){
+            mostrarNotifLocal(parsed.notif.titulo, parsed.notif.mensaje);
+          }
+        } else if(manual){
+          toast("✅ Todo al día");
+        }
+      }
+    }
+  }catch(e){}
+}
+
+async function fetchBCV(){
+  try{
+    const r = await fetch("https://ve.dolarapi.com/v1/dolares/oficial");
+    const d = await r.json();
+    if(d && d.promedio){
+      state.tasaBCV = parseFloat(d.promedio.toFixed(2));
+      document.getElementById("tasa-bcv").value = state.tasaBCV;
+      document.getElementById("bcv-status").textContent = "Tasa BCV oficial sincronizada";
+      saveLocal();
+    }
+  }catch(e){
+    document.getElementById("bcv-status").textContent = "Offline • Usando tasa guardada";
+  }
+}
+
+function cambiarTasaManual(){
+  const val = parseFloat(document.getElementById("tasa-bcv").value);
+  if(val > 0){
+    state.tasaBCV = val;
+    saveLocal();
+    toast("✅ Tasa BCV actualizada a Bs " + val);
+  }
+}
+
+function updateNet(){
+  const on = navigator.onLine;
+  document.getElementById("net-dot").className = on ? "dot" : "dot off";
+  document.getElementById("net-txt").textContent = on ? "En línea" : "Offline";
+  if(on) pushCloud();
+}
+window.addEventListener("online", updateNet);
+window.addEventListener("offline", updateNet);
+
+function setRol(rol){
+  if(rol === "gerencia" && !gerenciaDesbloqueada){
+    document.getElementById("pin-modal").classList.remove("hide");
+    setTimeout(()=>document.getElementById("pin-inp").focus(), 100);
+    return;
+  }
+  ["planta","logistica","gerencia"].forEach(r=>{
+    document.getElementById("view-"+r).classList.toggle("hide", r!==rol);
+    const nb = document.getElementById("nav-"+r);
+    if(nb) nb.classList.toggle("act", r===rol);
+  });
+  const titulos = {
+    planta: "Planta & Control Total",
+    logistica: "Módulo de Entregas • Logística",
+    gerencia: "Panel Ejecutivo • Gerencia"
+  };
+  document.getElementById("rol-sub").textContent = titulos[rol] || "El Merey de Amana • Maturín";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function validarPin(){
+  const p = document.getElementById("pin-inp").value.trim();
+  if(p === PIN_GERENCIA){
+    gerenciaDesbloqueada = true;
+    document.getElementById("pin-modal").classList.add("hide");
+    document.getElementById("pin-inp").value = "";
+    setRol("gerencia");
+    toast("👑 Bienvenida, Gerencia");
+  } else {
+    toast("❌ PIN incorrecto");
+    document.getElementById("pin-inp").value = "";
+  }
+}
+
+// ================= GERENCIA (MODO 15 SEGUNDOS) =================
+function setPedAves(n){
+  vibrar(25);
+  document.getElementById("g-aves").value = n;
+  document.getElementById("g-sacos").value = Math.max(1, Math.ceil(n / 10));
+}
+
+function selClienteFreq(nombre){
+  vibrar(25);
+  document.getElementById("g-cli").value = nombre;
+  if(state.preciosCliente && state.preciosCliente[nombre]){
+    document.getElementById("g-precio").value = state.preciosCliente[nombre];
+  }
+  verificarDeudaCliente(nombre);
+}
+
+function verificarDeudaCliente(nombre){
+  const box = document.getElementById("g-deuda-aviso");
+  const n = (nombre || "").trim().toLowerCase();
+  if(!n){ box.classList.add("hide"); return; }
+  let deuda = 0;
+  state.pedidos.forEach(p=>{
+    if(p.cli.toLowerCase() === n && p.estadoPedido === "ENTREGADO" && (p.estadoPago === "CREDITO" || p.estadoPago === "ABONADO")){
+      deuda += Math.max(0, p.usd - (p.pagado || 0));
+    }
+  });
+  (state.historial || []).forEach(h=>{
+    (h.detalle || []).forEach(p=>{
+      if(p.cli.toLowerCase() === n && p.estadoPedido === "ENTREGADO" && (p.estadoPago === "CREDITO" || p.estadoPago === "ABONADO")){
+        deuda += Math.max(0, p.usd - (p.pagado || 0));
+      }
+    });
+  });
+  if(deuda > 0.01){
+    box.textContent = "⚠️ Este cliente tiene saldo pendiente anterior: $" + deuda.toFixed(2);
+    box.classList.remove("hide");
+  } else {
+    box.classList.add("hide");
+  }
+}
+
+function asignarPedido(){
+  const cli = document.getElementById("g-cli").value.trim();
+  const aves = parseInt(document.getElementById("g-aves").value)||0;
+  const precio = parseFloat(document.getElementById("g-precio").value)||0;
+  const sacos = parseInt(document.getElementById("g-sacos").value)||0;
+  const tel = document.getElementById("g-tel").value.trim();
+  const nota = document.getElementById("g-nota").value.trim();
+  if(!cli || aves <= 0 || precio <= 0){ toast("⚠️ Completa cliente, pollos y precio"); return; }
+
+  if(!state.clientesFreq.includes(cli)){
+    state.clientesFreq.unshift(cli);
+    if(state.clientesFreq.length > 6) state.clientesFreq.pop();
+  }
+  state.preciosCliente[cli] = precio;
+
+  const horaNow = new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  const ped = {
+    id: Date.now(),
+    num: "P-" + String(state.pedidos.length + 1).padStart(3,"0"),
+    cli, aves, precio, sacos, tel, nota,
+    estadoPedido: "ASIGNADO",
+    horaAsig: horaNow, horaRuta: "", horaEnt: "",
+    kg: 0, usd: 0, bs: 0, tasa: state.tasaBCV,
+    estadoPago: "PENDIENTE",
+    pagado: 0, metodo: "", ref: ""
+  };
+  state.pedidos.unshift(ped);
+  document.getElementById("g-cli").value = "";
+  document.getElementById("g-tel").value = "";
+  document.getElementById("g-nota").value = "";
+  document.getElementById("g-deuda-aviso").classList.add("hide");
+
+  saveLocal({
+    titulo: "Nuevo Pedido Asignado (" + ped.num + ")",
+    mensaje: `${cli}: ${aves} pollos (${sacos} sacos/bolsas) a $${precio}/kg`,
+    tag: "truck,package"
+  });
+  toast("📲 Pedido asignado y Push enviado");
+}
+
+function confirmarPagoGerencia(id){
+  const p = state.pedidos.find(x=>x.id===id);
+  if(!p) return;
+  p.estadoPago = "CONFIRMADO";
+  p.pagado = p.usd;
+  saveLocal({
+    titulo: "Pago Confirmado (" + p.num + ")",
+    mensaje: `${p.cli} ($${p.usd.toFixed(2)}) verificado en cuenta.`,
+    tag: "white_check_mark,moneybag"
+  });
+  toast("✅ Pago confirmado");
+}
+
+function borrarPedido(id){
+  if(!confirm("¿Eliminar este pedido?")) return;
+  state.pedidos = state.pedidos.filter(x=>x.id!==id);
+  saveLocal();
+  toast("🗑️ Pedido eliminado");
+}
+
+function setFiltroGer(f){
+  filtroGer = f;
+  ["TODOS","VERIFICAR","DEUDA","CONFIRMADO"].forEach(k=>{
+    document.getElementById("ft-"+k).classList.toggle("act", k===f);
+  });
+  renderAll();
+}
+
+// ================= PLANTA (ROMANA Y PESO DIGITAL) =================
+function cambiarBascula(){
+  const b = document.getElementById("p-bascula").value;
+  const isDig = b === "Digital 50kg";
+  document.getElementById("box-romana").classList.toggle("hide", isDig);
+  document.getElementById("box-digital").classList.toggle("hide", !isDig);
+  document.getElementById("modo-lbl").textContent = isDig ? "PESO DIGITAL 50KG (1x1)" : "ROMANA 300KG";
+}
+
+function setAves(n){ document.getElementById("r-aves").value = n; calcPrev(); }
+
+function calcPrev(){
+  const a = parseInt(document.getElementById("r-aves").value)||0;
+  const t = parseFloat(document.getElementById("r-tara").value)||0;
+  const b = parseFloat(document.getElementById("r-bruto").value)||0;
+  const neto = Math.max(0, b - t);
+  const prom = a > 0 ? neto / a : 0;
+  document.getElementById("prev-neto").textContent = neto.toFixed(2) + " kg";
+  document.getElementById("prev-prom").textContent = prom.toFixed(2) + " kg/ave";
+}
+
+function guardarTanda(){
+  const turno = document.getElementById("p-turno").value;
+  const bascula = document.getElementById("p-bascula").value;
+  const aves = parseInt(document.getElementById("r-aves").value)||0;
+  const tara = parseFloat(document.getElementById("r-tara").value)||0;
+  const bruto = parseFloat(document.getElementById("r-bruto").value)||0;
+  const neto = parseFloat((bruto - tara).toFixed(2));
+  if(aves <= 0 || neto <= 0){ toast("⚠️ Verifica aves y peso bruto"); return; }
+  state.tandas.unshift({id: Date.now(), turno, bascula, aves, neto, hora: new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});
+  document.getElementById("r-bruto").value = "";
+  calcPrev();
+  saveLocal();
+  toast("✅ Pesada en Romana guardada");
+}
+
+function addPollo(){
+  const inp = document.getElementById("d-peso");
+  const p = parseFloat(inp.value)||0;
+  if(p <= 0){ toast("⚠️ Ingresa peso del pollo"); return; }
+  indPollos.push(p);
+  inp.value = "";
+  inp.focus();
+  renderInd();
+}
+
+function delInd(i){ indPollos.splice(i,1); renderInd(); }
+
+function renderInd(){
+  document.getElementById("ind-cnt").textContent = "Pollo #" + (indPollos.length + 1);
+  document.getElementById("ind-list").innerHTML = indPollos.map((w,i)=>`<span class="chip">#${i+1}: ${w.toFixed(2)}kg <b onclick="delInd(${i})">×</b></span>`).join("");
+  const totK = indPollos.reduce((s,x)=>s+x,0);
+  document.getElementById("ind-res").style.display = indPollos.length ? "flex" : "none";
+  document.getElementById("btn-cerrar-ind").style.display = indPollos.length ? "flex" : "none";
+  document.getElementById("ind-tot-a").textContent = indPollos.length + " aves";
+  document.getElementById("ind-tot-k").textContent = totK.toFixed(2) + " kg";
+}
+
+function cerrarIndividual(){
+  if(!indPollos.length) return;
+  const turno = document.getElementById("p-turno").value;
+  const aves = indPollos.length;
+  const neto = parseFloat(indPollos.reduce((s,x)=>s+x,0).toFixed(2));
+  state.tandas.unshift({id: Date.now(), turno, bascula: "Peso Digital 50kg (1x1)", aves, neto, hora: new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});
+  indPollos = [];
+  renderInd();
+  saveLocal();
+  toast("✅ Lote Peso Digital sumado");
+}
+
+function borrarTanda(id){
+  if(!confirm("¿Eliminar esta pesada?")) return;
+  state.tandas = state.tandas.filter(t=>t.id!==id);
+  saveLocal();
+  toast("🗑️ Tanda eliminada");
+}
+
+function despacharDePlanta(id){
+  const p = state.pedidos.find(x=>x.id===id);
+  if(!p) return;
+  p.estadoPedido = "EN_RUTA";
+  p.horaRuta = new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  saveLocal({
+    titulo: "Carga Lista en Planta (" + p.num + ")",
+    mensaje: `${p.aves} pollos (${p.sacos} sacos/bolsas) entregados a Logística para ${p.cli}.`,
+    tag: "truck"
+  });
+  toast("🚚 Unidades entregadas a Logística");
+}
+
+function exportarRespaldo(){
+  const txt = JSON.stringify(state);
+  navigator.clipboard.writeText(txt).then(()=>toast("📋 Respaldo copiado al portapapeles")).catch(()=>prompt("Copia este respaldo:", txt));
+}
+
+function importarRespaldo(){
+  const txt = prompt("Pega aquí el texto del respaldo:");
+  if(!txt) return;
+  try{
+    const obj = JSON.parse(txt);
+    if(obj && Array.isArray(obj.pedidos)){
+      state = obj;
+      saveLocal();
+      toast("✅ Datos restaurados");
+    }
+  }catch(e){ toast("❌ Respaldo inválido"); }
+}
+
+// ================= LOGÍSTICA (MODO CERO ESTRÉS) =================
+function marcarEnRutaLog(id){
+  vibrar(40);
+  const p = state.pedidos.find(x=>x.id===id);
+  if(!p) return;
+  p.estadoPedido = "EN_RUTA";
+  p.horaRuta = new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  saveLocal();
+  toast("🚚 Carga confirmada • ¡Buen viaje!");
+}
+
+function abrirModalLog(id){
+  vibrar(35);
+  const p = state.pedidos.find(x=>x.id===id);
+  if(!p) return;
+  pedidoActivoLogId = id;
+  document.getElementById("lm-titulo").textContent = `Entregar ${p.num} • ${p.cli}`;
+  document.getElementById("lm-info").innerHTML = `📦 Lleva: <b>${p.aves} pollos</b> (${p.sacos} sacos/bolsas)<br>💲 Precio acordado: <b>$${p.precio.toFixed(2)} / kg</b>`;
+  document.getElementById("lm-kg").value = "";
+  document.getElementById("lm-pagado").value = "";
+  document.getElementById("lm-ref").value = "";
+  document.getElementById("lm-abono-mon").value = "USD";
+  selPagoLog("VERIFICAR");
+  calcModalLog();
+  document.getElementById("log-modal").classList.remove("hide");
+}
+
+function cerrarModalLog(){
+  document.getElementById("log-modal").classList.add("hide");
+  pedidoActivoLogId = null;
+}
+
+function selPagoLog(tipo){
+  vibrar(25);
+  pagoSelLog = tipo;
+  ["VERIFICAR","ABONADO","CREDITO"].forEach(t=>{
+    document.getElementById("opt-"+t).classList.toggle("sel", t===tipo);
+  });
+  document.getElementById("lm-pago-extra").classList.toggle("hide", tipo==="CREDITO");
+  document.getElementById("lm-abono-box").classList.toggle("hide", tipo!=="ABONADO");
+  calcAbonoLog();
+}
+
+function calcModalLog(){
+  const p = state.pedidos.find(x=>x.id===pedidoActivoLogId);
+  if(!p) return;
+  const kg = parseFloat(document.getElementById("lm-kg").value)||0;
+  const usd = kg * p.precio;
+  const bs = usd * state.tasaBCV;
+  document.getElementById("lm-tot-usd").textContent = "$ " + usd.toFixed(2);
+  document.getElementById("lm-tot-bs").textContent = "Bs " + bs.toLocaleString("es-VE",{minimumFractionDigits:2,maximumFractionDigits:2});
+  calcAbonoLog();
+}
+
+function calcAbonoLog(){
+  const p = state.pedidos.find(x=>x.id===pedidoActivoLogId);
+  if(!p) return;
+  const kg = parseFloat(document.getElementById("lm-kg").value)||0;
+  const totUsd = kg * p.precio;
+  const mon = document.getElementById("lm-abono-mon").value;
+  const monto = parseFloat(document.getElementById("lm-pagado").value)||0;
+  const abonoUsd = mon === "BS" ? (monto / state.tasaBCV) : monto;
+  const resta = Math.max(0, totUsd - abonoUsd);
+  document.getElementById("lm-abono-conv").textContent = `Equivale a: $${abonoUsd.toFixed(2)} | Resta por cobrar: $${resta.toFixed(2)}`;
+}
+
+function confirmarEntregaLog(){
+  const p = state.pedidos.find(x=>x.id===pedidoActivoLogId);
+  if(!p) return;
+  const kg = parseFloat(document.getElementById("lm-kg").value)||0;
+  if(kg <= 0){ toast("⚠️ Escribe cuántos kilos pesó allá"); return; }
+
+  const usd = parseFloat((kg * p.precio).toFixed(2));
+  const bs = parseFloat((usd * state.tasaBCV).toFixed(2));
+  let pagado = 0;
+  if(pagoSelLog === "VERIFICAR") pagado = usd;
+  if(pagoSelLog === "ABONADO"){
+    const mon = document.getElementById("lm-abono-mon").value;
+    const monto = parseFloat(document.getElementById("lm-pagado").value)||0;
+    pagado = parseFloat((mon === "BS" ? (monto / state.tasaBCV) : monto).toFixed(2));
+  }
+
+  p.kg = kg;
+  p.usd = usd;
+  p.bs = bs;
+  p.tasa = state.tasaBCV;
+  p.estadoPedido = "ENTREGADO";
+  p.horaEnt = new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  p.estadoPago = pagoSelLog;
+  p.pagado = pagado;
+  p.metodo = pagoSelLog === "CREDITO" ? "Crédito" : document.getElementById("lm-metodo").value;
+  p.ref = document.getElementById("lm-ref").value.trim();
+
+  cerrarModalLog();
+  vibrar([60,40,60]);
+  saveLocal({
+    titulo: `Pedido Entregado (${p.num})`,
+    mensaje: `${p.cli}: ${kg.toFixed(2)} kg = $${usd.toFixed(2)} (${p.estadoPago})`,
+    tag: "heavy_dollar_sign,checkered_flag"
+  });
+  toast("✅ Entrega registrada");
+
+  const txtEst = p.estadoPago==="CREDITO" ? "🔴 CRÉDITO (POR COBRAR)" : (p.estadoPago==="ABONADO" ? "🔵 ABONO (VERIFICAR)" : "🟡 PAGADO (VERIFICAR)");
+  let msg = `*ENTREGA COMPLETADA • LA MACRINA*\n*Pedido:* ${p.num} - ${p.cli}\n` +
+    `*Pollos:* ${p.aves} und | *Sacos/Bolsas:* ${p.sacos}\n` +
+    `*Peso en Destino:* ${p.kg.toFixed(2)} kg\n` +
+    `*Total:* $${p.usd.toFixed(2)} / Bs ${p.bs.toLocaleString("es-VE",{minimumFractionDigits:2})}\n` +
+    `*Estado:* ${txtEst}\n`;
+  if(p.estadoPago !== "CREDITO"){
+    msg += `*Pagó:* $${p.pagado.toFixed(2)} (${p.metodo})\n*Ref:* ${p.ref || "Adjunto foto"}\n`;
+  }
+  msg += `_(Adjunto foto del comprobante/capture)_`;
+  window.open("https://wa.me/" + GERENTE_WA + "?text=" + encodeURIComponent(msg), "_blank");
+}
+
+function verTicket(id){
+  const p = state.pedidos.find(x=>x.id===id);
+  if(!p) return;
+  document.getElementById("ticket-body").innerHTML = `
+    <div style="border:2px solid #143628;border-radius:12px;padding:14px;background:#fff">
+      <div style="text-align:center;border-bottom:2px dashed #cbd5e1;padding-bottom:8px;margin-bottom:10px">
+        <strong style="color:#143628;font-size:15px">GRANJA AVÍCOLA LA MACRINA</strong>
+        <div style="font-size:11px;color:#64748b">El Merey de Amana • Maturín</div>
+        <div style="font-size:12px;font-weight:900;color:#d97706;margin-top:4px">NOTA DE ENTREGA ${p.num}</div>
+      </div>
+      <div style="font-size:13px;line-height:1.6">
+        <div><b>Cliente:</b> ${p.cli}</div>
+        <div><b>Fecha:</b> ${state.fecha} • <b>Hora:</b> ${p.horaEnt || p.horaAsig}</div>
+        <div><b>Cantidad:</b> ${p.aves} pollos (${p.sacos} sacos/bolsas)</div>
+        <div><b>Peso Destino:</b> ${p.kg.toFixed(2)} kg</div>
+        <div><b>Precio:</b> $${p.precio.toFixed(2)} / kg (Tasa BCV: Bs ${p.tasa})</div>
+        <div style="background:#e8f3ee;padding:8px;border-radius:8px;margin-top:6px">
+          <b>Total USD:</b> $${p.usd.toFixed(2)}<br>
+          <b>Total Bs:</b> Bs ${p.bs.toLocaleString("es-VE",{minimumFractionDigits:2})}
+        </div>
+        <div style="margin-top:6px"><b>Condición:</b> ${p.estadoPago} (${p.metodo || "Pendiente"})</div>
+      </div>
+    </div>`;
+  document.getElementById("ticket-modal").classList.remove("hide");
+}
+
+function enviarReciboClienteWA(id){
+  const p = state.pedidos.find(x=>x.id===id);
+  if(!p) return;
+  const tel = (p.tel || "").replace(/\D/g,"");
+  const waNum = tel.startsWith("0") ? "58" + tel.slice(1) : tel;
+  const msg = `*GRANJA AVÍCOLA LA MACRINA*\nEl Merey de Amana • Maturín\n--------------------\n` +
+    `*Nota de Entrega:* ${p.num}\n*Cliente:* ${p.cli}\n*Cantidad:* ${p.aves} pollos (${p.sacos} sacos/bolsas)\n` +
+    `*Peso Neto Destino:* ${p.kg.toFixed(2)} kg\n*Precio:* $${p.precio.toFixed(2)}/kg\n` +
+    `*Total USD:* $${p.usd.toFixed(2)}\n*Total Bs (BCV ${p.tasa}):* Bs ${p.bs.toLocaleString("es-VE",{minimumFractionDigits:2})}\n` +
+    `--------------------\nGracias por su compra.`;
+  window.open("https://wa.me/" + waNum + "?text=" + encodeURIComponent(msg), "_blank");
+}
+
+function cerrarJornada(){
+  if(!state.tandas.length && !state.pedidos.length){ toast("No hay datos hoy"); return; }
+  if(!confirm("Cerrar la jornada de hoy y archivarla en la nube?")) return;
+  const avesAM = state.tandas.filter(t=>t.turno==="AM").reduce((s,x)=>s+x.aves,0);
+  const avesPM = state.tandas.filter(t=>t.turno==="PM").reduce((s,x)=>s+x.aves,0);
+  const kgPlanta = state.tandas.reduce((s,x)=>s+x.neto,0);
+  const entregados = state.pedidos.filter(p=>p.estadoPedido==="ENTREGADO");
+  const totKg = entregados.reduce((s,x)=>s+x.kg,0);
+  const totUsd = entregados.reduce((s,x)=>s+x.usd,0);
+
+  state.historial.unshift({
+    fecha: state.fecha,
+    tasaBCV: state.tasaBCV,
+    avesAM, avesPM,
+    aves: avesAM + avesPM,
+    kgPlanta,
+    kg: totKg,
+    usd: totUsd,
+    detalle: JSON.parse(JSON.stringify(state.pedidos))
+  });
+  state.tandas = [];
+  state.pedidos = [];
+  saveLocal();
+  toast("Jornada archivada en historial");
+}
+
+function enviarResumenWA(){
+  const totAves = state.tandas.reduce((s,x)=>s+x.aves,0);
+  const entregados = state.pedidos.filter(p=>p.estadoPedido==="ENTREGADO");
+  const totKg = entregados.reduce((s,x)=>s+x.kg,0);
+  const totUsd = entregados.reduce((s,x)=>s+x.usd,0);
+  const cobrado = entregados.filter(x=>x.estadoPago==="CONFIRMADO").reduce((s,x)=>s+x.pagado,0);
+  const msg = "*CIERRE DE JORNADA - GRANJA AVICOLA LA MACRINA*\n*Fecha:* " + state.fecha + "\n" +
+    "- *Planta:* " + totAves + " pollos beneficiados\n" +
+    "- *Entregado en Destino:* " + totKg.toFixed(2) + " kg\n" +
+    "- *Total Facturado:* $" + totUsd.toFixed(2) + "\n" +
+    "- *Confirmado en Banco:* $" + cobrado.toFixed(2) + "\n" +
+    "- *Por Cobrar/Verificar:* $" + (totUsd - cobrado).toFixed(2);
+  window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+}
+
+function imprimirPDF(modo){
+  const pa = document.getElementById("print-area");
+  let dataObj = null;
+  if(modo === "fecha"){
+    const fBusq = document.getElementById("h-fecha-busq").value;
+    if(!fBusq){ toast("Selecciona una fecha primero"); return; }
+    if(fBusq === state.fecha){
+      modo = "hoy";
+    } else {
+      dataObj = (state.historial || []).find(h=>h.fecha === fBusq);
+      if(!dataObj){ toast("No hay registros guardados para esa fecha"); return; }
+    }
+  }
+
+  let fechaRep, tasaRep, avesAM, avesPM, totAves, kgPlanta, listaPed;
+  if(modo === "hoy"){
+    fechaRep = state.fecha;
+    tasaRep = state.tasaBCV;
+    avesAM = state.tandas.filter(t=>t.turno==="AM").reduce((s,x)=>s+x.aves,0);
+    avesPM = state.tandas.filter(t=>t.turno==="PM").reduce((s,x)=>s+x.aves,0);
+    totAves = avesAM + avesPM;
+    kgPlanta = state.tandas.reduce((s,x)=>s+x.neto,0);
+    listaPed = state.pedidos;
+  } else {
+    fechaRep = dataObj.fecha;
+    tasaRep = dataObj.tasaBCV || state.tasaBCV;
+    avesAM = dataObj.avesAM || 0;
+    avesPM = dataObj.avesPM || 0;
+    totAves = dataObj.aves || 0;
+    kgPlanta = dataObj.kgPlanta || 0;
+    listaPed = dataObj.detalle || [];
+  }
+
+  const entregados = listaPed.filter(p=>p.estadoPedido==="ENTREGADO");
+  const totKg = entregados.reduce((s,x)=>s+x.kg,0);
+  const totUsd = entregados.reduce((s,x)=>s+x.usd,0);
+  const totBs = entregados.reduce((s,x)=>s+x.bs,0);
+  const rows = listaPed.map(p=>
+    "<tr><td><b>" + p.num + "</b></td><td>" + p.cli + "</td><td>" + p.aves + " und / " + p.sacos + " sacos</td><td>" + (p.kg ? p.kg.toFixed(2)+" kg" : "Pend.") + "</td><td>$" + p.precio.toFixed(2) + "</td><td><b>$" + p.usd.toFixed(2) + "</b></td><td>" + p.estadoPago + "</td></tr>"
+  ).join("") || "<tr><td colspan='7' style='text-align:center'>Sin movimientos registrados</td></tr>";
+
+  pa.innerHTML =
+    "<div style='border:3px solid #143628;padding:20px;font-family:sans-serif;color:#1e293b'>" +
+      "<div style='background:#143628;color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:4px solid #d97706'>" +
+        "<div style='display:flex;align-items:center;gap:12px'>" +
+          "<div style='width:54px;height:54px;border-radius:50%;background:#fff;border:2px solid #d97706;display:flex;align-items:center;justify-content:center;font-size:28px'>🐔</div>" +
+          "<div><h2 style='margin:0;font-size:18px;letter-spacing:.5px'>GRANJA AVICOLA LA MACRINA</h2><p style='margin:3px 0 0;color:#fcd34d;font-size:11px'>El Merey de Amana - Maturin, Edo. Monagas</p></div>" +
+        "</div>" +
+        "<div style='text-align:right;font-size:11px'><div style='background:#d97706;color:#fff;padding:3px 8px;border-radius:4px;font-weight:900'>REPORTE OFICIAL</div><div style='margin-top:4px'>Fecha: <b>" + fechaRep + "</b></div><div>Tasa BCV: <b>Bs " + tasaRep + "</b></div></div>" +
+      "</div>" +
+      "<div style='display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0'>" +
+        "<div style='background:#e8f3ee;padding:10px;border-left:4px solid #143628;font-size:12px'><div style='font-weight:900;color:#143628;margin-bottom:4px'>PRODUCCION INTERNA PLANTA</div><div>Total Beneficiado: <b>" + totAves + " pollos</b> (AM: " + avesAM + " | PM: " + avesPM + ")</div><div>Peso Interno Planta: <b>" + kgPlanta.toFixed(2) + " kg</b></div></div>" +
+        "<div style='background:#fef3c7;padding:10px;border-left:4px solid #d97706;font-size:12px'><div style='font-weight:900;color:#92400e;margin-bottom:4px'>DESPACHO Y FACTURACION</div><div>Kilos Entregados Destino: <b>" + totKg.toFixed(2) + " kg</b></div><div>Total Facturado: <b>$" + totUsd.toFixed(2) + "</b> (Bs " + totBs.toLocaleString("es-VE",{minimumFractionDigits:2}) + ")</div></div>" +
+      "</div>" +
+      "<table border='1' cellspacing='0' cellpadding='7' style='width:100%;border-collapse:collapse;font-size:11px;text-align:left'>" +
+        "<thead style='background:#143628;color:#fff'><tr><th>#</th><th>Cliente / Destino</th><th>Carga</th><th>Peso Destino</th><th>Precio</th><th>Total $</th><th>Estado Pago</th></tr></thead>" +
+        "<tbody>" + rows + "</tbody>" +
+      "</table>" +
+      "<div style='margin-top:48px;display:flex;justify-content:space-between;font-size:11px;text-align:center'>" +
+        "<div style='width:30%;border-top:1.5px solid #143628;padding-top:5px;font-weight:700'>Encargado de Planta</div>" +
+        "<div style='width:30%;border-top:1.5px solid #143628;padding-top:5px;font-weight:700'>Logistica y Despacho</div>" +
+        "<div style='width:30%;border-top:1.5px solid #143628;padding-top:5px;font-weight:700'>Gerencia General</div>" +
+      "</div>" +
+    "</div>";
+  window.print();
+}
+
+function renderLogisticaYGerencia(){
+  document.getElementById('log-bcv-lbl').textContent = state.tasaBCV;
+  const logBox = document.getElementById('log-lista-pedidos');
+  if(logBox){
+    logBox.innerHTML = state.pedidos.length ? state.pedidos.map(p=>{
+      const cls = p.estadoPedido==='ENTREGADO' ? 'st-ent' : (p.estadoPedido==='EN_RUTA' ? 'st-ruta' : 'st-asig');
+      const stTxt = p.estadoPedido==='ENTREGADO' ? 'ENTREGADO' : (p.estadoPedido==='EN_RUTA' ? 'EN RUTA (LISTO PARA ENTREGAR)' : 'ESPERANDO CARGA EN PLANTA');
+      const btnAccion = p.estadoPedido==='ASIGNADO'
+        ? '<button type="button" class="btn btn-gold btn-xl" style="margin-top:10px" onclick="marcarEnRutaLog(' + p.id + ')">YA CARGUE EN PLANTA</button>'
+        : (p.estadoPedido==='EN_RUTA'
+          ? '<button type="button" class="btn btn-blue btn-xl" style="margin-top:10px" onclick="abrirModalLog(' + p.id + ')">ENTREGAR Y COBRAR</button>'
+          : '<div style="background:#fff;padding:8px;border-radius:8px;margin-top:8px;font-size:13px;border:1px solid #bbf7d0"><b>Peso alla:</b> ' + p.kg.toFixed(2) + ' kg | <b>Total:</b> $' + p.usd.toFixed(2) + ' (Bs ' + p.bs.toLocaleString('es-VE',{minimumFractionDigits:2}) + ')<br><b>Pago:</b> ' + p.estadoPago + ' (' + p.metodo + ')</div><div class="grid2" style="margin-top:8px"><button type="button" class="btn btn-out btn-sm" style="width:100%" onclick="verTicket(' + p.id + ')">Ver Nota</button><button type="button" class="btn btn-wa btn-sm" style="width:100%" onclick="enviarReciboClienteWA(' + p.id + ')">WhatsApp Cliente</button></div>');
+      const btnTel = p.tel ? '<a href="tel:' + p.tel + '" style="display:inline-block;margin-top:6px;font-size:12px;font-weight:800;color:#0284c7;text-decoration:none">Llamar: ' + p.tel + '</a>' : '';
+      return '<div class="item ' + cls + '"><div style="font-size:11px;font-weight:900;color:var(--mut);margin-bottom:4px">' + stTxt + '</div><div style="font-size:18px;font-weight:900;color:var(--g)">' + p.num + ' - ' + p.cli + '</div><div style="font-size:15px;font-weight:800;margin:5px 0">' + p.aves + ' pollos | ' + p.sacos + ' sacos/bolsas</div><div style="font-size:12px;color:var(--mut)">Precio: $' + p.precio.toFixed(2) + '/kg ' + (p.nota ? '| ' + p.nota : '') + '</div>' + btnTel + btnAccion + '</div>';
+    }).join('') : '<div class="card" style="text-align:center;padding:30px 15px"><strong style="color:var(--g)">No tienes pedidos asignados todavia</strong><p style="font-size:12px;color:var(--mut);margin:6px 0 0">Cuando Gerencia te asigne un pedido te avisara aqui.</p></div>';
+  }
+}
+
+
+function renderGerencia() {
+  var freqBox = document.getElementById('g-clientes-freq');
+  if (freqBox) {
+    freqBox.innerHTML = (state.clientesFreq || []).map(function(c) {
+      return '<span class="chip" onclick="selClienteFreq(\'' + c.replace(/'/g, '') + '\')">' + c + '</span>';
+    }).join('');
+  }
+  var entregados = state.pedidos.filter(function(p) { return p.estadoPedido === 'ENTREGADO'; });
+  var factUsd = entregados.reduce(function(s, x) { return s + x.usd; }, 0);
+  var factBs = entregados.reduce(function(s, x) { return s + x.bs; }, 0);
+  var cobrado = entregados.filter(function(x) { return x.estadoPago === 'CONFIRMADO'; }).reduce(function(s, x) { return s + x.pagado; }, 0);
+  var verif = entregados.filter(function(x) { return x.estadoPago === 'VERIFICAR' || x.estadoPago === 'ABONADO'; }).reduce(function(s, x) { return s + x.pagado; }, 0);
+  var pendUsd = Math.max(0, factUsd - cobrado - verif);
+  var totAves = state.tandas.reduce(function(s, x) { return s + x.aves; }, 0);
+  var totKg = state.tandas.reduce(function(s, x) { return s + x.neto; }, 0);
+  var avesAsig = state.pedidos.reduce(function(s, x) { return s + x.aves; }, 0);
+
+  document.getElementById('g-fecha').textContent = state.fecha;
+  document.getElementById('g-prod-aves').textContent = totAves + ' aves planta (' + totKg.toFixed(1) + ' kg)';
+  document.getElementById('g-desp-aves').textContent = avesAsig + ' aves en pedidos hoy';
+  document.getElementById('g-fact-usd').textContent = '$ ' + factUsd.toFixed(2);
+  document.getElementById('g-fact-bs').textContent = 'Bs ' + factBs.toLocaleString('es-VE', {minimumFractionDigits: 2});
+  document.getElementById('g-cobrado').textContent = '$' + cobrado.toFixed(2);
+  document.getElementById('g-verif').textContent = '$' + verif.toFixed(2);
+  document.getElementById('g-pend').textContent = '$' + pendUsd.toFixed(2);
+
+  var qBusq = (document.getElementById('g-search') ? document.getElementById('g-search').value : '').toLowerCase();
+  var filtrados = state.pedidos.filter(function(p) { return p.cli.toLowerCase().indexOf(qBusq) !== -1; });
+  if (filtroGer === 'VERIFICAR') filtrados = filtrados.filter(function(p) { return p.estadoPago === 'VERIFICAR' || p.estadoPago === 'ABONADO'; });
+  if (filtroGer === 'DEUDA') filtrados = filtrados.filter(function(p) { return p.estadoPago === 'CREDITO' || p.estadoPago === 'ABONADO'; });
+  if (filtroGer === 'CONFIRMADO') filtrados = filtrados.filter(function(p) { return p.estadoPago === 'CONFIRMADO'; });
+
+  document.getElementById('g-ped-count').textContent = filtrados.length;
+  var gList = document.getElementById('g-lista-pedidos');
+  if (gList) {
+    gList.innerHTML = filtrados.length ? filtrados.map(function(p) {
+      var btnConf = (p.estadoPedido === 'ENTREGADO' && p.estadoPago !== 'CONFIRMADO')
+        ? '<button class="btn btn-g btn-xl" style="margin-top:8px" onclick="confirmarPagoGerencia(' + p.id + ')">CONFIRMAR PAGO ($' + p.pagado.toFixed(2) + ')</button>'
+        : '';
+      var detKg = p.kg ? ' -> <b>' + p.kg.toFixed(2) + ' kg ($' + p.usd.toFixed(2) + ')</b>' : '';
+      return '<div class="item"><div class="item-top"><div><strong>' + p.num + ' - ' + p.cli + '</strong> [' + p.estadoPago + ']<div style="font-size:12px;margin-top:3px">' + p.aves + ' und (' + p.sacos + ' sacos) - $' + p.precio + '/kg' + detKg + '</div></div><button class="del" onclick="borrarPedido(' + p.id + ')">X</button></div>' + btnConf + '</div>';
+    }).join('') : '<p style="text-align:center;color:var(--mut);font-size:12px">Sin pedidos en este filtro</p>';
+  }
+
+  document.getElementById('h-dias').textContent = (state.historial || []).length;
+  var hList = document.getElementById('lista-hist');
+  if (hList) {
+    hList.innerHTML = (state.historial || []).length ? state.historial.map(function(h) {
+      return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f1f5f9"><span><b>' + h.fecha + '</b> (' + h.aves + ' pollos)</span><span>' + h.kg.toFixed(2) + ' kg - <b>$' + h.usd.toFixed(2) + '</b></span></div>';
+    }).join('') : 'Aun no hay jornadas archivadas';
+  }
+}
+
+var _origRenderAll = renderAll;
+renderAll = function() {
+  _origRenderAll();
+  renderLogisticaYGerencia();
+  renderGerencia();
+};
+renderAll();
+
+function renderAll(){
+  const avesAM = state.tandas.filter(t=>t.turno==='AM').reduce((s,x)=>s+x.aves,0);
+  const avesPM = state.tandas.filter(t=>t.turno==='PM').reduce((s,x)=>s+x.aves,0);
+  const kgAM = state.tandas.filter(t=>t.turno==='AM').reduce((s,x)=>s+x.neto,0);
+  const kgPM = state.tandas.filter(t=>t.turno==='PM').reduce((s,x)=>s+x.neto,0);
+  const totAves = avesAM + avesPM;
+  const totKg = kgAM + kgPM;
+  const prom = totAves > 0 ? totKg / totAves : 0;
+  document.getElementById('p-aves').textContent = totAves;
+  document.getElementById('p-am').textContent = 'AM: ' + avesAM + ' | PM: ' + avesPM;
+  document.getElementById('p-bar').style.width = Math.min(100,(totAves/200)*100) + '%';
+  document.getElementById('p-kg').textContent = totKg.toFixed(2) + ' kg';
+  document.getElementById('p-prom').textContent = 'Prom: ' + prom.toFixed(2) + ' kg/ave';
+  document.getElementById('t-count').textContent = state.tandas.length + ' tandas';
+  const pPendientes = state.pedidos.filter(p=>p.estadoPedido==='ASIGNADO');
+  document.getElementById('p-ped-cnt').textContent = pPendientes.length;
+  document.getElementById('p-lista-pedidos').innerHTML = pPendientes.length ? pPendientes.map(p=>'<div class="item st-asig"><div class="item-top"><div><strong style="font-size:14px">' + p.num + ' - ' + p.cli + '</strong><div style="font-size:13px;font-weight:800;color:var(--g);margin-top:3px">Entregar: ' + p.aves + ' pollos | ' + p.sacos + ' sacos/bolsas</div></div><button class="btn btn-g btn-sm" onclick="despacharDePlanta(' + p.id + ')">Entregado</button></div></div>').join('') : '<p style="text-align:center;color:var(--mut);font-size:12px">No hay pedidos pendientes</p>';
+  document.getElementById('lista-tandas').innerHTML = state.tandas.length ? state.tandas.map(t=>'<div class="item"><div class="item-top"><div><strong>' + t.turno + ' - ' + t.aves + ' pollos - ' + t.neto.toFixed(2) + ' kg</strong><div style="font-size:11px;color:var(--mut)">' + t.bascula + ' - ' + t.hora + '</div></div><button class="del" onclick="borrarTanda(' + t.id + ')">X</button></div></div>').join('') : '<p style="text-align:center;color:var(--mut);font-size:12px">Sin pesadas hoy</p>';
+}
+if(modoUrl !== 'planta'){ document.getElementById('main-nav').classList.add('hide'); document.body.classList.add('no-nav'); }
+setRol(modoUrl);
+if(document.getElementById('fb-url')) document.getElementById('fb-url').value = firebaseUrl;
+document.getElementById('tasa-bcv').value = state.tasaBCV;
+updateNet(); renderAll(); fetchBCV(); syncAll(false);
+setInterval(()=>syncAll(false), 10000);
+
+
+</script>
+</body>
+</html>
