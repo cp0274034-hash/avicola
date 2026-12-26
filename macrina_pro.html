@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Avícola La Macrina • Gestión Integral</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#eef3f0;color:#0f172a;padding-bottom:84px;min-height:100vh;position:relative}
+body::before{content:'';position:fixed;inset:0;opacity:0.18;pointer-events:none;z-index:0;}
+.hide{display:none!important}
+header{background:linear-gradient(135deg,#06241a 0%,#0f3d2e 100%);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+header h1{font-size:14px;font-weight:900;letter-spacing:.2px}
+header p{font-size:10.5px;color:#a7f3d0}
+.pills{margin-left:auto;display:flex;gap:5px;flex-shrink:0}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:4px 8px;border-radius:99px;font-size:10px;font-weight:700;cursor:pointer}
+.container{max-width:540px;margin:0 auto;padding:12px;position:relative;z-index:1}
+.card{background:rgba(255,255,255,.95);border:1px solid #d1fae5;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 3px 12px rgba(6,36,26,.06)}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.card-title{font-size:12.5px;font-weight:900;color:#06241a;text-transform:uppercase;letter-spacing:.3px}
+.card-badge{background:#fef3c7;color:#92400e;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid-3{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.kpi-box{background:linear-gradient(145deg,#ffffff 0%,#f0fdf4 100%);border:1.5px solid #bbf7d0;border-radius:14px;padding:12px}
+.kpi-box .lbl{font-size:10px;font-weight:800;color:#166534;text-transform:uppercase}
+.kpi-box .val{font-size:22px;font-weight:900;color:#06241a;margin:2px 0}
+.kpi-box .sub{font-size:11px;color:#475569;font-weight:600}
+.bar-bg{height:6px;background:#dcfce7;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar-fill{height:100%;background:linear-gradient(90deg,#16a34a,#d97706);width:0%;transition:width .3s}
+.fin-box{border-radius:12px;padding:10px 6px;text-align:center;color:#fff}
+.fin-box:nth-child(1){background:linear-gradient(145deg,#15803d,#0f3d2e)}
+.fin-box:nth-child(2){background:linear-gradient(145deg,#d97706,#92400e)}
+.fin-box:nth-child(3){background:linear-gradient(145deg,#dc2626,#7f1d1d)}
+.fin-box .lbl{font-size:9.5px;font-weight:800;opacity:.88;text-transform:uppercase}
+.fin-box .val{font-size:16px;font-weight:900;margin-top:2px}
+.field{margin-bottom:10px}
+label{display:block;font-size:10.5px;font-weight:800;color:#334155;text-transform:uppercase;margin-bottom:4px}
+input,select{width:100%;padding:10px 11px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;font-weight:700;background:#fff;color:#0f172a}
+input:focus,select:focus{outline:none;border-color:#15803d}
+.btn{width:100%;padding:12px;border:none;border-radius:11px;font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(135deg,#15803d,#0f3d2e);color:#fff}
+.btn-gold{background:linear-gradient(135deg,#d97706,#b45309);color:#fff}
+.btn-wa{background:#16a34a;color:#fff}
+.btn-outline{background:#fff;border:1.5px solid #cbd5e1;color:#1e293b}
+.btn-sm{width:auto;padding:7px 11px;font-size:11.5px;border-radius:9px}
+.chip-btn{background:#f1f5f9;border:1.5px solid #cbd5e1;border-radius:9px;padding:8px 4px;font-size:12px;font-weight:800;color:#0f172a;cursor:pointer}
+.preview-box{background:#06241a;color:#fff;padding:11px 14px;border-radius:11px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:800}
+.list-item{background:#fff;border:1px solid #e2e8f0;border-left:5px solid #15803d;border-radius:11px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#g-lista-pedidos .list-item:nth-child(odd){background:linear-gradient(135deg,#fff,#effaf4);border-color:#bbf7d0}
+#g-lista-pedidos .list-item:nth-child(even){background:linear-gradient(135deg,#fff,#fef9e7);border-color:#fde68a}
+.empty-state{text-align:center;color:#64748b;font-size:12px;padding:14px}
+.st-pill{font-size:10px;font-weight:900;padding:3px 8px;border-radius:99px}
+.st-ok{background:#dcfce7;color:#166534}
+.st-warn{background:#fef3c7;color:#92400e}
+.filter-btn{padding:7px 6px;border-radius:8px;font-size:11px;font-weight:800;border:1px solid #cbd5e1;background:#f1f5f9;cursor:pointer}
+#ft-TODOS.act{background:#06241a;color:#fff}
+#ft-VERIFICAR{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+#ft-VERIFICAR.act{background:#d97706;color:#fff}
+#ft-DEUDA{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+#ft-DEUDA.act{background:#dc2626;color:#fff}
+#ft-CONFIRMADO{background:#dcfce7;color:#166534;border-color:#86efac}
+#ft-CONFIRMADO.act{background:#15803d;color:#fff}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:900;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#fff;border-top:1.5px solid #cbd5e1;padding:8px 10px;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.nav-btn{border:1.5px solid #e2e8f0;background:#f8fafc;border-radius:12px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:800;color:#475569;cursor:pointer}
+.nav-btn.active{background:linear-gradient(135deg,#06241a,#0f3d2e);color:#fff;border-color:#06241a}
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.65);z-index:1000;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal-card{background:#fff;border-radius:16px;padding:16px;width:100%;max-width:440px;max-height:90vh;overflow-y:auto}
+.pay-opt{border:1.5px solid #cbd5e1;border-radius:10px;padding:10px;margin-bottom:6px;font-size:13px;font-weight:800;cursor:pointer}
+.pay-opt.sel{border-color:#15803d;background:#f0fdf4;color:#166534}
+#toast{position:fixed;top:68px;left:50%;transform:translateX(-50%);background:#06241a;color:#fff;padding:9px 16px;border-radius:99px;font-size:12px;font-weight:800;z-index:2000;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.recibo-box{border:1.5px solid #06241a;border-radius:14px;overflow:hidden;background:#fff}
+.recibo-hdr{background:linear-gradient(135deg,#06241a,#124e3a);color:#fff;padding:12px;display:flex;align-items:center;gap:10px}
+.recibo-num{margin-left:auto;background:#d97706;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:900}
+.recibo-grid{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;border-bottom:1px dashed #cbd5e1}
+.recibo-grid span{display:block;font-size:9.5px;color:#64748b;font-weight:800;text-transform:uppercase}
+.recibo-tot{background:#f0fdf4;padding:12px}
+.recibo-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.recibo-row.big{font-size:16px;font-weight:900;color:#06241a;border-top:1px solid #bbf7d0;padding-top:6px}
+#sheet-modal{position:fixed;inset:0;background:#fff;z-index:1500;overflow-y:auto;padding:14px}
+.sheet-bar{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1.5px solid #e2e8f0;margin-bottom:12px}
+.excel-table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:10px}
+.excel-table th{background:#06241a;color:#fff;padding:7px 5px;text-align:left}
+.excel-table td{border-bottom:1px solid #e2e8f0;padding:7px 5px}
+.tot-row td{background:#fef3c7;font-weight:900}
+.fx-truck{position:fixed;bottom:90px;left:-60px;font-size:34px;z-index:1800;animation:drive 1.7s ease-in-out forwards}
+@keyframes drive{0%{left:-60px}100%{left:110%}}
+.fx-money{position:fixed;bottom:95px;font-size:28px;z-index:1800;animation:floatUp 1.4s ease-out forwards}
+@keyframes floatUp{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-180px)}}
+.fx-pop{position:fixed;top:45%;left:50%;transform:translate(-50%,-50%);font-size:44px;z-index:1800;animation:popFade 1.1s ease-out forwards}
+@keyframes popFade{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}40%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
+@media print{.no-print{display:none!important}#sheet-modal{position:static;padding:0}}
+
+  body{background:#e8efec!important}
+  header{background:linear-gradient(135deg,#041d15,#0b3b2c,#134e3b)!important;border-bottom:2px solid #d97706!important}
+  .card{border:1px solid #cbd5e1!important;border-radius:16px!important;box-shadow:0 8px 24px -4px rgba(6,36,26,.08)!important}
+  .doc-corp{border:2px solid #06241a;border-radius:12px;padding:16px;background:#fff}
+  .doc-top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #d97706;padding-bottom:10px;margin-bottom:12px}
+  .doc-badge{background:#06241a;color:#fbbf24;font-size:11px;font-weight:900;padding:5px 10px;border-radius:6px}
+
+
+  body{background:#e8efec!important}
+  header{background:linear-gradient(135deg,#041d15,#0b3b2c,#134e3b)!important;border-bottom:2px solid #d97706!important}
+  .card{border:1px solid #cbd5e1!important;border-radius:16px!important;box-shadow:0 8px 24px -4px rgba(6,36,26,.08)!important}
+  .doc-corp{border:2px solid #06241a;border-radius:12px;padding:16px;background:#fff}
+  .doc-top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #d97706;padding-bottom:10px;margin-bottom:12px}
+  .doc-badge{background:#06241a;color:#fbbf24;font-size:11px;font-weight:900;padding:5px 10px;border-radius:6px}
+
+
+  .doc-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .doc-kpi{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:8px;text-align:center}
+  .doc-kpi span{display:block;font-size:9px;font-weight:800;color:#166534}
+  .doc-kpi strong{font-size:14px;color:#06241a}
+  .doc-footer{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px;padding-top:10px}
+  .firma-linea{border-top:1.5px solid #334155;text-align:center;font-size:11px;font-weight:800;color:#334155;padding-top:4px}
+
+
+  @media print {
+    @page { size: portrait; margin: 10mm; }
+    body { background: #fff !important; padding: 0 !important; }
+    header, .container, .bottom-nav, .modal-backdrop, #toast, .no-print { display: none !important; }
+    #sheet-modal { position: static !important; display: block !important; padding: 0 !important; background: #fff !important; }
+    .doc-corp { border: 1.5px solid #06241a !important; box-shadow: none !important; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
+
+
+  .doc-corp { position: relative !important; overflow: hidden !important; }
+  .doc-corp::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('./logo.jpg') center/230px no-repeat;
+    opacity: 0.13;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .doc-corp > * { position: relative; z-index: 1; }
+
+
+  .nav-btn { position: relative !important; }
+  .nav-badge {
+    position: absolute; top: 4px; right: 8px;
+    background: #dc2626; color: #fff; font-size: 10px;
+    font-weight: 900; padding: 1px 6px; border-radius: 99px;
+  }
+
+
+  .excel-table th, .excel-table td {
+    padding: 9px 7px !important;
+    border-right: 1px solid rgba(148, 163, 184, 0.25) !important;
+  }
+  .doc-corp::before { z-index: 2 !important; opacity: 0.12 !important; }
+
+
+  .list-item:nth-child(odd) {
+    background: linear-gradient(135deg, #ffffff 0%, #effaf4 100%) !important;
+    border-color: #bbf7d0 !important;
+    border-left: 5px solid #15803d !important;
+  }
+  .list-item:nth-child(even) {
+    background: linear-gradient(135deg, #ffffff 0%, #fef9e7 100%) !important;
+    border-color: #fde68a !important;
+    border-left: 5px solid #d97706 !important;
+  }
+
+
+  .excel-table tbody tr:nth-child(odd):not(.tot-row) {
+    background-color: #dcfce7 !important;
+  }
+  .excel-table tbody tr:nth-child(even):not(.tot-row) {
+    background-color: #fef3c7 !important;
+  }
+  .excel-table tbody tr.tot-row td {
+    background: #fde68a !important;
+    border-top: 2px solid #b45309 !important;
+  }
+
+
+  #view-galpon .card:nth-of-type(1) {
+    background: linear-gradient(145deg, #ffffff 0%, #dcfce7 100%) !important;
+    border-left: 6px solid #15803d !important;
+  }
+  #view-galpon .card:nth-of-type(2) {
+    background: linear-gradient(145deg, #ffffff 0%, #e0f2fe 100%) !important;
+    border-left: 6px solid #0284c7 !important;
+  }
+  #view-galpon .card:nth-of-type(3) {
+    background: linear-gradient(145deg, #ffffff 0%, #fef3c7 100%) !important;
+    border-left: 6px solid #d97706 !important;
+  }
+
+</style>
+</head>
+<body>
+
+<div id="station-modal" class="modal-backdrop hide" style="z-index:2500;background:rgba(4,29,21,0.92);">
+  <div class="modal-card" style="text-align:center;border:2px solid #d97706;">
+    <div style="font-size:34px;margin-bottom:4px;">🐔</div>
+    <h3 style="color:#06241a;font-size:17px;margin-bottom:4px;">AVÍCOLA LA MACRINA</h3>
+    <p style="font-size:12px;color:#475569;margin-bottom:14px;">Selecciona el rol de este dispositivo</p>
+    <div style="display:grid;gap:9px;">
+      <button type="button" class="btn btn-primary" style="background:#166534;" onclick="fijarEstacion('galpon')">🌾 Estación Galpón (Cría e Insumos)</button>
+      <button type="button" class="btn btn-primary" onclick="fijarEstacion('planta')">⚖️ Estación Planta (Pesaje)</button>
+      <button type="button" class="btn btn-gold" onclick="fijarEstacion('logistica')">🚚 Estación Logística (Ruta)</button>
+      <button type="button" class="btn btn-outline" style="border-color:#06241a;" onclick="fijarEstacion('gerencia')">👑 Gerencia General (PIN)</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="hide"></div>
+<header><img src="" class="brand-logo" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #fbbf24;flex-shrink:0;"><div class="t"><h1 class="h">Granja Avícola La Macrina</h1><p>El Merey de Amana • Maturín</p></div><div class="pills"><div class="pill" id="sync-pill" onclick="pullCloud(true)"><span style="color:#4ade80;margin-right:3px;">●</span>En línea</div><div class="pill" id="save-pill">Guardado</div></div></header>
+
+<div id="radar-bar" style="background:#041d15;color:#e2e8f0;padding:6px 12px;display:flex;justify-content:center;gap:16px;font-size:11px;font-weight:800;border-bottom:1px solid rgba(251,191,36,.3);">
+  <span id="st-galpon">○ Galpón</span>
+  <span id="st-planta">○ Planta</span>
+  <span id="st-logistica">○ Chofer</span>
+  <span id="st-gerencia">○ Gerencia</span>
+</div>
+
+<div id="view-galpon" class="container hide">
+  <div class="grid-2" style="margin-bottom:12px;">
+    <div class="kpi-box"><div class="lbl">Pollos Vivos en Galpón</div><div class="val" id="gal-vivos">0</div><div class="sub" id="gal-mort">Mortalidad: 0 (0.0%)</div></div>
+    <div class="kpi-box"><div class="lbl">Alimento en Bodega</div><div class="val" id="gal-sacos">0 sacos</div><div class="sub" id="gal-conv">Conv. Alim: 0.00</div></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><div class="card-title">📋 Parte Diario de Galpón</div><span class="card-badge" id="gal-lote-lbl">SIN LOTE</span></div>
+    <label>Sacos Servidos Hoy</label>
+    <div class="grid-4" style="margin-bottom:8px;">
+      <button type="button" class="chip-btn" onclick="sumarInputGal('gal-in-sacos',1)">+1 saco</button>
+      <button type="button" class="chip-btn" onclick="sumarInputGal('gal-in-sacos',2)">+2 sacos</button>
+      <button type="button" class="chip-btn" onclick="sumarInputGal('gal-in-sacos',5)">+5 sacos</button>
+      <input type="number" step="0.5" id="gal-in-sacos" placeholder="0" style="text-align:center;padding:6px;">
+    </div>
+    <label>Mortalidad / Bajas Hoy</label>
+    <div class="grid-4" style="margin-bottom:8px;">
+      <button type="button" class="chip-btn" onclick="sumarInputGal('gal-in-mort',1)">+1 baja</button>
+      <button type="button" class="chip-btn" onclick="sumarInputGal('gal-in-mort',2)">+2 bajas</button>
+      <button type="button" class="chip-btn" onclick="sumarInputGal('gal-in-mort',5)">+5 bajas</button>
+      <input type="number" id="gal-in-mort" placeholder="0" style="text-align:center;padding:6px;">
+    </div>
+    <div id="gal-alerta-alim" class="hide" style="background:#fee2e2;color:#991b1b;padding:7px 10px;border-radius:8px;font-size:11.5px;font-weight:800;margin-bottom:8px;"></div>
+    <div class="field"><label>Tipo Alimento / Insumo</label><select id="gal-tipo-alim"><option>Engorde (40 kg)</option><option>Crecimiento (40 kg)</option><option>Iniciador (40 kg)</option><option>Vitaminas / Vacuna</option></select></div>
+    <button type="button" class="btn btn-primary" onclick="registrarParteGalpon()">✅ GUARDAR PARTE DIARIO</button>
+    <button type="button" class="btn btn-wa" style="margin-top:8px;" onclick="enviarParteGalponWA()">📲 Enviar Parte por WhatsApp</button>
+  </div>
+  <div class="card">
+    <div class="card-head"><div class="card-title">📦 Bodega y Nuevo Lote</div></div>
+    <div class="grid-2">
+      <div class="field"><label>Ingresar Sacos</label><input type="number" id="gal-add-sacos" placeholder="Ej. 100"></div>
+      <div class="field"><label>&nbsp;</label><button type="button" class="btn btn-gold" onclick="sumarSacosGalpon()">+ Sumar Alimento</button></div>
+    </div>
+    <div class="grid-2" style="margin-top:6px;padding-top:8px;border-top:1px dashed #cbd5e1;">
+      <div class="field"><label>Abrir Lote (Pollos)</label><input type="number" id="gal-nuevo-lote" placeholder="Ej. 2500"></div>
+      <div class="field"><label>&nbsp;</label><button type="button" class="btn btn-outline" onclick="abrirLoteGalpon()">🐣 Iniciar Lote</button></div>
+    </div>
+  </div>
+  <div class="card"><div class="card-head"><div class="card-title">🕒 Movimientos de Galpón</div></div><div id="gal-lista-movs"><div class="empty-state">Sin movimientos</div></div></div>
+</div>
+<div id="view-planta" class="container">
+  <div class="grid-2" style="margin-bottom:12px;"><div class="kpi-box"><div class="lbl">Pollos Hoy • Meta 200</div><div class="val" id="p-aves">0</div><div class="sub" id="p-am">AM: 0 | PM: 0</div><div class="bar-bg"><div class="bar-fill" id="p-bar"></div></div></div><div class="kpi-box"><div class="lbl">Peso Interno Planta</div><div class="val" id="p-kg">0.00 kg</div><div class="sub" id="p-prom">Prom: 0.00 kg/ave</div></div></div>
+  <div class="card"><div class="card-head"><div class="card-title">📦 Despachos Pendientes</div><span class="card-badge" id="p-ped-cnt">0</span></div><div id="p-lista-pedidos"><div class="empty-state">No hay pedidos pendientes</div></div></div>
+  <div class="card"><div class="card-head"><div class="card-title">⚖️ Pesaje en Planta</div><span class="card-badge" id="modo-lbl">POR LOTES</span></div>
+    <div class="grid-2"><div class="field"><label>Turno</label><select id="p-turno"><option value="AM">Mañana (AM)</option><option value="PM">Tarde (PM)</option></select></div><div class="field"><label>Báscula</label><select id="p-bascula" onchange="cambiarBascula()"><option value="Romana 300kg">Romana 300 kg</option><option value="Digital 50kg">Digital 50 kg (1x1)</option></select></div></div>
+    <div id="box-romana"><label>Selección Rápida</label><div class="grid-4" style="margin-bottom:10px;"><button type="button" class="chip-btn" onclick="setAves(20)">20 aves</button><button type="button" class="chip-btn" onclick="setAves(10)">10 aves</button><button type="button" class="chip-btn" onclick="setAves(5)">5 aves</button><button type="button" class="chip-btn" onclick="setAves(1)">1 ave</button></div><div class="grid-2"><div class="field"><label>Aves</label><input type="number" id="r-aves" value="20" oninput="calcPrev()"></div><div class="field"><label>Peso Neto (kg)</label><input type="number" step="0.01" id="r-bruto" placeholder="0.00" oninput="calcPrev()"></div></div><div class="preview-box"><span class="l">PESO LOTE</span><div style="text-align:right;"><div id="prev-neto" style="font-size:17px;">0.00 kg</div><div id="prev-prom" style="font-size:11px;color:#a7f3d0;">0.00 kg/ave</div></div></div><button type="button" class="btn btn-primary" onclick="guardarTanda()">✅ GUARDAR PESADA</button></div>
+    <div id="box-digital" class="hide"><div class="grid-2"><div class="field"><label id="ind-cnt">Pollo #1</label><input type="number" step="0.01" id="d-peso" placeholder="0.00"></div><div class="field"><label>&nbsp;</label><button type="button" class="btn btn-gold" onclick="addPollo()">+ Sumar Ave</button></div></div><div id="ind-list" style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;"></div><div id="ind-res" class="preview-box" style="display:none;"><span id="ind-tot-a">0 aves</span><span id="ind-tot-k">0.00 kg</span></div><button type="button" id="btn-cerrar-ind" class="btn btn-primary" style="display:none;" onclick="cerrarIndividual()">✅ GUARDAR TANDA 1x1</button></div></div>
+  <div class="card"><div class="card-head"><div class="card-title">📋 Pesadas de Hoy</div><span class="card-badge" id="t-count">0 tandas</span></div><div id="lista-tandas"><div class="empty-state">Sin pesadas hoy</div></div></div>
+</div>
+<div id="view-logistica" class="container hide">
+  <div class="card" style="background:linear-gradient(135deg,#06241a,#0f3d2e);color:#fff;"><div style="display:flex;justify-content:space-between;align-items:center;"><div class="a"><div style="font-size:10px;color:#a7f3d0;font-weight:800;">HOJA DE RUTA • LOGÍSTICA</div><div style="font-size:16px;font-weight:900;">Entregas y Cobros</div></div><div style="text-align:right;"><div style="font-size:10px;color:#fde68a;">TASA BCV</div><div style="font-size:15px;font-weight:900;">Bs <span id="log-tasa">52.00</span></div></div></div></div>
+  <div id="log-lista"><div class="card"><div class="empty-state">Sin entregas pendientes</div></div></div>
+  <div class="card"><div class="card-head"><div class="card-title">✅ Entregas Completadas</div><span class="card-badge" id="log-done-cnt">0</span></div><div id="log-done-lista"><div class="empty-state">Sin entregas completadas</div></div></div>
+</div>
+<div id="view-gerencia" class="container hide">
+  <div id="ger-lock" class="card" style="text-align:center;padding:24px 16px;"><div style="font-size:32px;margin-bottom:6px;">🔐</div><div class="card-title" style="margin-bottom:10px;">Acceso Gerencia</div><div class="field"><input type="password" id="ger-pin" placeholder="••••" maxlength="4" inputmode="numeric" oninput="if(this.value.length===4)desbloquearGerencia()" style="text-align:center;font-size:18px;letter-spacing:4px;"></div><button type="button" class="btn btn-primary" onclick="desbloquearGerencia()">Entrar a Gerencia</button></div>
+  <div id="ger-panel" class="hide">
+    <div class="card"><div class="grid-2"><div class="field"><label id="bcv-lbl">Tasa BCV (Bs/$)</label><input type="number" step="0.01" id="tasa-bcv" onchange="cambiarTasa(this.value)"></div><div class="kpi-box" style="padding:8px 10px;"><div class="lbl">Planta vs Ruta</div><div class="val" id="g-aves-planta" style="font-size:16px;">0 aves</div><div class="sub" id="g-aves-asig">0 asignadas</div></div></div><div class="preview-box" style="margin-top:6px;"><span class="f">FACTURADO HOY</span><div style="text-align:right;"><div id="g-tot-usd" style="font-size:18px;">$ 0.00</div><div id="g-tot-bs" style="font-size:11px;color:#a7f3d0;">Bs 0,00</div></div></div><div class="grid-3"><div class="fin-box"><div class="lbl">Confirmado</div><div class="val" id="g-conf">$0.00</div></div><div class="fin-box"><div class="lbl">Por Verificar</div><div class="val" id="g-verif">$0.00</div></div><div class="fin-box"><div class="lbl">Por Cobrar</div><div class="val" id="g-deuda">$0.00</div></div></div></div>
+    <div class="card" id="ger-galpon-box" style="border-left:5px solid #15803d;">
+      <div class="card-head"><div class="card-title">🌾 Monitor de Galpón e Insumos</div><span class="card-badge" id="gg-edad">SIN LOTE</span></div>
+      <div class="grid-3">
+        <div class="kpi-box" style="padding:8px;"><div class="lbl">Vivos</div><div class="val" id="gg-vivos" style="font-size:16px;">0</div><div class="sub" id="gg-mort">0% mort.</div></div>
+        <div class="kpi-box" style="padding:8px;"><div class="lbl">Alimento</div><div class="val" id="gg-sacos" style="font-size:16px;">0 sac</div><div class="sub" id="gg-dias">0 días</div></div>
+        <div class="kpi-box" style="padding:8px;"><div class="lbl">Conversión</div><div class="val" id="gg-conv" style="font-size:16px;">0.00</div><div class="sub">kg alim/pollo</div></div>
+      </div>
+      <div id="gg-alerta" class="hide" style="background:#fee2e2;color:#991b1b;padding:7px 10px;border-radius:8px;font-size:11.5px;font-weight:800;margin-top:8px;"></div>
+    </div>
+    <div class="card"><div class="card-head"><div class="card-title">🚚 Asignar Pedido Rápido</div><span class="card-badge">EN VIVO</span></div><div class="field"><label>Cliente / Pollera</label><input type="text" id="g-cli" list="dl-clientes" placeholder="Ej. Pollera El Centro" oninput="alEscribirCliente(this.value)"><datalist id="dl-clientes"></datalist></div><div id="g-deuda-aviso" class="hide" style="background:#fee2e2;color:#991b1b;padding:7px 10px;border-radius:8px;font-size:11.5px;font-weight:800;margin-bottom:8px;"></div><div class="grid-4" style="margin-bottom:8px;"><button type="button" class="chip-btn" onclick="setPedAves(10)">10 und</button><button type="button" class="chip-btn" onclick="setPedAves(20)">20 und</button><button type="button" class="chip-btn" onclick="setPedAves(30)">30 und</button><button type="button" class="chip-btn" onclick="setPedAves(50)">50 und</button></div><div class="grid-3"><div class="field"><label>Pollos</label><input type="number" id="g-aves" value="20" oninput="document.getElementById('g-sacos').value=Math.max(1,Math.ceil(this.value/10))"></div><div class="field"><label>Sacos</label><input type="number" id="g-sacos" value="2"></div><div class="field"><label>Precio $/kg</label><input type="number" step="0.01" id="g-precio" value="2.50"></div></div><div class="grid-2"><div class="field"><label>Teléfono</label><input type="tel" id="g-tel" placeholder="0414..."></div><div class="field"><label>Sector / Nota</label><input type="text" id="g-nota" placeholder="Ej. Centro"></div></div><button type="button" class="btn btn-gold" onclick="asignarPedido()">📲 ASIGNAR Y ENVIAR A LOGÍSTICA</button></div>
+    <div class="card"><div class="card-head"><div class="card-title">📋 Pedidos y Cuentas</div><span class="card-badge" id="g-ped-cnt">0</span></div><div class="grid-4" style="margin-bottom:10px;"><button type="button" class="filter-btn act" id="ft-TODOS" onclick="setFiltroGer('TODOS')">Todos</button><button type="button" class="filter-btn" id="ft-VERIFICAR" onclick="setFiltroGer('VERIFICAR')">Verificar</button><button type="button" class="filter-btn" id="ft-DEUDA" onclick="setFiltroGer('DEUDA')">Por Cobrar</button><button type="button" class="filter-btn" id="ft-CONFIRMADO" onclick="setFiltroGer('CONFIRMADO')">Confirmados</button></div><div id="g-lista-pedidos"><div class="empty-state">Sin pedidos</div></div></div>
+    <div class="card"><div class="card-head"><div class="card-title">📑 Reportes y Cierre de Jornada</div></div><div style="display:grid;gap:8px;"><button type="button" class="btn btn-outline" onclick="imprimirPDF('hoy')">📊 Planilla General de Ventas (PDF)</button><button type="button" class="btn btn-outline" onclick="imprimirPlantaPDF('hoy')">⚖️ Planilla Pesaje en Planta (PDF)</button><button type="button" class="btn btn-wa" onclick="enviarResumenWA()">📲 Enviar Resumen por WhatsApp</button><button type="button" class="btn btn-primary" onclick="cerrarJornada()">🔒 Cerrar Jornada y Archivar</button></div><div class="field" style="margin-top:12px;"><label>📅 Buscar Jornada por Fecha</label><div style="display:flex;gap:8px;"><input type="text" id="h-fecha-busq" placeholder="DD/MM/AAAA"><button type="button" class="btn btn-outline btn-sm" onclick="imprimirPDF('fecha')">🖨️ Ver</button></div><div id="lista-historial" style="margin-top:8px;"><div class="empty-state">Sin historial</div></div></div><div style="margin-top:10px;padding-top:10px;border-top:1px dashed #cbd5e1;"><label>🛠️ Respaldo de Seguridad</label><div class="grid-2"><button type="button" class="btn btn-outline btn-sm" onclick="exportarRespaldo()">📤 Copiar</button><button type="button" class="btn btn-outline btn-sm" onclick="importarRespaldo()">📥 Restaurar</button></div></div></div>
+    <div class="card" style="border:1.5px solid #d97706;">
+      <div id="mb-lock" style="text-align:center;padding:8px 0;">
+        <div style="font-size:12px;font-weight:900;color:#92400e;margin-bottom:6px;">🔐 ZONA MARCA BLANCA (PROVEEDOR)</div>
+        <button type="button" class="btn btn-outline btn-sm" style="margin:0 auto;border-color:#d97706;" onclick="desbloquearMarcaBlanca()">Desbloquear Configuración SaaS</button>
+      </div>
+      <div id="mb-body" class="hide">
+        <div class="card-head"><div class="card-title">🏷️ Configuración Marca Blanca</div><span class="card-badge">SAAS</span></div>
+        <div class="grid-2">
+          <div class="field"><label>Nombre Granja</label><input type="text" id="mb-nombre" placeholder="Avícola La Macrina"></div>
+          <div class="field"><label>Ubicación</label><input type="text" id="mb-lugar" placeholder="El Merey • Maturín"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Nueva Clave Maestra</label><input type="password" id="mb-master" placeholder="SoyGanador23$"></div>
+          <div class="field"><label>Logo (Galería)</label><input type="file" id="mb-logo" accept="image/*" style="font-size:11px;padding:7px;"></div>
+        </div>
+        <div class="field"><label>Clave Nube JSONBin (Opcional)</label><input type="text" id="mb-bin" placeholder="Dejar vacío para usar la actual"></div>
+        <button type="button" class="btn btn-gold" onclick="guardarMarcaBlanca()">💾 GUARDAR MARCA BLANCA</button>
+      </div>
+    </div>
+    </div>
+</div>
+
+</div>
+<div id="log-modal" class="modal-backdrop hide"><div class="modal-card"><div class="card-head"><div class="card-title" id="lm-titulo">Entregar Pedido</div><button type="button" class="btn btn-outline btn-sm" onclick="cerrarModalLog()">✕</button></div><div id="lm-info" style="background:#f0fdf4;padding:10px;border-radius:10px;font-size:13px;margin-bottom:10px;"></div><div class="field"><label>1. Kilos Pesados en Destino</label><input type="number" step="0.01" id="lm-kg" placeholder="0.00" oninput="calcModalLog()" style="font-size:20px;text-align:center;"></div><div class="preview-box"><span class="x">TOTAL A COBRAR</span><div style="text-align:right;"><div id="lm-tot-usd" style="font-size:18px;">$ 0.00</div><div id="lm-tot-bs" style="font-size:12px;">Bs 0,00</div></div></div><label>2. Forma de Pago</label><div id="opt-VERIFICAR" class="pay-opt sel" onclick="selPagoLog('VERIFICAR')">Pago Completo al Momento</div><div id="opt-ABONADO" class="pay-opt" onclick="selPagoLog('ABONADO')">Abono / Pago Parcial</div><div id="opt-CREDITO" class="pay-opt" onclick="selPagoLog('CREDITO')">Crédito Autorizado</div><div id="lm-abono-box" class="hide" style="margin-top:8px;"><div class="grid-2"><div class="field"><label>Moneda</label><select id="lm-abono-mon" onchange="calcAbonoLog()"><option value="USD">Dólares ($)</option><option value="BS">Bolívares (Bs)</option></select></div><div class="field"><label>Monto</label><input type="number" step="0.01" id="lm-pagado" oninput="calcAbonoLog()"></div></div><div id="lm-abono-conv" style="font-size:12px;font-weight:800;color:#2563eb;margin-bottom:8px;">Equivale: $0.00 | Resta: $0.00</div></div><div id="lm-pago-extra" class="grid-2" style="margin-top:8px;"><div class="field"><label>Método</label><select id="lm-metodo"><option>Pago Móvil</option><option>Dólares Efectivo</option><option>Transferencia</option><option>Bolívares Efectivo</option></select></div><div class="field"><label>Ref. (4 dígitos)</label><input type="text" id="lm-ref" placeholder="4829"></div></div><button type="button" class="btn btn-primary" style="margin-top:10px;" onclick="confirmarEntregaLog()">✅ LISTO: GUARDAR Y AVISAR</button></div></div>
+<div id="ticket-modal" class="modal-backdrop hide"><div class="modal-card"><div id="ticket-body"></div><button type="button" class="btn btn-primary" style="margin-top:10px;" onclick="document.getElementById('ticket-modal').classList.add('hide')">Cerrar Comprobante</button></div></div>
+<div id="sheet-modal" class="hide"><div class="sheet-bar no-print"><button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('sheet-modal').classList.add('hide')">← Volver</button><strong style="font-size:12px;">PLANILLA OFICIAL</strong><button type="button" class="btn btn-primary btn-sm" onclick="window.print()">🖨️ PDF</button></div><div id="sheet-content"></div><nav id="main-nav" class="bottom-nav"><button type="button" class="nav-btn active" id="nav-planta" onclick="setRol('planta')"><span style="font-size:18px;">⚖️</span><span class="nb">Planta</span></button><button type="button" class="nav-btn" id="nav-logistica" onclick="setRol('logistica')"><span style="font-size:18px;">🚚</span><span class="nb">Logística</span></button><button type="button" class="nav-btn" id="nav-gerencia" onclick="setRol('gerencia')"><span style="font-size:18px;">👑</span><span class="nb">Gerencia</span></button><button type="button" class="nav-btn" id="nav-galpon" onclick="setRol('galpon')"><span style="font-size:18px;">🌾</span><span>Galpón</span></button>
+</nav>
+<script>
+const K_BIN="$2a$10$672cR0CkCXw5jpyj7OP6iuQwu4txDB3s8163B04DNsima.GxxQNga",PIN="1401",SK="macrina_pro_state",BK="macrina_pro_bin_id";
+const ROL=(new URLSearchParams(location.search)).get("rol")||"gerencia";
+let state=JSON.parse(localStorage.getItem(SK))||{fecha:new Date().toLocaleDateString("es-VE"),tasaBCV:52,tandas:[],pedidos:[],historial:[],clientes:{}};
+let indPollos=[],pedLogId=null,pagoLog="VERIFICAR",fGer="TODOS",_ts=0;
+const $=id=>document.getElementById(id);
+function toast(m){const t=$("toast");if(!t)return;t.textContent=m;t.classList.remove("hide");clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.add("hide"),2600);}
+function animarTema(tp){const el=document.createElement("div");if(tp==="pago"){[25,50,75].forEach((p,i)=>setTimeout(()=>{const m=document.createElement("div");m.className="fx-money";m.style.left=p+"%";m.textContent=i%2?"💵":"💰";document.body.appendChild(m);setTimeout(()=>m.remove(),1500);},i*120));return;}el.className=tp==="camion"?"fx-truck":"fx-pop";el.textContent=tp==="camion"?"🚚💨":"🐔⚖️";document.body.appendChild(el);setTimeout(()=>el.remove(),1800);}
+function sonarAlerta(tp){if(Date.now()-_ts<600)return;_ts=Date.now();if(navigator.vibrate)navigator.vibrate([180,70,300]);try{const c=new(window.AudioContext||window.webkitAudioContext)();if(c.state==="suspended")c.resume();if(tp==="camion"){const f=c.createBiquadFilter();f.type="lowpass";f.frequency.setValueAtTime(220,c.currentTime);f.connect(c.destination);const o=c.createOscillator(),l=c.createOscillator(),lg=c.createGain(),g=c.createGain();o.type="sawtooth";o.frequency.setValueAtTime(38,c.currentTime);o.frequency.exponentialRampToValueAtTime(92,c.currentTime+0.65);l.type="sine";l.frequency.setValueAtTime(18,c.currentTime);lg.gain.setValueAtTime(14,c.currentTime);l.connect(lg);lg.connect(o.frequency);g.gain.setValueAtTime(0.01,c.currentTime);g.gain.linearRampToValueAtTime(0.85,c.currentTime+0.12);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+1.15);o.connect(g);g.connect(f);o.start();l.start();o.stop(c.currentTime+1.18);l.stop(c.currentTime+1.18);}else if(tp==="caja"){[2637,3951,5274].forEach((fr,i)=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.setValueAtTime(fr,c.currentTime+0.05);g.gain.setValueAtTime(0.6/(i+1),c.currentTime+0.05);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+1.1);o.connect(g);g.connect(c.destination);o.start(c.currentTime+0.05);o.stop(c.currentTime+1.12);});}else{[523.25,392].forEach((fr,i)=>{const o=c.createOscillator(),g=c.createGain();o.type="triangle";const t0=c.currentTime+i*0.16;o.frequency.setValueAtTime(fr,t0);g.gain.setValueAtTime(0.7,t0);g.gain.exponentialRampToValueAtTime(0.001,t0+1.2);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+1.22);});}}catch(e){}}
+async function getBin(){return "6b2fa01e20bf432c7463839";}
+async function pushCloud(){const p=$("sync-pill"),b=await getBin();if(!b)return;try{const r=await fetch("https://" + "api.jsonbin.io/v3/b/"+b,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K_BIN},body:JSON.stringify(state)});if(r.ok&&p)p.textContent="● En línea";}catch(e){if(p)p.textContent="● Sin red";}}
+async function pullCloud(m){const b=await getBin();if(!b)return;try{const r=await fetch("https://" + "api.jsonbin.io/v3/b/"+b+"/latest",{headers:{"X-Master-Key":K_BIN}});if(r.ok){const d=await r.json();if(d?.record?.fecha){const pP=state.pedidos.length,pC=state.pedidos.filter(x=>x.estadoPago==="CONFIRMADO").length,pV=state.pedidos.filter(x=>x.estadoPedido==="ENTREGADO"&&(x.estadoPago==="VERIFICAR"||x.estadoPago==="ABONADO")).length;state=d.record;localStorage.setItem(SK,JSON.stringify(state));if(state.pedidos.length>pP&&(ROL==="planta"||ROL==="logistica")){sonarAlerta("pedido");toast("🔔 Nuevo pedido");}if(state.pedidos.filter(x=>x.estadoPago==="VERIFICAR"||x.estadoPago==="ABONADO").length>pV&&ROL==="gerencia"){sonarAlerta("pedido");toast("💰 Cobro por aprobar");}if(state.pedidos.filter(x=>x.estadoPago==="CONFIRMADO").length>pC&&ROL==="logistica"){sonarAlerta("caja");toast("✅ Pago confirmado");}renderAll();if(m)toast("✅ Sincronizado");}}}catch(e){}}
+function saveLocal(){localStorage.setItem(SK,JSON.stringify(state));renderAll();pushCloud();}
+function setRol(r){["galpon","planta","logistica","gerencia"].forEach(x=>{$("view-"+x)?.classList.toggle("hide",x!==r);$("nav-"+x)?.classList.toggle("active",x===r);});renderAll();}
+function desbloquearGerencia(){if($("ger-pin")?.value===PIN){$("ger-lock").classList.add("hide");$("ger-panel").classList.remove("hide");renderAll();}else toast("❌ PIN incorrecto");$("ger-pin").value="";}
+function cambiarBascula(){const d=$("p-bascula")?.value==="Digital 50kg";$("box-romana")?.classList.toggle("hide",d);$("box-digital")?.classList.toggle("hide",!d);$("modo-lbl").textContent=d?"POLLO POR POLLO":"POR LOTES";}
+function setAves(n){$("r-aves").value=n;calcPrev();}
+function calcPrev(){const a=+$("r-aves").value||0,b=+$("r-bruto").value||0;$("prev-neto").textContent=b.toFixed(2)+" kg";$("prev-prom").textContent=(a>0?b/a:0).toFixed(2)+" kg/ave";}
+function guardarTanda(){const t=$("p-turno").value,a=+$("r-aves").value||0,n=+$("r-bruto").value||0;if(a<=0||n<=0)return toast("⚠ Verifica datos");state.tandas.unshift({id:Date.now(),turno:t,bascula:"Romana 300 kg",aves:a,neto:n,hora:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})});$("r-bruto").value="";calcPrev();animarTema("pesaje");saveLocal();toast("✅ Registrado");}
+function addPollo(){const i=$("d-peso"),p=+i.value||0;if(p<=0)return;indPollos.push(p);i.value="";renderInd();}
+function delInd(i){indPollos.splice(i,1);renderInd();}
+function renderInd(){$("ind-cnt").textContent="Pollo #"+(indPollos.length+1);$("ind-list").innerHTML=indPollos.map((w,i)=>`<span class="chip-btn" onclick="delInd(${i})">#${i+1}: ${w.toFixed(2)}kg ×</span>`).join("");$("ind-res").style.display=indPollos.length?"flex":"none";$("btn-cerrar-ind").style.display=indPollos.length?"flex":"none";$("ind-tot-a").textContent=indPollos.length+" aves";$("ind-tot-k").textContent=indPollos.reduce((s,x)=>s+x,0).toFixed(2)+" kg";}
+function cerrarIndividual(){if(!indPollos.length)return;state.tandas.unshift({id:Date.now(),turno:$("p-turno").value,bascula:"Digital 50 kg",aves:indPollos.length,neto:+indPollos.reduce((s,x)=>s+x,0).toFixed(2),hora:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})});indPollos=[];renderInd();animarTema("pesaje");saveLocal();toast("✅ Tanda sumada");}
+function despacharDePlanta(id){const p=state.pedidos.find(x=>x.id===id);if(p){p.estadoPedido="EN_RUTA";animarTema("camion");saveLocal();toast("🚚 Despachado");}}
+function marcarEnRutaLog(id){despacharDePlanta(id);}
+function abrirModalLog(id){const p=state.pedidos.find(x=>x.id===id);if(!p)return;pedLogId=id;$("lm-titulo").textContent="Entregar "+p.num+" • "+p.cli;$("lm-info").textContent="Lleva: "+p.aves+" pollos ("+p.sacos+" sacos) • $"+p.precio.toFixed(2)+"/kg";$("lm-kg").value="";$("lm-pagado").value="";$("lm-ref").value="";selPagoLog("VERIFICAR");calcModalLog();$("log-modal").classList.remove("hide");}
+function cerrarModalLog(){$("log-modal").classList.add("hide");pedLogId=null;}
+function selPagoLog(t){pagoLog=t;["VERIFICAR","ABONADO","CREDITO"].forEach(k=>$("opt-"+k)?.classList.toggle("sel",k===t));$("lm-pago-extra")?.classList.toggle("hide",t==="CREDITO");$("lm-abono-box")?.classList.toggle("hide",t!=="ABONADO");calcAbonoLog();}
+function calcModalLog(){const p=state.pedidos.find(x=>x.id===pedLogId);if(!p)return;const u=(+$("lm-kg").value||0)*p.precio;$("lm-tot-usd").textContent="$ "+u.toFixed(2);$("lm-tot-bs").textContent="Bs "+(u*state.tasaBCV).toLocaleString("es-VE",{minimumFractionDigits:2});calcAbonoLog();}
+function calcAbonoLog(){const p=state.pedidos.find(x=>x.id===pedLogId);if(!p)return;const tot=(+$("lm-kg").value||0)*p.precio,m=+$("lm-pagado").value||0,ab=$("lm-abono-mon").value==="BS"?m/state.tasaBCV:m;$("lm-abono-conv").textContent="Equivale: $"+ab.toFixed(2)+" | Resta: $"+Math.max(0,tot-ab).toFixed(2);}
+function confirmarEntregaLog(){const p=state.pedidos.find(x=>x.id===pedLogId);if(!p)return;const kg=+$("lm-kg").value||0;if(kg<=0)return toast("⚠ Escribe los kilos");const u=+(kg*p.precio).toFixed(2),m=+$("lm-pagado").value||0;p.kg=kg;p.usd=u;p.bs=+(u*state.tasaBCV).toFixed(2);p.tasa=state.tasaBCV;p.estadoPedido="ENTREGADO";p.estadoPago=pagoLog;p.pagado=pagoLog==="VERIFICAR"?u:(pagoLog==="ABONADO"?+($("lm-abono-mon").value==="BS"?m/state.tasaBCV:m).toFixed(2):0);p.metodo=pagoLog==="CREDITO"?"Crédito":$("lm-metodo").value;p.ref=$("lm-ref").value.trim();cerrarModalLog();sonarAlerta("pedido");saveLocal();toast("✅ Entrega enviada");const t="*ENTREGA - LA MACRINA*\n"+p.num+" • "+p.cli+"\n"+p.aves+" pollos • "+p.kg.toFixed(2)+" kg\nTotal: $"+p.usd.toFixed(2)+" ("+p.estadoPago+")";abrirWA(t, "584249258061");}
+function cambiarTasa(v){if(+v>0){state.tasaBCV=+v;saveLocal();}}
+function fetchBCV(){fetch("https://dolarapi.com").then(r=>r.json()).then(d=>{if(d?.promedio){state.tasaBCV=+d.promedio.toFixed(2);$("tasa-bcv").value=state.tasaBCV;$("bcv-lbl").textContent="Tasa BCV al día";saveLocal();}}).catch(()=>{});}
+function setPedAves(n){$("g-aves").value=n;$("g-sacos").value=Math.max(1,Math.ceil(n/10));}
+function verificarDeudaCliente(v){const b=$("g-deuda-aviso"),n=(v||"").trim().toLowerCase();let d=0;state.pedidos.forEach(p=>{if(p.cli.toLowerCase()===n&&p.estadoPedido==="ENTREGADO")d+=Math.max(0,p.usd-(p.pagado||0));});if(n&&d>0.01){b.textContent="⚠ Saldo pendiente: $"+d.toFixed(2);b.classList.remove("hide");}else b.classList.add("hide");}
+function alEscribirCliente(v){verificarDeudaCliente(v);const c=state.clientes?.[(v||"").trim().toLowerCase()];if(c){if(c.tel)$("g-tel").value=c.tel;if(c.nota)$("g-nota").value=c.nota;}}
+function asignarPedido(){const cli=$("g-cli").value.trim(),aves=+$("g-aves").value||0,precio=+$("g-precio").value||0,sacos=+$("g-sacos").value||0,tel=$("g-tel").value.trim(),nota=$("g-nota").value.trim();if(!cli||aves<=0||precio<=0)return toast("⚠ Completa los datos");if(!state.clientes)state.clientes={};state.clientes[cli.toLowerCase()]={nombre:cli,tel,nota};state.pedidos.unshift({id:Date.now(),num:"P-"+String(state.pedidos.length+1).padStart(3,"0"),cli,aves,precio,sacos,tel,nota,estadoPedido:"ASIGNADO",kg:0,usd:0,bs:0,tasa:state.tasaBCV,estadoPago:"PENDIENTE",pagado:0,metodo:"",ref:""});$("g-cli").value="";$("g-deuda-aviso").classList.add("hide");sonarAlerta("camion");animarTema("camion");saveLocal();toast("🚚 Orden enviada");}
+function confirmarPagoGerencia(id){const p=state.pedidos.find(x=>x.id===id);if(p){p.estadoPago="CONFIRMADO";p.pagado=p.usd;sonarAlerta("caja");animarTema("pago");saveLocal();toast("💰 Pago aprobado");}}
+function registrarAbonoGerencia(id){const p=state.pedidos.find(x=>x.id===id);if(!p)return;const r=Math.max(0,p.usd-(p.pagado||0)),m=prompt("Saldo: $"+r.toFixed(2)+" (D=Dolares, B=Bs):","D");if(!m)return;const esBs=m.trim().toUpperCase().startsWith("B"),v=+prompt(esBs?"Monto en Bs:":"Monto en $:")||0;if(v<=0)return;p.pagado=+((p.pagado||0)+(esBs?v/state.tasaBCV:v)).toFixed(2);if(p.pagado>=p.usd-0.01){p.pagado=p.usd;p.estadoPago="CONFIRMADO";}else p.estadoPago="ABONADO";sonarAlerta("caja");animarTema("pago");saveLocal();toast("💵 Abono registrado");}
+function borrarPedido(id){if(confirm("¿Eliminar pedido?")){state.pedidos=state.pedidos.filter(x=>x.id!==id);saveLocal();}}
+function setFiltroGer(f){fGer=f;["TODOS","VERIFICAR","DEUDA","CONFIRMADO"].forEach(k=>$("ft-"+k)?.classList.toggle("act",k===f));renderAll();}
+function verTicket(id){const p=state.pedidos.find(x=>x.id===id);if(!p)return;window._tid=id;const r=Math.max(0,p.usd-(p.pagado||0)),ok=p.estadoPago==="CONFIRMADO";$("ticket-body").innerHTML=`<div class="recibo-box"><div class="recibo-hdr"><div><h3>AVÍCOLA LA MACRINA</h3><p>El Merey de Amana • Maturín</p></div><span class="recibo-num">${p.num}</span></div><div class="recibo-grid"><div><span>Cliente</span><strong>${p.cli}</strong></div><div><span>Fecha</span><strong>${state.fecha}</strong></div><div><span>Cantidad</span><strong>${p.aves} pollos (${p.sacos} sacos)</strong></div><div><span>Peso</span><strong>${p.kg.toFixed(2)} kg</strong></div><div><span>Precio/kg</span><strong>$$${p.precio.toFixed(2)}</strong></div><div><span>Pago</span><strong>${p.metodo||"Pend."}</strong></div></div><div class="recibo-tot"><div class="recibo-row"><span>Total Bs:</span><strong>Bs ${p.bs.toLocaleString("es-VE",{minimumFractionDigits:2})}</strong></div><div class="recibo-row"><span>Abonado:</span><strong>$$${(p.pagado||0).toFixed(2)}</strong></div>${r>0.01?`<div class="recibo-row"><span>Resta:</span><strong style="color:#dc2626;">$$${r.toFixed(2)}</strong></div>`:""}<div class="recibo-row big"><span>TOTAL USD:</span><span>$$${p.usd.toFixed(2)}</span></div><div style="text-align:center;margin-top:8px;"><span style="background:${ok?"#15803d":"#d97706"};color:#fff;padding:4px 12px;border-radius:99px;font-size:11px;font-weight:800;">${ok?"✓ PAGO CONFIRMADO":p.estadoPago}</span></div></div></div><button type="button" class="btn btn-wa" style="margin-top:12px;" onclick="enviarComprobanteWa()">📲 Enviar Comprobante por WhatsApp</button>`;$("ticket-modal").classList.remove("hide");}
+function enviarComprobanteWa(){const p=state.pedidos.find(x=>x.id===window._tid);if(!p)return;const r=Math.max(0,p.usd-(p.pagado||0)),t="*COMPROBANTE - AVÍCOLA LA MACRINA*\nNota: "+p.num+"\nCliente: "+p.cli+"\nFecha: "+state.fecha+"\nDetalle: "+p.aves+" pollos • "+p.kg.toFixed(2)+" kg\nTotal: $"+p.usd.toFixed(2)+" (Bs "+p.bs.toLocaleString("es-VE",{minimumFractionDigits:2})+")\nPagado: $"+(p.pagado||0).toFixed(2)+" | Resta: $"+r.toFixed(2)+"\nEstatus: "+p.estadoPago;abrirWA(t, x.tel);}
+function enviarResumenWA(){const a=state.tandas.reduce((s,x)=>s+x.aves,0),e=state.pedidos.filter(p=>p.estadoPedido==="ENTREGADO"),u=e.reduce((s,x)=>s+x.usd,0),c=e.filter(x=>x.estadoPago==="CONFIRMADO").reduce((s,x)=>s+x.pagado,0);const t="*RESUMEN LA MACRINA* ("+state.fecha+")\n• Planta: "+a+" pollos\n• Facturado: $"+u.toFixed(2)+"\n• Confirmado: $"+c.toFixed(2);abrirWA(t, "584249258061");}
+function cerrarJornada(){if(!confirm("¿Cerrar jornada?"))return;const e=state.pedidos.filter(p=>p.estadoPedido==="ENTREGADO");state.historial.unshift({fecha:state.fecha,aves:state.tandas.reduce((s,x)=>s+x.aves,0),kgPlanta:state.tandas.reduce((s,x)=>s+x.neto,0),kg:e.reduce((s,x)=>s+x.kg,0),usd:e.reduce((s,x)=>s+x.usd,0),tandas:state.tandas,detalle:state.pedidos});state.tandas=[];state.pedidos=[];state.fecha=new Date().toLocaleDateString("es-VE");saveLocal();}
+function exportarRespaldo(){navigator.clipboard.writeText(JSON.stringify(state)).then(()=>toast("📋 Copiado"));}
+function importarRespaldo(){const t=prompt("Pega respaldo:");if(t){try{state=JSON.parse(t);saveLocal();}catch(e){}}}
+function abrirPlanillaNativa(h){$("sheet-content").innerHTML=h;$("sheet-modal").classList.remove("hide");}
+function imprimirPlantaPDF(m){let l=state.tandas,f=state.fecha;if(m==="fecha"){const h=state.historial.find(x=>x.fecha===$("h-fecha-busq")?.value.trim());if(!h)return toast("⚠ No encontrado");l=h.tandas||[];f=h.fecha;}if(!l.length)return toast("⚠ Sin pesadas");const a=l.reduce((s,x)=>s+x.aves,0),k=l.reduce((s,x)=>s+x.neto,0);const r=l.map((t,i)=>`<tr><td>${i+1}</td><td>${t.turno}</td><td>${t.bascula}</td><td>${t.aves}</td><td>${t.neto.toFixed(2)}</td><td>${t.hora}</td></tr>`).join("");abrirPlanillaNativa(`<div class="doc-corp"><h2>AVÍCOLA LA MACRINA - PESAJE PLANTA (<small>${f}</small>)</h2><p>Total Aves: ${a} | Peso Neto: ${k.toFixed(2)} kg</p><table class="excel-table"><thead><tr><th>#</th><th>Turno</th><th>Equipo</th><th>Aves</th><th>Neto kg</th><th>Hora</th></tr></thead><tbody>${r}<tr class="tot-row"><td colspan="3">TOTAL</td><td>${a}</td><td>${k.toFixed(2)}</td><td>-</td></tr></tbody></table></div>`);}
+function imprimirPDF(m){let l=state.pedidos,f=state.fecha;if(m==="fecha"){const h=state.historial.find(x=>x.fecha===$("h-fecha-busq").value.trim());if(!h)return toast("⚠ No encontrado");l=h.detalle||[];f=h.fecha;}const u=l.reduce((s,x)=>s+(x.usd||0),0);const r=l.map(p=>`<tr><td>${p.num}</td><td>${p.cli}</td><td>${p.aves}</td><td>${(p.kg||0).toFixed(2)}</td><td>$$${(p.usd||0).toFixed(2)}</td><td>${p.estadoPago}</td></tr>`).join("");abrirPlanillaNativa(`<div class="doc-corp"><h2>AVÍCOLA LA MACRINA - REPORTE VENTAS (<small>${f}</small>)</h2><p>Tasa BCV: Bs ${state.tasaBCV}</p><table class="excel-table"><thead><tr><th>Doc</th><th>Cliente</th><th>Aves</th><th>Kilos</th><th>Total $</th><th>Estatus</th></tr></thead><tbody>${r}<tr class="tot-row"><td colspan="4">TOTAL</td><td>$$${u.toFixed(2)}</td><td>-</td></tr></tbody></table></div>`);}
+
+function confirmarPagoGerencia(id){
+  const x = state.pedidos.find(a => a.id === id);
+  if(!x) return;
+  x.estadoPago = "CONFIRMADO"; x.pagado = x.usd;
+  sonarAlerta("caja"); animarTema("pago");
+  saveLocal(); toast("Pago aprobado");
+}
+function borrarPedido(id){
+  if(confirm("Eliminar pedido?")){
+    state.pedidos = state.pedidos.filter(a => a.id !== id);
+    saveLocal();
+  }
+}
+function setFiltroGer(fl){
+  fGer = fl;
+  ["TODOS","VERIFICAR","DEUDA","CONFIRMADO"].forEach(k => {
+    $("ft-"+k)?.classList.toggle("act", k === fl);
+  });
+  renderAll();
+}
+function cerrarJornada(){
+  if(!confirm("Cerrar jornada?")) return;
+  const e = state.pedidos.filter(a => a.estadoPedido === "ENTREGADO");
+  state.historial.unshift({
+    fecha: state.fecha,
+    aves: state.tandas.reduce((s,x)=>s+x.aves,0),
+    kg: e.reduce((s,x)=>s+x.kg,0),
+    usd: e.reduce((s,x)=>s+x.usd,0),
+    tandas: state.tandas, detalle: state.pedidos
+  });
+  state.tandas = []; state.pedidos = [];
+  state.fecha = new Date().toLocaleDateString("es-VE");
+  saveLocal();
+}
+function exportarRespaldo(){
+  navigator.clipboard.writeText(JSON.stringify(state));
+  toast("Respaldo copiado");
+}
+function importarRespaldo(){
+  const t = prompt("Pega respaldo:");
+  if(t){ try{ state = JSON.parse(t); saveLocal(); }catch(e){} }
+}
+
+function registrarAbonoGerencia(id){
+  const x = state.pedidos.find(a => a.id === id);
+  if(!x) return;
+  const r = Math.max(0, x.usd - (x.pagado || 0));
+  const m = prompt("Resta: $"+r.toFixed(2)+" (D=USD, B=Bs):", "D");
+  if(!m) return;
+  const bs = m.trim().toUpperCase().startsWith("B");
+  const v = +prompt(bs ? "Monto Bs:" : "Monto $:") || 0;
+  if(v <= 0) return;
+  x.pagado = +((x.pagado||0) + (bs ? v/state.tasaBCV : v)).toFixed(2);
+  if(x.pagado >= x.usd - 0.01){
+    x.pagado = x.usd; x.estadoPago = "CONFIRMADO";
+  } else { x.estadoPago = "ABONADO"; }
+  sonarAlerta("caja"); animarTema("pago");
+  saveLocal(); toast("Abono registrado");
+}
+function enviarComprobanteWa(){
+  const x = state.pedidos.find(a => a.id === window._tid);
+  if(!x) return;
+  const r = Math.max(0, x.usd - (x.pagado || 0));
+  const t = [
+    "*COMPROBANTE - AVICOLA LA MACRINA*",
+    "Nota: " + x.num + " | Cliente: " + x.cli,
+    "Fecha: " + state.fecha,
+    "Detalle: " + x.aves + " pollos (" + x.kg.toFixed(2) + " kg)",
+    "Total: $" + x.usd.toFixed(2),
+    "Pagado: $" + (x.pagado||0).toFixed(2) + " | Resta: $" + r.toFixed(2),
+    "Estatus: " + x.estadoPago
+  ].join("\n");
+  abrirWA(typeof msg!=="undefined"?msg:t, typeof x!=="undefined"&&x?.tel?x.tel:"584249258061");
+}
+function enviarResumenWA(){
+  const a = state.tandas.reduce((s,x)=>s+x.aves,0);
+  const e = state.pedidos.filter(x=>x.estadoPedido==="ENTREGADO");
+  const u = e.reduce((s,x)=>s+x.usd,0);
+  const t = "*RESUMEN LA MACRINA* ("+state.fecha+")\nPlanta: "+a+" pollos\nFacturado: $"+u.toFixed(2);
+  abrirWA(typeof msg!=="undefined"?msg:t, typeof x!=="undefined"&&x?.tel?x.tel:"584249258061");
+}
+function abrirPlanillaNativa(h){
+  $("sheet-content").innerHTML = h;
+  $("sheet-modal").classList.remove("hide");
+}
+
+function renderAll(){
+  const aAM = state.tandas.filter(t=>t.turno==="AM").reduce((s,x)=>s+x.aves,0);
+  const aPM = state.tandas.filter(t=>t.turno==="PM").reduce((s,x)=>s+x.aves,0);
+  const totA = aAM + aPM, totK = state.tandas.reduce((s,x)=>s+x.neto,0);
+  $("p-aves").textContent = totA;
+  $("p-am").textContent = "AM: " + aAM + " | PM: " + aPM;
+  $("p-bar").style.width = Math.min(100, (totA/200)*100) + "%";
+  $("p-kg").textContent = totK.toFixed(2) + " kg";
+  $("p-prom").textContent = "Prom: " + (totA>0 ? totK/totA : 0).toFixed(2) + " kg/ave";
+  $("t-count").textContent = state.tandas.length + " tandas";
+
+  const pPend = state.pedidos.filter(x=>x.estadoPedido==="ASIGNADO");
+  $("p-ped-cnt").textContent = pPend.length;
+  $("p-lista-pedidos").innerHTML = pPend.length ? pPend.map(x =>
+    '<div class="list-item"><div><strong>'+x.num+' • '+x.cli+'</strong><br><span>'+x.aves+' pollos ('+x.sacos+' sacos)</span></div><button type="button" class="btn btn-primary btn-sm" onclick="despacharDePlanta('+x.id+')">Despachar</button></div>'
+  ).join("") : '<div class="empty-state">No hay pedidos pendientes</div>';
+
+  $("lista-tandas").innerHTML = state.tandas.length ? state.tandas.map(t =>
+    '<div class="list-item"><div><strong>'+t.turno+' • '+t.aves+' pollos • '+t.neto.toFixed(2)+' kg</strong><br><span style="font-size:11px;color:#475569;">'+t.bascula+' • '+t.hora+'</span></div><span>🔒</span></div>'
+  ).join("") : '<div class="empty-state">Sin pesadas hoy</div>';
+
+  $("log-tasa").textContent = state.tasaBCV.toFixed(2);
+  const pedLog = state.pedidos.filter(x => x.estadoPedido !== "ENTREGADO");
+  $("log-lista").innerHTML = pedLog.length ? pedLog.map(x =>
+    '<div class="card"><div class="card-head"><div class="card-title">'+x.num+' • '+x.cli+'</div><span class="card-badge">'+x.estadoPedido+'</span></div><p style="font-size:13px;margin-bottom:8px;">📦 <b>'+x.aves+' pollos</b> ('+x.sacos+' sacos) • <b>$'+x.precio.toFixed(2)+'/kg</b></p><div class="grid-2">'+(x.estadoPedido==="ASIGNADO"?'<button type="button" class="btn btn-outline" onclick="marcarEnRutaLog('+x.id+')">Cargar</button>':'<div></div>')+'<button type="button" class="btn btn-primary" onclick="abrirModalLog('+x.id+')">Registrar Entrega</button></div></div>'
+  ).join("") : '<div class="card"><div class="empty-state">Sin entregas pendientes</div></div>';
+
+  const done = state.pedidos.filter(x => x.estadoPedido === "ENTREGADO");
+  $("log-done-cnt").textContent = done.length;
+  $("log-done-lista").innerHTML = done.length ? done.map(x =>
+    '<div class="list-item"><div><strong>'+x.num+' • '+x.cli+' ($'+x.usd.toFixed(2)+')</strong><br><span style="font-size:11px;">'+x.kg.toFixed(2)+' kg • '+x.metodo+'</span></div><span class="st-pill '+(x.estadoPago==="CONFIRMADO"?"st-ok":"st-warn")+'">'+x.estadoPago+'</span></div>'
+  ).join("") : '<div class="empty-state">Sin entregas completadas</div>';
+
+  const totUsd = done.reduce((s,x)=>s+x.usd,0), totBs = done.reduce((s,x)=>s+x.bs,0);
+  $("g-aves-planta").textContent = totA + " aves";
+  $("g-aves-asig").textContent = state.pedidos.reduce((s,x)=>s+x.aves,0) + " asignadas";
+  $("g-tot-usd").textContent = "$ " + totUsd.toFixed(2);
+  $("g-tot-bs").textContent = "Bs " + totBs.toLocaleString("es-VE",{minimumFractionDigits:2});
+  $("g-conf").textContent = "$" + done.filter(x=>x.estadoPago==="CONFIRMADO").reduce((s,x)=>s+x.pagado,0).toFixed(2);
+  $("g-verif").textContent = "$" + done.filter(x=>x.estadoPago==="VERIFICAR"||x.estadoPago==="ABONADO").reduce((s,x)=>s+x.pagado,0).toFixed(2);
+  $("g-deuda").textContent = "$" + done.reduce((s,x)=>s+Math.max(0,x.usd-(x.pagado||0)),0).toFixed(2);
+  $("g-ped-cnt").textContent = state.pedidos.length;
+  const dl = $("dl-clientes");
+  if(dl && state.clientes) dl.innerHTML = Object.values(state.clientes).map(c=>'<option value="'+c.nombre+'">').join("");
+  let lG = state.pedidos;
+  if(fGer==="VERIFICAR") lG = lG.filter(x=>x.estadoPago==="VERIFICAR"||x.estadoPago==="ABONADO");
+  if(fGer==="DEUDA") lG = lG.filter(x=>x.estadoPedido==="ENTREGADO"&&(x.usd-(x.pagado||0))>0.01);
+  if(fGer==="CONFIRMADO") lG = lG.filter(x=>x.estadoPago==="CONFIRMADO");
+  $("g-lista-pedidos").innerHTML = lG.length ? lG.map(x =>
+    '<div class="list-item" style="flex-direction:column;align-items:stretch;gap:6px;"><div style="display:flex;justify-content:space-between;"><strong>'+x.num+' • '+x.cli+'</strong><span style="font-size:11px;font-weight:800;color:#b45309;">'+x.estadoPedido+' • '+x.estadoPago+'</span></div><div style="font-size:12px;color:#475569;">'+x.aves+' pollos ('+x.sacos+' sacos) • '+(x.kg?x.kg.toFixed(2)+' kg = $'+x.usd.toFixed(2):'Sin pesar')+'</div><div style="display:flex;gap:6px;flex-wrap:wrap;">'+(x.estadoPedido==="ENTREGADO"?'<button type="button" class="btn btn-outline btn-sm" onclick="verTicket('+x.id+')">Comprobante</button>':'')+((x.estadoPago==="VERIFICAR"||x.estadoPago==="ABONADO")?'<button type="button" class="btn btn-primary btn-sm" onclick="confirmarPagoGerencia('+x.id+')">Aprobar Pago</button>':'')+((x.estadoPedido==="ENTREGADO"&&(x.usd-(x.pagado||0))>0.01)?'<button type="button" class="btn btn-wa btn-sm" onclick="registrarAbonoGerencia('+x.id+')">💵 Abonar</button>':'')+'<button type="button" class="btn btn-outline btn-sm" onclick="borrarPedido('+x.id+')">Eliminar</button></div></div>'
+  ).join("") : '<div class="empty-state">Sin pedidos</div>';
+  $("lista-historial").innerHTML = state.historial.length ? state.historial.map(h =>
+    '<div class="list-item"><div><strong>'+h.fecha+' • '+h.aves+' pollos ('+h.kg.toFixed(2)+' kg)</strong><span>Facturado: $'+h.usd.toFixed(2)+'</span></div></div>'
+  ).join("") : '<div class="empty-state">Sin historial</div>';
+}
+$("tasa-bcv").value = state.tasaBCV;
+cambiarBascula(); renderAll(); fetchBCV();
+setInterval(fetchBCV, 1800000);
+pullCloud(false); setInterval(()=>pullCloud(false), 5000);
+if(ROL==="planta"||ROL==="logistica"){ setRol(ROL); $("main-nav").classList.add("hide"); document.body.style.paddingBottom="20px"; }
+
+window.imprimirPlantaPDF = function(m){
+  let l = state.tandas, fTxt = state.fecha;
+  if(m === "fecha"){
+    const h = state.historial.find(x => x.fecha === ($("h-fecha-busq")?.value.trim()||""));
+    if(!h) return toast("Fecha no encontrada");
+    l = h.tandas || []; fTxt = h.fecha;
+  }
+  if(!l.length) return toast("Sin pesadas");
+  const a = l.reduce((s,x)=>s+x.aves,0), k = l.reduce((s,x)=>s+x.neto,0);
+  const prom = (a>0 ? k/a : 0).toFixed(2);
+  let r = l.map((t,i) => '<tr><td>'+(i+1)+'</td><td><b>'+t.turno+'</b></td><td>'+t.bascula+'</td><td>'+t.aves+'</td><td><b>'+t.neto.toFixed(2)+'</b></td><td>'+t.hora+'</td></tr>').join("");
+  let d = '<div class="doc-corp"><div class="doc-top"><div style="display:flex;align-items:center;"><img src="" class="brand-logo" style="width:44px;height:44px;border-radius:50%;border:2px solid #d97706;margin-right:10px;object-fit:cover;">';
+  d += '<div><h2>AVÍCOLA LA MACRINA</h2><p style="font-size:11px;color:#475569;">Planilla Oficial de Planta • '+fTxt+'</p></div></div>';
+  d += '<span class="doc-badge">PLANTA</span></div>';
+  d += '<div class="doc-kpis"><div class="doc-kpi"><span>BENEFICIADO</span><strong>'+a+' aves</strong></div>';
+  d += '<div class="doc-kpi"><span>PESO NETO</span><strong>'+k.toFixed(2)+' kg</strong></div>';
+  d += '<div class="doc-kpi"><span>PROMEDIO</span><strong>'+prom+' kg/ave</strong></div></div>';
+  d += '<table class="excel-table"><thead><tr><th>#</th><th>Turno</th><th>Equipo</th><th>Aves</th><th>Neto kg</th><th>Hora</th></tr></thead><tbody>';
+  d += r + '<tr class="tot-row"><td colspan="3">TOTAL PLANTA</td><td>'+a+'</td><td>'+k.toFixed(2)+'</td><td>-</td></tr></tbody></table>';
+  d += '<div class="doc-footer"><div class="firma-linea">Encargado de Planta</div><div class="firma-linea">Vo.Bo. Gerencia</div></div></div>';
+  abrirPlanillaNativa(d);
+};
+
+
+window.imprimirPDF = function(m){
+  let l = state.pedidos, fTxt = state.fecha;
+  let totAP = state.tandas.reduce((s,x)=>s+x.aves,0);
+  if(m === "fecha"){
+    const h = state.historial.find(x => x.fecha === $("h-fecha-busq").value.trim());
+    if(!h) return toast("Fecha no encontrada");
+    l = h.detalle || []; fTxt = h.fecha; totAP = h.aves || 0;
+  }
+  const totAD = l.reduce((s,x)=>s+x.aves,0);
+  const totKD = l.reduce((s,x)=>s+(x.kg||0),0);
+  const totU = l.reduce((s,x)=>s+(x.usd||0),0);
+  const cob = l.filter(x=>x.estadoPago==="CONFIRMADO").reduce((s,x)=>s+(x.pagado||0),0);
+  let r = l.map(x => '<tr><td><b>'+x.num+'</b></td><td>'+x.cli+'</td><td>'+x.aves+'</td><td>'+(x.kg?x.kg.toFixed(2):'0.00')+'</td><td><b>$'+(x.usd||0).toFixed(2)+'</b></td><td><span class="st-pill '+(x.estadoPago==='CONFIRMADO'?'st-ok':'st-warn')+'">'+x.estadoPago+'</span></td></tr>').join("");
+  let d = '<div class="doc-corp"><div class="doc-top"><div style="display:flex;align-items:center;"><img src="" class="brand-logo" style="width:44px;height:44px;border-radius:50%;border:2px solid #d97706;margin-right:10px;object-fit:cover;">';
+  d += '<div><h2>AVÍCOLA LA MACRINA</h2><p style="font-size:11px;color:#475569;">Reporte Ejecutivo de Ventas • '+fTxt+'</p></div></div>';
+  d += '<span class="doc-badge">BCV Bs '+state.tasaBCV.toFixed(2)+'</span></div>';
+  d += '<div class="doc-kpis"><div class="doc-kpi"><span>PLANTA / DESP</span><strong>'+totAP+' / '+totAD+'</strong></div>';
+  d += '<div class="doc-kpi"><span>KILOS FACT.</span><strong>'+totKD.toFixed(2)+' kg</strong></div>';
+  d += '<div class="doc-kpi"><span>FACT / BANCO</span><strong>$'+totU.toFixed(0)+' / $'+cob.toFixed(0)+'</strong></div></div>';
+  d += '<table class="excel-table"><thead><tr><th>Doc</th><th>Cliente</th><th>Aves</th><th>Kilos</th><th>Total $</th><th>Estatus</th></tr></thead><tbody>';
+  d += (r || '<tr><td colspan="6" style="text-align:center;">Sin datos</td></tr>');
+  d += '<tr class="tot-row"><td colspan="2">TOTAL GENERAL</td><td>'+totAD+'</td><td>'+totKD.toFixed(2)+'</td><td>$'+totU.toFixed(2)+'</td><td>-</td></tr></tbody></table>';
+  d += '<div class="doc-footer"><div class="firma-linea">Control Logística</div><div class="firma-linea">Gerencia General</div></div></div>';
+  abrirPlanillaNativa(d);
+};
+window.sonarAlerta = function(tp){
+  if(Date.now() - _ts < 600) return;
+  _ts = Date.now();
+  if(navigator.vibrate) navigator.vibrate([180, 70, 320]);
+  try{
+    const c = new (window.AudioContext || window.webkitAudioContext)();
+    if(c.state === "suspended") c.resume();
+    if(tp === "camion"){
+      const fl = c.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.setValueAtTime(210, c.currentTime); fl.connect(c.destination);
+      const o = c.createOscillator(), l = c.createOscillator(), lg = c.createGain(), g = c.createGain();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(36, c.currentTime); o.frequency.exponentialRampToValueAtTime(95, c.currentTime + 0.65);
+      l.type = "sine"; l.frequency.setValueAtTime(19, c.currentTime); lg.gain.setValueAtTime(15, c.currentTime);
+      l.connect(lg); lg.connect(o.frequency);
+      g.gain.setValueAtTime(0.01, c.currentTime); g.gain.linearRampToValueAtTime(0.9, c.currentTime + 0.12); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 1.2);
+      o.connect(g); g.connect(fl); o.start(); l.start(); o.stop(c.currentTime + 1.22); l.stop(c.currentTime + 1.22);
+    } else if(tp === "caja"){
+      const b = c.createBuffer(1, c.sampleRate * 0.11, c.sampleRate), dt = b.getChannelData(0);
+      for(let i=0; i<dt.length; i++) dt[i] = (Math.random()*2 - 1) * Math.exp(-i/(c.sampleRate*0.025));
+      const ns = c.createBufferSource(), gn = c.createGain(); ns.buffer = b; gn.gain.setValueAtTime(0.75, c.currentTime);
+      ns.connect(gn); gn.connect(c.destination); ns.start();
+      [2637, 3951, 5274].forEach((fr, i) => {
+        const o = c.createOscillator(), g = c.createGain(); o.type = "sine"; const t0 = c.currentTime + 0.08;
+        o.frequency.setValueAtTime(fr, t0); g.gain.setValueAtTime(0.8/(i+1), t0); g.gain.exponentialRampToValueAtTime(0.0005, t0 + 1.15);
+        o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + 1.18);
+      });
+    } else {
+      [{t:0, fr:[523.25,1046.5,1567.98], d:0.35, v:0.65}, {t:0.16, fr:[392,783.99,1174.66], d:1.5, v:0.95}].forEach(n => n.fr.forEach((fr, i) => {
+        const o = c.createOscillator(), g = c.createGain(); o.type = i===0 ? "triangle" : "sine"; const t0 = c.currentTime + n.t;
+        o.frequency.setValueAtTime(fr, t0); g.gain.setValueAtTime(n.v/(i+1), t0); g.gain.exponentialRampToValueAtTime(0.0008, t0 + n.d);
+        o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + n.d + 0.02);
+      }));
+    }
+  }catch(e){}
+};
+
+
+window.fetchBCV = async function(){
+  const urls = [
+    "https://dolarapi.com",
+    "https://pydolarve.org"
+  ];
+  for(const u of urls){
+    try{
+      const r = await fetch(u);
+      const d = await r.json();
+      const val = d?.promedio || d?.monitors?.usd?.price || d?.price;
+      if(val && +val > 0){
+        state.tasaBCV = parseFloat((+val).toFixed(2));
+        if($("tasa-bcv")) $("tasa-bcv").value = state.tasaBCV;
+        if($("bcv-lbl")) $("bcv-lbl").textContent = "Tasa BCV Oficial (Auto)";
+        saveLocal();
+        return;
+      }
+    }catch(e){}
+  }
+  if($("bcv-lbl")) $("bcv-lbl").textContent = "Tasa BCV (Manual)";
+};
+fetchBCV();
+
+
+document.addEventListener("touchstart", function(){
+  try{
+    const c = new (window.AudioContext || window.webkitAudioContext)();
+    if(c.state === "suspended") c.resume();
+  }catch(e){}
+}, { once: true });
+
+const _origRender = window.renderAll;
+window.renderAll = function(){
+  _origRender();
+  const pendLog = state.pedidos.filter(x => x.estadoPedido !== "ENTREGADO").length;
+  const pendVer = state.pedidos.filter(x => x.estadoPago === "VERIFICAR" || x.estadoPago === "ABONADO").length;
+  const bLog = $("nav-logistica"), bGer = $("nav-gerencia");
+  if(bLog){
+    let s = bLog.querySelector(".nav-badge");
+    if(!s){ s = document.createElement("span"); s.className = "nav-badge"; bLog.appendChild(s); }
+    s.textContent = pendLog; s.classList.toggle("hide", pendLog === 0);
+  }
+  if(bGer){
+    let s = bGer.querySelector(".nav-badge");
+    if(!s){ s = document.createElement("span"); s.className = "nav-badge"; bGer.appendChild(s); }
+    s.textContent = pendVer; s.classList.toggle("hide", pendVer === 0);
+  }
+};
+renderAll();
+
+
+window.cobrarDeudaWa = function(id){
+  const x = state.pedidos.find(a => a.id === id);
+  if(!x) return;
+  const r = Math.max(0, x.usd - (x.pagado || 0));
+  const rBs = (r * state.tasaBCV).toLocaleString("es-VE", {minimumFractionDigits:2});
+  const msg = [
+    "*ESTADO DE CUENTA - AVÍCOLA LA MACRINA*",
+    "Estimado(a) *" + x.cli + "* 👋",
+    "Le recordamos el saldo pendiente de su nota *" + x.num + "* (" + x.aves + " pollos • " + x.kg.toFixed(2) + " kg):",
+    "• Total Facturado: $" + x.usd.toFixed(2),
+    "• Abonado: $" + (x.pagado||0).toFixed(2),
+    "• *Saldo Pendiente: $" + r.toFixed(2) + "* (Bs " + rBs + " a tasa BCV " + state.tasaBCV.toFixed(2) + ")",
+    "Agradecemos su gestión de pago. ¡Estamos a su orden! 🐔"
+  ].join("\n");
+  let tel = (x.tel || "").replace(/\D/g, "");
+  if(tel.startsWith("0")) tel = "58" + tel.slice(1);
+  const base = "https://" + "?";
+  abrirWA(msg, x.tel);
+};
+
+const _rCob = window.renderAll;
+window.renderAll = function(){
+  _rCob();
+  document.querySelectorAll("#g-lista-pedidos .list-item").forEach(el => {
+    const btns = el.querySelector("div:last-child");
+    if(btns && btns.innerHTML.includes("Abonar") && !btns.innerHTML.includes("Cobrar")){
+      const m = btns.innerHTML.match(/registrarAbonoGerencia\((\d+)\)/);
+      if(m){
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "btn btn-outline btn-sm";
+        b.textContent = "📲 Cobrar";
+        b.onclick = () => cobrarDeudaWa(Number(m[1]));
+        btns.insertBefore(b, btns.lastElementChild);
+      }
+    }
+  });
+};
+renderAll();
+
+
+window.fijarEstacion = function(rol){
+  if(rol === "gerencia"){
+    const pin = prompt("Ingresa PIN de Gerencia:");
+    if(pin !== PIN) return toast("❌ PIN incorrecto");
+  }
+  localStorage.setItem("macrina_estacion", rol);
+  $("station-modal").classList.add("hide");
+  aplicarEstacion(rol);
+};
+
+window.aplicarEstacion = function(rol){
+  if(rol === "planta" || rol === "logistica"){
+    setRol(rol);
+    $("main-nav").classList.add("hide");
+    document.body.style.paddingBottom = "20px";
+  } else {
+    $("main-nav").classList.remove("hide");
+    document.body.style.paddingBottom = "84px";
+    setRol("gerencia");
+  }
+};
+
+(function(){
+  const est = localStorage.getItem("macrina_estacion");
+  if(!est && !location.search.includes("rol=")){
+    $("station-modal").classList.remove("hide");
+  } else if(est){
+    aplicarEstacion(est);
+  }
+  let taps = 0;
+  document.querySelector("header img, header span")?.addEventListener("click", () => {
+    if(++taps >= 5){ taps = 0; localStorage.removeItem("macrina_estacion"); $("station-modal").classList.remove("hide"); }
+  });
+})();
+
+
+function actualizarRadar(){
+  if(!state.online) state.online = {};
+  const rolAct = localStorage.getItem("macrina_estacion") || ROL || "gerencia";
+  state.online[rolAct] = Date.now();
+  const ahora = Date.now();
+  const map = {
+    planta: ["st-planta", "Planta"],
+    logistica: ["st-logistica", "Chofer"],
+    gerencia: ["st-gerencia", "Gerencia"]
+  };
+  Object.entries(map).forEach(([k, [id, lbl]]) => {
+    const el = $(id);
+    if(!el) return;
+    const on = state.online[k] && (ahora - state.online[k] < 25000);
+    el.innerHTML = (on ? '<span style="color:#4ade80;">●</span> ' : '<span style="color:#64748b;">○</span> ') + lbl;
+    el.style.color = on ? "#ffffff" : "#94a3b8";
+  });
+}
+const _pPush = window.pushCloud;
+window.pushCloud = async function(){ actualizarRadar(); if(_pPush) await _pPush(); };
+const _pPull = window.pullCloud;
+window.pullCloud = async function(m){ if(_pPull) await _pPull(m); actualizarRadar(); pushCloud(); };
+actualizarRadar();
+
+
+window.aplicarMarcaBlanca = function(){
+  const cfg = JSON.parse(localStorage.getItem("macrina_brand") || "{}");
+  const nom = cfg.nombre || "Avícola La Macrina";
+  const lug = cfg.lugar || "El Merey de Amana • Maturín";
+  document.title = nom + " • Gestión Integral";
+  const h1 = document.querySelector("header h1"); if(h1) h1.textContent = nom;
+  const hp = document.querySelector("header p"); if(hp) hp.textContent = lug;
+  const stH = document.querySelector("#station-modal h3"); if(stH) stH.textContent = nom.toUpperCase();
+  if(cfg.logo){
+    const hi = document.querySelector("header img"); if(hi) hi.src = cfg.logo;
+  }
+  window._BRAND_NAME = nom;
+  window._BRAND_LUGAR = lug;
+  if(cfg.pin) window._CUSTOM_PIN = cfg.pin;
+  if(cfg.key) window._CUSTOM_KEY = cfg.key;
+};
+
+window.guardarMarcaBlanca = function(){
+  const cfg = JSON.parse(localStorage.getItem("macrina_brand") || "{}");
+  const n = $("mb-nombre")?.value.trim(); if(n) cfg.nombre = n;
+  const l = $("mb-lugar")?.value.trim(); if(l) cfg.lugar = l;
+  const pn = $("mb-pin")?.value.trim(); if(pn && pn.length === 4) cfg.pin = pn;
+  const ky = $("mb-bin")?.value.trim(); if(ky){ cfg.key = ky; localStorage.removeItem(BK); }
+  const fl = $("mb-logo")?.files?.[0];
+  if(fl){
+    const rd = new FileReader();
+    rd.onload = e => { cfg.logo = e.target.result; localStorage.setItem("macrina_brand", JSON.stringify(cfg)); aplicarMarcaBlanca(); toast("✅ Marca Blanca y Logo guardados"); };
+    rd.readAsDataURL(fl);
+  } else {
+    localStorage.setItem("macrina_brand", JSON.stringify(cfg));
+    aplicarMarcaBlanca();
+    toast("✅ Marca Blanca guardada");
+  }
+};
+
+const _origDesb = window.desbloquearGerencia;
+window.desbloquearGerencia = function(){
+  const pinReal = window._CUSTOM_PIN || PIN;
+  if($("ger-pin")?.value === pinReal){
+    $("ger-lock").classList.add("hide"); $("ger-panel").classList.remove("hide"); renderAll();
+  } else { toast("❌ PIN incorrecto"); $("ger-pin").value = ""; }
+};
+aplicarMarcaBlanca();
+
+
+function initGalpon(){
+  if(!state.galpon) state.galpon = { inicial: 0, fechaInicio: "", mort: 0, sacosBodega: 0, sacosConsumidos: 0, movs: [] };
+}
+window.sumarInputGal = function(id, v){ const el = $(id); if(el) el.value = (+el.value || 0) + v; };
+window.abrirLoteGalpon = function(){
+  initGalpon();
+  const cant = +$("gal-nuevo-lote")?.value || 0;
+  if(cant <= 0) return toast("⚠ Escribe cantidad de pollitos");
+  if(state.galpon.inicial > 0 && !confirm("¿Iniciar nuevo lote de " + cant + " pollos?")) return;
+  state.galpon = {
+    inicial: cant, fechaInicio: new Date().toISOString().slice(0,10),
+    mort: 0, sacosBodega: state.galpon.sacosBodega || 0, sacosConsumidos: 0,
+    movs: [{ id: Date.now(), tipo: "LOTE", desc: "Inicio de lote: " + cant + " pollitos", fecha: state.fecha }]
+  };
+  $("gal-nuevo-lote").value = ""; animarTema("pesaje"); saveLocal(); toast("🐣 Lote iniciado");
+};
+window.sumarSacosGalpon = function(){
+  initGalpon();
+  const s = +$("gal-add-sacos")?.value || 0;
+  if(s <= 0) return toast("⚠ Escribe cuántos sacos");
+  state.galpon.sacosBodega += s;
+  state.galpon.movs.unshift({ id: Date.now(), tipo: "ENTRADA", desc: "+" + s + " sacos ingresados a bodega", fecha: state.fecha });
+  $("gal-add-sacos").value = ""; saveLocal(); toast("📦 +" + s + " sacos sumados");
+};
+window.registrarParteGalpon = function(){
+  initGalpon();
+  const s = +$("gal-in-sacos")?.value || 0, m = +$("gal-in-mort")?.value || 0;
+  const alim = $("gal-tipo-alim")?.value || "Engorde";
+  if(s <= 0 && m <= 0) return toast("⚠ Anota sacos o bajas");
+  if(s > 0){ state.galpon.sacosBodega = Math.max(0, state.galpon.sacosBodega - s); state.galpon.sacosConsumidos += s; }
+  if(m > 0) state.galpon.mort += m;
+  state.galpon.movs.unshift({
+    id: Date.now(), tipo: "PARTE",
+    desc: (s>0 ? "Consumo: " + s + " sacos (" + alim + ") " : "") + (m>0 ? "• Bajas: " + m : ""),
+    fecha: state.fecha
+  });
+  $("gal-in-sacos").value = ""; $("gal-in-mort").value = "";
+  sonarAlerta("pesaje"); animarTema("pesaje"); saveLocal(); toast("✅ Parte diario guardado");
+};
+window.enviarParteGalponWA = function(){
+  initGalpon(); const g = state.galpon;
+  const benef = state.tandas.reduce((s,x)=>s+x.aves,0) + state.historial.reduce((s,h)=>s+(h.aves||0),0);
+  const vivos = Math.max(0, g.inicial - g.mort - benef);
+  const msg = [
+    "*PARTE DIARIO GALPÓN - " + (window._BRAND_NAME || "AVÍCOLA LA MACRINA") + "*",
+    "Fecha: " + state.fecha,
+    "• Pollos Vivos: *" + vivos + "* (Inicial: " + g.inicial + ")",
+    "• Mortalidad Acumulada: " + g.mort + " aves",
+    "• Alimento en Bodega: *" + g.sacosBodega + " sacos*"
+  ].join("\n");
+  abrirWA(msg, "584249258061");
+};
+const _rGal = window.renderAll;
+window.renderAll = function(){
+  _rGal(); initGalpon(); const g = state.galpon;
+  const benef = state.tandas.reduce((s,x)=>s+x.aves,0) + state.historial.reduce((s,h)=>s+(h.aves||0),0);
+  const vivos = Math.max(0, g.inicial - g.mort - benef);
+  const pctM = g.inicial > 0 ? ((g.mort / g.inicial) * 100).toFixed(1) : "0.0";
+  const dias = g.fechaInicio ? Math.max(1, Math.floor((Date.now() - new Date(g.fechaInicio).getTime()) / 86400000) + 1) : 0;
+  const fase = dias === 0 ? "SIN LOTE" : (dias <= 14 ? "DÍA " + dias + " • INICIADOR" : (dias <= 28 ? "DÍA " + dias + " • CRECIMIENTO" : "DÍA " + dias + " • ENGORDE"));
+  const kgAlim = g.sacosConsumidos * 40;
+  const kgCarne = state.tandas.reduce((s,x)=>s+x.neto,0) + state.historial.reduce((s,h)=>s+(h.kgPlanta||h.kg||0),0);
+  const conv = kgCarne > 0 ? (kgAlim / kgCarne).toFixed(2) : "0.00";
+  const promDia = dias > 0 && g.sacosConsumidos > 0 ? (g.sacosConsumidos / dias) : Math.max(1, Math.ceil(vivos / 450));
+  const diasAlim = g.sacosBodega > 0 ? Math.floor(g.sacosBodega / promDia) : 0;
+  if($("gal-vivos")) $("gal-vivos").textContent = vivos;
+  if($("gal-mort")) $("gal-mort").textContent = "Mortalidad: " + g.mort + " (" + pctM + "%)";
+  if($("gal-sacos")) $("gal-sacos").textContent = g.sacosBodega + " sacos";
+  if($("gal-conv")) $("gal-conv").textContent = "Conv. Alim: " + conv;
+  if($("gal-lote-lbl")) $("gal-lote-lbl").textContent = fase;
+  if($("gg-edad")) $("gg-edad").textContent = fase;
+  if($("gg-vivos")) $("gg-vivos").textContent = vivos;
+  if($("gg-mort")) $("gg-mort").textContent = pctM + "% mort.";
+  if($("gg-sacos")) $("gg-sacos").textContent = g.sacosBodega + " sac";
+  if($("gg-dias")) $("gg-dias").textContent = "~" + diasAlim + " días";
+  if($("gg-conv")) $("gg-conv").textContent = conv;
+  const alertaTxt = (g.inicial > 0 && (g.sacosBodega <= 15 || diasAlim <= 3)) ? "⚠️ ALERTA BODEGA: Quedan " + g.sacosBodega + " sacos (~" + diasAlim + " días). ¡Programar compra!" : "";
+  ["gal-alerta-alim", "gg-alerta"].forEach(id => { const el = $(id); if(el){ el.textContent = alertaTxt; el.classList.toggle("hide", !alertaTxt); } });
+  if($("gal-lista-movs")){
+    $("gal-lista-movs").innerHTML = g.movs.length ? g.movs.slice(0,15).map(m =>
+      '<div class="list-item"><div><strong>' + m.desc + '</strong><br><span style="font-size:11px;color:#475569;">' + m.fecha + '</span></div><span>🌾</span></div>'
+    ).join("") : '<div class="empty-state">Sin movimientos</div>';
+  }
+};
+const _radGal = window.actualizarRadar;
+window.actualizarRadar = function(){
+  if(_radGal) _radGal();
+  const el = $("st-galpon");
+  if(el && state.online){
+    const on = state.online.galpon && (Date.now() - state.online.galpon < 25000);
+    el.innerHTML = (on ? '<span style="color:#4ade80;">●</span> ' : '<span style="color:#64748b;">○</span> ') + "Galpón";
+    el.style.color = on ? "#ffffff" : "#94a3b8";
+  }
+};
+const _estGal = window.aplicarEstacion;
+window.aplicarEstacion = function(rol){
+  if(rol === "galpon"){ setRol("galpon"); $("main-nav").classList.add("hide"); document.body.style.paddingBottom = "20px"; }
+  else if(_estGal) _estGal(rol);
+};
+renderAll();
+
+
+(function(){
+  const img = new Image();
+  const m = document.body.innerHTML.match(/src="(data:image\/[^"]+)"/);
+  if(!m) return;
+  img.onload = function(){
+    const c = document.createElement("canvas");
+    c.width = 512; c.height = 512;
+    const ctx = c.getContext("2d");
+    ctx.beginPath(); ctx.arc(256,256,256,0,Math.PI*2); ctx.clip();
+    ctx.drawImage(img, 0, 0, 512, 512);
+    const pngUrl = c.toDataURL("image/png");
+    document.querySelectorAll('link[rel*="icon"]').forEach(el => el.href = pngUrl);
+    const mf = {
+      name: window._BRAND_NAME || "Avícola La Macrina",
+      short_name: "La Macrina",
+      start_url: location.href,
+      display: "standalone",
+      background_color: "#06241a",
+      theme_color: "#06241a",
+      icons: [{ src: pngUrl, sizes: "512x512", type: "image/png" }]
+    };
+    const lk = document.querySelector('link[rel="manifest"]') || document.createElement("link");
+    lk.rel = "manifest";
+    lk.href = URL.createObjectURL(new Blob([JSON.stringify(mf)], {type: "application/json"}));
+    if(!lk.parentNode) document.head.appendChild(lk);
+  };
+  img.src = m[1];
+})();
+
+
+window.desbloquearMarcaBlanca = function(){
+  const cfg = JSON.parse(localStorage.getItem("macrina_brand") || "{}");
+  const master = cfg.masterPin || "SoyGanador23$";
+  const ing = prompt("Clave Maestra Marca Blanca:");
+  if(ing === master){
+    $("mb-lock").classList.add("hide");
+    $("mb-body").classList.remove("hide");
+    toast("🔓 Zona Marca Blanca abierta");
+  } else if(ing !== null){
+    toast("❌ Clave Maestra incorrecta");
+  }
+};
+
+
+const _desbNav = window.desbloquearGerencia;
+window.desbloquearGerencia = function(){
+  _desbNav();
+  if(!$("ger-panel").classList.contains("hide")){
+    $("main-nav").classList.remove("hide");
+    document.body.style.paddingBottom = "84px";
+  }
+};
+
+
+(function(){
+  const nav = $("main-nav");
+  const est = localStorage.getItem("macrina_estacion");
+  if(nav && (!est || est === "gerencia")){
+    nav.classList.remove("hide");
+    nav.style.display = "grid";
+    document.body.style.paddingBottom = "84px";
+  }
+  const _d = window.desbloquearGerencia;
+  window.desbloquearGerencia = function(){
+    if(_d) _d();
+    if(!$("ger-panel")?.classList.contains("hide") && nav){
+      nav.classList.remove("hide");
+      nav.style.display = "grid";
+      document.body.style.paddingBottom = "84px";
+    }
+  };
+})();
+
+
+
+
+
+
+
+
+window.abrirWA = function(msg, tel){
+  let clean = (tel || "").replace(/\D/g, "");
+  if(clean.startsWith("0")) clean = "58" + clean.slice(1);
+  const host = "api" + String.fromCharCode(46) + "whatsapp" + String.fromCharCode(46) + "com";
+  const url = "https:" + String.fromCharCode(47,47) + host + String.fromCharCode(47) + "send?" + (clean.length >= 10 ? "phone=" + clean + "&" : "") + "text=" + encodeURIComponent(msg);
+  window.location.href = url;
+};
+
+
+(function(){
+  const LG = "./logo.jpg";
+  if(!LG) return;
+  document.querySelectorAll(".brand-logo").forEach(el => el.src = LG);
+  const st = document.createElement("style");
+  st.textContent = "body::before,.doc-corp::before{content:'';position:fixed;inset:0;background:url('" + LG + "') center/240px no-repeat;opacity:0.13;pointer-events:none;z-index:0;} .doc-corp::before{position:absolute!important;z-index:2!important;}";
+  document.head.appendChild(st);
+})();
+
+</script></body></html>
