@@ -352,7 +352,7 @@ input:focus,select:focus{outline:none;border-color:#15803d}
 </div>
 
 <div id="toast" class="hide"></div>
-<header><img src="'+(document.querySelector('header img')?.src||window._LOGO_DATA||'')+'" class="brand-logo" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #fbbf24;flex-shrink:0;"><div class="t"><h1 class="h">Granja Avícola La Macrina</h1><p>El Merey de Amana • Maturín</p></div><div class="pills"><div class="pill" id="sync-pill" onclick="pullCloud(true)"><span style="color:#4ade80;margin-right:3px;">●</span>En línea</div><div class="pill" id="save-pill">Guardado</div></div></header>
+<header><img src="./icon-192.png" class="brand-logo" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #fbbf24;flex-shrink:0;"><div class="t"><h1 class="h">Granja Avícola La Macrina</h1><p>El Merey de Amana • Maturín</p></div><div class="pills"><div class="pill" id="sync-pill" onclick="pullCloud(true)"><span style="color:#4ade80;margin-right:3px;">●</span>En línea</div><div class="pill" id="save-pill">Guardado</div></div></header>
 
 <div id="radar-bar" class="no-print" style="background:#041d15;color:#e2e8f0;padding:6px 12px;display:flex;justify-content:center;gap:16px;font-size:11px;font-weight:800;border-bottom:1px solid rgba(251,191,36,.3);">
   <span id="st-galpon">○ Galpón</span>
@@ -731,7 +731,7 @@ window.imprimirPlantaPDF = function(m){
   const a = l.reduce((s,x)=>s+x.aves,0), k = l.reduce((s,x)=>s+x.neto,0);
   const prom = (a>0 ? k/a : 0).toFixed(2);
   let r = l.map((t,i) => '<tr><td>'+(i+1)+'</td><td><b>'+t.turno+'</b></td><td>'+t.bascula+'</td><td>'+t.aves+'</td><td><b>'+t.neto.toFixed(2)+'</b></td><td>'+t.hora+'</td></tr>').join("");
-  let d = '<div class="doc-corp"><div class="doc-top"><div style="display:flex;align-items:center;"><img src="'+(document.querySelector('header img')?.src||window._LOGO_DATA||'')+'" class="brand-logo" style="width:44px;height:44px;border-radius:50%;border:2px solid #d97706;margin-right:10px;object-fit:cover;">';
+  let d = '<div class="doc-corp"><div class="doc-top"><div style="display:flex;align-items:center;"><img src="./icon-192.png" class="brand-logo" style="width:44px;height:44px;border-radius:50%;border:2px solid #d97706;margin-right:10px;object-fit:cover;">';
   d += '<div><h2>AVÍCOLA LA MACRINA</h2><p style="font-size:11px;color:#475569;">Planilla Oficial de Planta • '+fTxt+'</p></div></div>';
   d += '<span class="doc-badge">PLANTA</span></div>';
   d += '<div class="doc-kpis"><div class="doc-kpi"><span>BENEFICIADO</span><strong>'+a+' aves</strong></div>';
@@ -757,7 +757,7 @@ window.imprimirPDF = function(m){
   const totU = l.reduce((s,x)=>s+(x.usd||0),0);
   const cob = l.filter(x=>x.estadoPago==="CONFIRMADO").reduce((s,x)=>s+(x.pagado||0),0);
   let r = l.map(x => '<tr><td><b>'+x.num+'</b></td><td>'+x.cli+'</td><td>'+x.aves+'</td><td>'+(x.kg?x.kg.toFixed(2):'0.00')+'</td><td><b>$'+(x.usd||0).toFixed(2)+'</b></td><td><span class="st-pill '+(x.estadoPago==='CONFIRMADO'?'st-ok':'st-warn')+'">'+x.estadoPago+'</span></td></tr>').join("");
-  let d = '<div class="doc-corp"><div class="doc-top"><div style="display:flex;align-items:center;"><img src="'+(document.querySelector('header img')?.src||window._LOGO_DATA||'')+'" class="brand-logo" style="width:44px;height:44px;border-radius:50%;border:2px solid #d97706;margin-right:10px;object-fit:cover;">';
+  let d = '<div class="doc-corp"><div class="doc-top"><div style="display:flex;align-items:center;"><img src="./icon-192.png" class="brand-logo" style="width:44px;height:44px;border-radius:50%;border:2px solid #d97706;margin-right:10px;object-fit:cover;">';
   d += '<div><h2>AVÍCOLA LA MACRINA</h2><p style="font-size:11px;color:#475569;">Reporte Ejecutivo de Ventas • '+fTxt+'</p></div></div>';
   d += '<span class="doc-badge">BCV Bs '+state.tasaBCV.toFixed(2)+'</span></div>';
   d += '<div class="doc-kpis"><div class="doc-kpi"><span>PLANTA / DESP</span><strong>'+totAP+' / '+totAD+'</strong></div>';
@@ -1237,7 +1237,7 @@ window.abrirWA = function(msg, tel){
 
 
 (function(){
-  const LG = "./icon-192.png?v=3";
+  const LG = "./icon-192.png";
   if(!LG) return;
   document.querySelectorAll(".brand-logo").forEach(el => el.src = LG);
   const st = document.createElement("style");
@@ -1396,7 +1396,7 @@ window.abrirPlanilla = function(tipo){
 
 
 (function(){
-  window._LOGO_DATA = "./icon-192.png?v=3";
+  window._LOGO_DATA = "./icon-192.png";
   const aplicarLogos = () => {
     document.querySelectorAll("header img, #sheet-body img, .brand-logo").forEach(im => {
       if(!im.src || im.src.endsWith("/") || im.src.includes("logo.jpg")) im.src = window._LOGO_DATA;
@@ -2338,8 +2338,11 @@ window.forzarActualizacionApp = async function() {
 
 // === GESTOR SAAS: ACTUALIZACIÓN AUTOMÁTICA Y SUSCRIPCIÓN MENSUAL ===
 (function(){
-  const APP_VERSION = "1.1";
-  const FB_BASE = "https://firebaseio.com";
+  const APP_VERSION = window.APP_VERSION = "1.1";
+  const FB_BASE = window.FB_BASE = (localStorage.getItem("macrina_fb_url") || "https://firebaseio.com").replace(/\/$/, "");
+  const VERSION_ENDPOINT = window.VERSION_ENDPOINT = FB_BASE + "/saas/config/version.json";
+  const _origFetch = window._origFetch || window.fetch.bind(window);
+  window._origFetch = _origFetch;
 
   function obtenerClienteId() {
     return (localStorage.getItem("macrina_custom_bin") || "principal").replace(/[^a-zA-Z0-9_-]/g, "_");
@@ -2392,6 +2395,16 @@ window.forzarActualizacionApp = async function() {
       </div>`;
   }
 
+  window.mostrarAvisoVencimiento = mostrarAvisoVencimiento;
+  window.bloquearPorSuscripcion = bloquearPorSuscripcion;
+  window.evaluarLicencia = evaluarLicencia;
+  window.probarBannerSuscripcion = function(dias = 2, activo = true) {
+    desbloquearSuscripcion();
+    const oldWarn = document.getElementById("saas-warn-banner");
+    if (oldWarn) oldWarn.remove();
+    const fechaPrueba = new Date(Date.now() + dias * 86400000).toISOString().slice(0, 10);
+    evaluarLicencia({ activo: activo, vence: fechaPrueba });
+  };
   function desbloquearSuscripcion() {
     const lock = document.getElementById("saas-paywall");
     if (lock) lock.remove();
@@ -2439,7 +2452,9 @@ window.forzarActualizacionApp = async function() {
       if (resCfg.ok) {
         const cfg = await resCfg.json();
         if (cfg && cfg.version && String(cfg.version).trim() !== APP_VERSION) {
-          mostrarBotonActualizacion(String(cfg.version).trim());
+          const nv = String(cfg.version).trim();
+          mostrarBotonActualizacion(nv);
+          if (typeof window.mostrarModalActualizacion === "function") window.mostrarModalActualizacion(nv);
         }
       }
       if (resLic.ok) {
@@ -2635,7 +2650,7 @@ window.forzarActualizacionApp = async function() {
 
   // 1. Restaurar Logo (.brand-logo y header img) con ./icon-192.png si está vacío
   function restaurarLogoYToques() {
-    const logoGuardado = localStorage.getItem("macrina_custom_logo") || window._LOGO_DATA || "./icon-192.png";
+    const logoGuardado = "./icon-192.png"; try { localStorage.removeItem("macrina_custom_logo"); } catch(e){}
     document.querySelectorAll("header img, .brand-logo").forEach(img => {
       const actual = img.getAttribute("src");
       if (!actual || actual === "" || actual === "null" || actual === "undefined") {
@@ -2704,7 +2719,7 @@ window.forzarActualizacionApp = async function() {
   };
 
   // 4. MODAL EMERGENTE GRANDE (Cubre casi toda la pantalla hasta que se toque)
-  function mostrarModalActualizacion(nuevaVersion) {
+  window.mostrarModalActualizacion = function(nuevaVersion) {
     if (document.getElementById("macrina-ota-overlay")) return;
 
     const overlay = document.createElement("div");
