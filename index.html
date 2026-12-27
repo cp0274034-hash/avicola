@@ -717,7 +717,7 @@ function renderAll(){
 $("tasa-bcv").value = state.tasaBCV;
 cambiarBascula(); renderAll(); fetchBCV();
 setInterval(fetchBCV, 1800000);
-pullCloud(false); setInterval(()=>pullCloud(false), 5000);
+pullCloud(false); setInterval(()=>pullCloud(false), 1800);
 if(ROL==="planta"||ROL==="logistica"){ setRol(ROL); $("main-nav").classList.add("hide"); document.body.style.paddingBottom="20px"; }
 
 window.imprimirPlantaPDF = function(m){
@@ -2027,7 +2027,7 @@ window.lanzarNotificacionSistema = function(titulo, cuerpo) {
   // Envío opcional a Bot de Telegram si está configurado en Programador SaaS
   var tg = JSON.parse(localStorage.getItem('macrina_telegram') || 'null');
   if (tg && tg.token && tg.chatId) {
-    fetch('https://telegram.org' + tg.token + '/sendMessage', {
+    fetch('https://api.telegram.org/bot' + tg.token + '/sendMessage', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ chat_id: tg.chatId, text: '🐔 ' + titulo + '\n' + cuerpo })
@@ -2567,18 +2567,17 @@ window.forzarActualizacionApp = async function() {
   };
 })();
 </script>
+
+
 <!-- ARQ_MACRINA_START -->
 <script>
 (function(){
   const DB_ROOT_URL = "https://avicolapro-cloud-default-rtdb.firebaseio.com";
-  const VERSION_ENDPOINT = "https://avicolapro-cloud-default-rtdb.firebaseio.com/saas/config/version.json";
-  const APP_VERSION = "1.0.1";
+  const TG_CLOUD_URL = "https://avicolapro-cloud-default-rtdb.firebaseio.com/saas/config/telegram.json";
 
   function limpiarUrlRaiz(raw) {
     if (!raw) return DB_ROOT_URL;
-    return raw.trim()
-      .replace(/\/saas\/config\/version(\.json)?\/?$/i, "")
-      .replace(/\/$/, "") || DB_ROOT_URL;
+    return raw.trim().replace(/\/saas\/config\/version(\.json)?\/?$/i, "").replace(/\/$/, "") || DB_ROOT_URL;
   }
 
   const paramFb = (new URLSearchParams(location.search)).get("fb");
@@ -2620,14 +2619,82 @@ window.forzarActualizacionApp = async function() {
     return _origFetch.apply(this, arguments);
   };
 
-  function asegurarLogo() {
-    document.querySelectorAll("img").forEach(img => {
-      const esLogo = (img.id && img.id.toLowerCase().includes("logo")) ||
-                     (img.className && typeof img.className === "string" && img.className.toLowerCase().includes("logo"));
-      if (esLogo && (!img.getAttribute("src") || img.naturalWidth === 0)) {
-        img.src = "./icon-192.png";
+  window._macrinaOrigFetch = _origFetch;
+  window._macrinaLimpiarUrl = limpiarUrlRaiz;
+  window._macrinaTgUrl = TG_CLOUD_URL;
+})();
+</script>
+<!-- ARQ_MACRINA_END -->
+<!-- ARQ_PARTE2_START -->
+<script>
+(function(){
+  const VERSION_ENDPOINT = "https://avicolapro-cloud-default-rtdb.firebaseio.com/saas/config/version.json";
+  const APP_VERSION = "1.0.1";
+  const _origFetch = window._macrinaOrigFetch || window.fetch;
+
+  window.sonarTimbreMacrina = function() {
+    try {
+      if ("vibrate" in navigator) navigator.vibrate([300, 120, 300, 120, 450]);
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const ahora = ctx.currentTime;
+      [880, 1174.66].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, ahora + idx * 0.18);
+        gain.gain.setValueAtTime(0.001, ahora + idx * 0.18);
+        gain.gain.exponentialRampToValueAtTime(0.35, ahora + idx * 0.18 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, ahora + idx * 0.18 + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ahora + idx * 0.18);
+        osc.stop(ahora + idx * 0.18 + 0.48);
+      });
+    } catch(e) {}
+  };
+
+  let _pullEnCurso = false;
+  let ultimoConteoPedidos = null;
+  const _origPull = window.pullCloud;
+
+  window.pullCloud = async function(manual) {
+    if (_pullEnCurso && !manual) return;
+    _pullEnCurso = true;
+    try {
+      if (typeof _origPull === "function") await _origPull.apply(this, arguments);
+      if (typeof state !== "undefined" && Array.isArray(state.pedidos)) {
+        const totalActual = state.pedidos.length;
+        if (ultimoConteoPedidos !== null && totalActual > ultimoConteoPedidos) {
+          window.sonarTimbreMacrina();
+          if (typeof toast === "function") toast("🔔 ¡Nuevo pedido recibido en la nube!");
+        }
+        ultimoConteoPedidos = totalActual;
       }
-    });
+    } finally {
+      _pullEnCurso = false;
+    }
+  };
+
+  function mostrarBannerPersistente(nuevaVersion) {
+    if (document.getElementById("macrina-ota-banner")) return;
+    const banner = document.createElement("div");
+    banner.id = "macrina-ota-banner";
+    banner.style.cssText = "position:fixed;top:0;left:0;width:100%;z-index:999999;background:linear-gradient(90deg,#064e3b 0%,#047857 100%);color:#fff;padding:18px 14px;box-shadow:0 6px 22px rgba(0,0,0,0.5);border-bottom:3px solid #fbbf24;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;font-family:system-ui,-apple-system,sans-serif;box-sizing:border-box;";
+    banner.innerHTML = '<div style="font-size:16px;font-weight:900;letter-spacing:0.4px;color:#fde68a;margin-bottom:4px;">🚀 NUEVA ACTUALIZACIÓN DISPONIBLE (v' + nuevaVersion + ')</div><div style="font-size:13px;font-weight:600;color:#ffffff;">Toca este aviso grande para actualizar ahora mismo</div>';
+
+    banner.onclick = function() {
+      localStorage.setItem("macrina_ota_aplicada", nuevaVersion);
+      banner.innerHTML = '<div style="font-size:15px;font-weight:900;color:#fde68a;padding:6px;">⏳ Aplicando actualización limpia...</div>';
+      setTimeout(() => {
+        if (typeof window.forzarActualizacionApp === "function") window.forzarActualizacionApp();
+        else window.location.reload(true);
+      }, 400);
+    };
+
+    document.body.appendChild(banner);
+    document.body.style.paddingTop = (banner.offsetHeight + 8) + "px";
   }
 
   async function verificarActualizacionOTA() {
@@ -2635,27 +2702,58 @@ window.forzarActualizacionApp = async function() {
       const res = await _origFetch(VERSION_ENDPOINT + "?t=" + Date.now(), { cache: "no-store" });
       if (!res.ok) return;
       const versionNube = await res.json();
-      if (versionNube && String(versionNube) !== APP_VERSION) {
-        if (typeof toast === "function") {
-          toast("🚀 Nueva versión " + versionNube + " disponible. Actualizando...");
-        }
-        setTimeout(() => {
-          if (typeof window.forzarActualizacionApp === "function") window.forzarActualizacionApp();
-          else window.location.reload(true);
-        }, 1800);
+      const vStr = versionNube ? String(versionNube).trim() : "";
+      const ultimaAplicada = localStorage.getItem("macrina_ota_aplicada") || "";
+      if (vStr && vStr !== APP_VERSION && ultimaAplicada !== vStr) {
+        mostrarBannerPersistente(vStr);
       }
     } catch (e) {}
   }
 
-  window.addEventListener("load", () => {
+  window.addEventListener("load", async () => {
     const inputFb = document.getElementById("mb-fb");
-    if (inputFb) inputFb.value = limpiarUrlRaiz(localStorage.getItem("macrina_fb_url"));
-    asegurarLogo();
-    setTimeout(verificarActualizacionOTA, 2000);
+    if (inputFb && window._macrinaLimpiarUrl) {
+      inputFb.value = window._macrinaLimpiarUrl(localStorage.getItem("macrina_fb_url"));
+    }
+    try {
+      if (window._macrinaTgUrl) {
+        const res = await _origFetch(window._macrinaTgUrl + "?t=" + Date.now(), { cache: "no-store" });
+        const cloudTg = res.ok ? await res.json() : null;
+        if (cloudTg && cloudTg.token && cloudTg.chat) {
+          localStorage.setItem("macrina_telegram", JSON.stringify(cloudTg));
+          const inTok = document.getElementById("saas-tg-token");
+          const inChat = document.getElementById("saas-tg-chat");
+          if (inTok && !inTok.value) inTok.value = cloudTg.token;
+          if (inChat && !inChat.value) inChat.value = cloudTg.chat;
+        }
+      }
+    } catch(e) {}
+
+    const btnTg = document.querySelector("#tab-maestro-saas button[onclick*='saas-tg-token']");
+    if (btnTg && window._macrinaTgUrl) {
+      btnTg.addEventListener("click", () => {
+        setTimeout(async () => {
+          const raw = localStorage.getItem("macrina_telegram");
+          if (raw) {
+            try {
+              await _origFetch(window._macrinaTgUrl, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: raw
+              });
+              if (typeof toast === "function") toast("☁️ Config de Telegram sincronizada para los 4 teléfonos");
+            } catch(e) {}
+          }
+        }, 300);
+      });
+    }
+
+    setTimeout(verificarActualizacionOTA, 2500);
+    setInterval(verificarActualizacionOTA, 43200000);
   });
 })();
 </script>
-<!-- ARQ_MACRINA_END -->
+<!-- ARQ_PARTE2_END -->
 </body>
 
 
