@@ -210,7 +210,7 @@ input:focus,select:focus{outline:none;border-color:#15803d}
 </div>
 
 <div id="toast" class="hide"></div>
-<header><img src="" class="brand-logo" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #fbbf24;flex-shrink:0;"><div class="t"><h1 class="h">Granja Avícola La Macrina</h1><p>El Merey de Amana • Maturín</p></div><div class="pills"><div class="pill" id="sync-pill" onclick="pullCloud(true)"><span style="color:#4ade80;margin-right:3px;">●</span>En línea</div><div class="pill" id="save-pill">Guardado</div></div></header>
+<header><img src="./icon-192.png" class="brand-logo" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #fbbf24;flex-shrink:0;"><div class="t"><h1 class="h">Granja Avícola La Macrina</h1><p>El Merey de Amana • Maturín</p></div><div class="pills"><div class="pill" id="sync-pill" onclick="pullCloud(true)"><span style="color:#4ade80;margin-right:3px;">●</span>En línea</div><div class="pill" id="save-pill">Guardado</div></div></header>
 
 <div id="radar-bar" style="background:#041d15;color:#e2e8f0;padding:6px 12px;display:flex;justify-content:center;gap:16px;font-size:11px;font-weight:800;border-bottom:1px solid rgba(251,191,36,.3);">
   <span id="st-galpon">○ Galpón</span>
@@ -726,14 +726,17 @@ window.aplicarEstacion = function(rol){
     aplicarEstacion(est);
   }
   let taps = 0;
-  const zonaLogo = document.querySelector("header img")?.parentElement || document.querySelector("header");
-if(zonaLogo){
-  zonaLogo.style.touchAction = "manipulation";
-  zonaLogo.style.cursor = "pointer";
-  zonaLogo.style.userSelect = "none";
-}
-zonaLogo?.addEventListener("pointerdown", (e) => {
-    if(++taps >= 5){ taps = 0; localStorage.removeItem("macrina_estacion"); $("station-modal").classList.remove("hide"); }
+  document.querySelectorAll("header img, header .t").forEach(el => {
+    el.style.touchAction = "manipulation";
+    el.style.cursor = "pointer";
+    el.style.userSelect = "none";
+    el.addEventListener("click", () => {
+      if(++taps >= 5){
+        taps = 0;
+        localStorage.removeItem("macrina_estacion");
+        $("station-modal").classList.remove("hide");
+      }
+    });
   });
 })();
 
