@@ -2567,6 +2567,95 @@ window.forzarActualizacionApp = async function() {
   };
 })();
 </script>
+<!-- ARQ_MACRINA_START -->
+<script>
+(function(){
+  const DB_ROOT_URL = "https://avicolapro-cloud-default-rtdb.firebaseio.com";
+  const VERSION_ENDPOINT = "https://avicolapro-cloud-default-rtdb.firebaseio.com/saas/config/version.json";
+  const APP_VERSION = "1.0.1";
+
+  function limpiarUrlRaiz(raw) {
+    if (!raw) return DB_ROOT_URL;
+    return raw.trim()
+      .replace(/\/saas\/config\/version(\.json)?\/?$/i, "")
+      .replace(/\/$/, "") || DB_ROOT_URL;
+  }
+
+  const paramFb = (new URLSearchParams(location.search)).get("fb");
+  if (paramFb) localStorage.setItem("macrina_fb_url", limpiarUrlRaiz(paramFb));
+
+  window.getFirebaseUrl = function() {
+    const base = limpiarUrlRaiz(localStorage.getItem("macrina_fb_url"));
+    const nodo = (localStorage.getItem("macrina_custom_bin") || "principal").replace(/[^a-zA-Z0-9_-]/g, "_");
+    return base + "/granjas/" + nodo + ".json";
+  };
+
+  const _origGuardarMB = window.guardarMarcaBlanca;
+  window.guardarMarcaBlanca = function() {
+    const inputFb = document.getElementById("mb-fb");
+    if (inputFb) {
+      const limpia = limpiarUrlRaiz(inputFb.value);
+      localStorage.setItem("macrina_fb_url", limpia);
+      inputFb.value = limpia;
+    }
+    if (typeof _origGuardarMB === "function") return _origGuardarMB.apply(this, arguments);
+  };
+
+  const _origFetch = window.fetch;
+  window.fetch = async function(url, opts) {
+    const dbEndpoint = window.getFirebaseUrl();
+    if (dbEndpoint && typeof url === "string" && url.includes("api.jsonbin.io/v3/b/")) {
+      const esGet = !opts || !opts.method || opts.method.toUpperCase() === "GET";
+      const fbOpts = esGet
+        ? { method: "GET", cache: "no-store" }
+        : { method: "PUT", headers: { "Content-Type": "application/json" }, body: opts.body };
+      const res = await _origFetch(dbEndpoint, fbOpts);
+      if (!res.ok) return res;
+      const json = await res.json();
+      return new Response(JSON.stringify({ record: json || {} }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" }
+      });
+    }
+    return _origFetch.apply(this, arguments);
+  };
+
+  function asegurarLogo() {
+    document.querySelectorAll("img").forEach(img => {
+      const esLogo = (img.id && img.id.toLowerCase().includes("logo")) ||
+                     (img.className && typeof img.className === "string" && img.className.toLowerCase().includes("logo"));
+      if (esLogo && (!img.getAttribute("src") || img.naturalWidth === 0)) {
+        img.src = "./icon-192.png";
+      }
+    });
+  }
+
+  async function verificarActualizacionOTA() {
+    try {
+      const res = await _origFetch(VERSION_ENDPOINT + "?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) return;
+      const versionNube = await res.json();
+      if (versionNube && String(versionNube) !== APP_VERSION) {
+        if (typeof toast === "function") {
+          toast("🚀 Nueva versión " + versionNube + " disponible. Actualizando...");
+        }
+        setTimeout(() => {
+          if (typeof window.forzarActualizacionApp === "function") window.forzarActualizacionApp();
+          else window.location.reload(true);
+        }, 1800);
+      }
+    } catch (e) {}
+  }
+
+  window.addEventListener("load", () => {
+    const inputFb = document.getElementById("mb-fb");
+    if (inputFb) inputFb.value = limpiarUrlRaiz(localStorage.getItem("macrina_fb_url"));
+    asegurarLogo();
+    setTimeout(verificarActualizacionOTA, 2000);
+  });
+})();
+</script>
+<!-- ARQ_MACRINA_END -->
 </body>
 
 
