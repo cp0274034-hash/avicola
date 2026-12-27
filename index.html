@@ -342,13 +342,12 @@ input:focus,select:focus{outline:none;border-color:#15803d}
           <div class="field"><label>Logo (Galería)</label><input type="file" id="mb-logo" accept="image/*" style="font-size:11px;padding:7px;"></div>
         </div>
         <div class="field"><label>Clave Nube JSONBin (Opcional)</label><input type="text" id="mb-bin" placeholder="Dejar vacío para usar la actual"></div>
+        <div class="field"><label>Llave Secreta Nube (Master Key - Opcional)</label><input type="password" id="mb-key" placeholder="Dejar vacío para usar la actual"></div>
+        <div class="field"><label>URL Nube Firebase (Opcional - Recomendado)</label><input type="url" id="mb-fb" placeholder="Ej. https://firebaseio.com"></div>
         <button type="button" class="btn btn-gold" onclick="guardarMarcaBlanca()">💾 GUARDAR MARCA BLANCA</button>
+        <button type="button" class="btn btn-outline" style="margin-top:8px;width:100%;border-color:#0284c7;color:#0369a1;" onclick="forzarActualizacionApp()">🔄 Buscar Actualización del Sistema</button>
       </div>
     </div>
-    </div>
-</div>
-
-</div>
   </div>
 </div>
 
@@ -428,6 +427,17 @@ input:focus,select:focus{outline:none;border-color:#15803d}
       </div>
       <div id="gg-alerta" class="hide" style="background:#fee2e2;color:#991b1b;padding:7px 10px;border-radius:8px;font-size:11.5px;font-weight:800;margin-top:8px;"></div>
     </div>
+<div class="card" id="ger-merma-box" style="border-left:5px solid #0284c7;">
+  <div class="card-head">
+    <div class="card-title">⚖️ Balance Planta vs. Ruta (Merma)</div>
+    <span class="card-badge" id="gm-pct">0.0%</span>
+  </div>
+  <div class="grid-3">
+    <div class="kpi-box" style="padding:8px;"><div class="lbl">Planta</div><div class="val" id="gm-planta" style="font-size:15px;">0.00 kg</div><div class="sub">Beneficiado</div></div>
+    <div class="kpi-box" style="padding:8px;"><div class="lbl">Facturado</div><div class="val" id="gm-ruta" style="font-size:15px;">0.00 kg</div><div class="sub">Entregado</div></div>
+    <div class="kpi-box" style="padding:8px;"><div class="lbl">Diferencia</div><div class="val" id="gm-dif" style="font-size:15px;">0.00 kg</div><div class="sub" id="gm-lbl">En cava / merma</div></div>
+  </div>
+</div>
     <div class="card"><div class="card-head"><div class="card-title">🚚 Asignar Pedido Rápido</div><span class="card-badge">EN VIVO</span></div><div class="field"><label>Cliente / Pollera</label><div style="display:flex;gap:8px;align-items:center;">
   <input type="text" id="g-cli" list="dl-clientes" placeholder="Ej. Pollera El Centro" oninput="alEscribirCliente(this.value)" style="flex:1;margin:0;">
   <button type="button" onclick="document.getElementById('cli-modal').style.display='flex';if(typeof renderListaClientesModal==='function')renderListaClientesModal();" title="Agregar o gestionar clientes" style="background:#06241a;color:#fcd34d;border:1.5px solid #d97706;border-radius:10px;padding:0 14px;height:42px;font-size:18px;font-weight:900;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;">+</button>
@@ -435,9 +445,36 @@ input:focus,select:focus{outline:none;border-color:#15803d}
     <div class="card"><div class="card-head"><div class="card-title">📋 Pedidos y Cuentas</div><span class="card-badge" id="g-ped-cnt">0</span></div><div class="grid-4" style="margin-bottom:10px;"><button type="button" class="filter-btn act" id="ft-TODOS" onclick="setFiltroGer('TODOS')">Todos</button><button type="button" class="filter-btn" id="ft-VERIFICAR" onclick="setFiltroGer('VERIFICAR')">Verificar</button><button type="button" class="filter-btn" id="ft-DEUDA" onclick="setFiltroGer('DEUDA')">Por Cobrar</button><button type="button" class="filter-btn" id="ft-CONFIRMADO" onclick="setFiltroGer('CONFIRMADO')">Confirmados</button></div><div id="g-lista-pedidos"><div class="empty-state">Sin pedidos</div></div></div>
     <div class="card"><div class="card-head"><div class="card-title">📑 Reportes y Cierre de Jornada</div></div><div style="display:grid;gap:8px;"><button type="button" class="btn btn-outline" onclick="imprimirPDF('hoy')">📊 Planilla General de Ventas (PDF)</button><button type="button" class="btn btn-outline" onclick="imprimirPlantaPDF('hoy')">⚖️ Planilla Pesaje en Planta (PDF)</button>
       <button type="button" class="btn btn-outline" style="margin-top:8px;border-color:#0284c7;color:#0369a1;" onclick="generarPlanillaGalpon()">🌾 Planilla Galpón e Insumos (PDF)</button><button type="button" class="btn btn-wa" onclick="enviarResumenWA()">📲 Enviar Resumen por WhatsApp</button><button type="button" class="btn btn-primary" onclick="cerrarJornada()">🔒 Cerrar Jornada y Archivar</button></div><div class="field" style="margin-top:12px;"><label>📅 Buscar Jornada por Fecha</label><div style="display:flex;gap:8px;"><input type="text" id="h-fecha-busq" placeholder="DD/MM/AAAA"><button type="button" class="btn btn-outline btn-sm" onclick="imprimirPDF('fecha')">🖨️ Ver</button></div><div id="lista-historial" style="margin-top:8px;"><div class="empty-state">Sin historial</div></div></div><div style="margin-top:10px;padding-top:10px;border-top:1px dashed #cbd5e1;"><label>🛠️ Respaldo de Seguridad</label><div class="grid-2"><button type="button" class="btn btn-outline btn-sm" onclick="exportarRespaldo()">📤 Copiar</button><button type="button" class="btn btn-outline btn-sm" onclick="importarRespaldo()">📥 Restaurar</button></div></div></div>
-    <div id="log-modal" class="modal-backdrop hide"><div class="modal-card"><div class="card-head"><div class="card-title" id="lm-titulo">Entregar Pedido</div><button type="button" class="btn btn-outline btn-sm" onclick="cerrarModalLog()">✕</button></div><div id="lm-info" style="background:#f0fdf4;padding:10px;border-radius:10px;font-size:13px;margin-bottom:10px;"></div><div class="field"><label>1. Kilos Pesados en Destino</label><input type="number" step="0.01" id="lm-kg" placeholder="0.00" oninput="calcModalLog()" style="font-size:20px;text-align:center;"></div><div class="preview-box"><span class="x">TOTAL A COBRAR</span><div style="text-align:right;"><div id="lm-tot-usd" style="font-size:18px;">$ 0.00</div><div id="lm-tot-bs" style="font-size:12px;">Bs 0,00</div></div></div><label>2. Forma de Pago</label><div id="opt-VERIFICAR" class="pay-opt sel" onclick="selPagoLog('VERIFICAR')">Pago Completo al Momento</div><div id="opt-ABONADO" class="pay-opt" onclick="selPagoLog('ABONADO')">Abono / Pago Parcial</div><div id="opt-CREDITO" class="pay-opt" onclick="selPagoLog('CREDITO')">Crédito Autorizado</div><div id="lm-abono-box" class="hide" style="margin-top:8px;"><div class="grid-2"><div class="field"><label>Moneda</label><select id="lm-abono-mon" onchange="calcAbonoLog()"><option value="USD">Dólares ($)</option><option value="BS">Bolívares (Bs)</option></select></div><div class="field"><label>Monto</label><input type="number" step="0.01" id="lm-pagado" oninput="calcAbonoLog()"></div></div><div id="lm-abono-conv" style="font-size:12px;font-weight:800;color:#2563eb;margin-bottom:8px;">Equivale: $0.00 | Resta: $0.00</div></div><div id="lm-pago-extra" class="grid-2" style="margin-top:8px;"><div class="field"><label>Método</label><select id="lm-metodo"><option>Pago Móvil</option><option>Dólares Efectivo</option><option>Transferencia</option><option>Bolívares Efectivo</option></select></div><div class="field"><label>Ref. (4 dígitos)</label><input type="text" id="lm-ref" placeholder="4829"></div></div><button type="button" class="btn btn-primary" style="margin-top:10px;" onclick="confirmarEntregaLog()">✅ LISTO: GUARDAR Y AVISAR</button></div></div>
+    </div></div>
+<div id="log-modal" class="modal-backdrop hide"><div class="modal-card"><div class="card-head"><div class="card-title" id="lm-titulo">Entregar Pedido</div><button type="button" class="btn btn-outline btn-sm" onclick="cerrarModalLog()">✕</button></div><div id="lm-info" style="background:#f0fdf4;padding:10px;border-radius:10px;font-size:13px;margin-bottom:10px;"></div><div class="field"><label>1. Kilos Pesados en Destino</label><input type="number" step="0.01" id="lm-kg" placeholder="0.00" oninput="calcModalLog()" style="font-size:20px;text-align:center;"></div><div class="preview-box"><span class="x">TOTAL A COBRAR</span><div style="text-align:right;"><div id="lm-tot-usd" style="font-size:18px;">$ 0.00</div><div id="lm-tot-bs" style="font-size:12px;">Bs 0,00</div></div></div><label>2. Forma de Pago</label><div id="opt-VERIFICAR" class="pay-opt sel" onclick="selPagoLog('VERIFICAR')">Pago Completo al Momento</div><div id="opt-ABONADO" class="pay-opt" onclick="selPagoLog('ABONADO')">Abono / Pago Parcial</div><div id="opt-CREDITO" class="pay-opt" onclick="selPagoLog('CREDITO')">Crédito Autorizado</div><div id="lm-abono-box" class="hide" style="margin-top:8px;"><div class="grid-2"><div class="field"><label>Moneda</label><select id="lm-abono-mon" onchange="calcAbonoLog()"><option value="USD">Dólares ($)</option><option value="BS">Bolívares (Bs)</option></select></div><div class="field"><label>Monto</label><input type="number" step="0.01" id="lm-pagado" oninput="calcAbonoLog()"></div></div><div id="lm-abono-conv" style="font-size:12px;font-weight:800;color:#2563eb;margin-bottom:8px;">Equivale: $0.00 | Resta: $0.00</div></div><div id="lm-pago-extra" class="grid-2" style="margin-top:8px;"><div class="field"><label>Método</label><select id="lm-metodo"><option>Pago Móvil</option><option>Dólares Efectivo</option><option>Transferencia</option><option>Bolívares Efectivo</option></select></div><div class="field"><label>Ref. (4 dígitos)</label><input type="text" id="lm-ref" placeholder="4829"></div></div><button type="button" class="btn btn-primary" style="margin-top:10px;" onclick="confirmarEntregaLog()">✅ LISTO: GUARDAR Y AVISAR</button></div></div>
 <div id="ticket-modal" class="modal-backdrop hide"><div class="modal-card"><div id="ticket-body"></div><button type="button" class="btn btn-primary" style="margin-top:10px;" onclick="document.getElementById('ticket-modal').classList.add('hide')">Cerrar Comprobante</button></div></div>
-<div id="sheet-modal" class="hide"><div class="sheet-bar no-print" style="position:sticky;top:0;z-index:100001;background:#06241a;padding:12px 14px;margin:-14px -14px 14px -14px;display:flex !important;justify-content:space-between;align-items:center;border-bottom:2px solid #fbbf24;"><button type="button" style="display:inline-block !important;background:#1e293b !important;color:#ffffff !important;border:1px solid #94a3b8 !important;padding:8px 14px !important;border-radius:8px !important;font-weight:800 !important;font-size:13px !important;" onclick="document.getElementById('sheet-modal').classList.add('hide');document.getElementById('sheet-content').innerHTML='';">⬅ Atrás</button><strong style="font-size:12px;color:#fbbf24 !important;">PLANILLA OFICIAL</strong><button type="button" style="display:inline-block !important;background:#fbbf24 !important;color:#06241a !important;border:none !important;padding:8px 14px !important;border-radius:8px !important;font-weight:900 !important;font-size:13px !important;" onclick="window.print()">📄 Generar PDF</button></div><div id="sheet-content"></div>
+<div id="sheet-modal" class="hide"><div class="sheet-bar no-print" style="position:sticky;top:0;z-index:100001;background:#06241a;padding:12px 14px;margin:-14px -14px 14px -14px;display:flex !important;justify-content:space-between;align-items:center;border-bottom:2px solid #fbbf24;"><button type="button" style="display:inline-block !important;background:#1e293b !important;color:#ffffff !important;border:1px solid #94a3b8 !important;padding:8px 14px !important;border-radius:8px !important;font-weight:800 !important;font-size:13px !important;" onclick="document.getElementById('sheet-modal').classList.add('hide');document.getElementById('sheet-content').innerHTML='';">⬅ Atrás</button><strong style="font-size:12px;color:#fbbf24 !important;">PLANILLA OFICIAL</strong><button type="button" style="display:inline-block !important;background:#fbbf24 !important;color:#06241a !important;border:none !important;padding:8px 14px !important;border-radius:8px !important;font-weight:900 !important;font-size:13px !important;" onclick="window.print()">📄 Generar PDF</button></div><div id="sheet-content"></div></div>
+
+<div id="cli-modal" class="modal-backdrop hide" style="display:none;">
+  <div class="modal-card">
+    <div class="card-head">
+      <div class="card-title">👤 Nuevo Cliente / Pollera</div>
+      <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('cli-modal').style.display='none'">✕</button>
+    </div>
+    <div class="field"><label>Nombre del Cliente</label><input type="text" id="mc-nom" placeholder="Ej. Pollera El Centro"></div>
+    <div class="field"><label>Teléfono WhatsApp</label><input type="tel" id="mc-tel" placeholder="Ej. 04141234567"></div>
+    <div class="field"><label>Dirección / Nota</label><input type="text" id="mc-nota" placeholder="Ej. Sector Centro"></div>
+    <button type="button" class="btn btn-primary" onclick="(function(){
+      var n=document.getElementById('mc-nom').value.trim();
+      var t=document.getElementById('mc-tel').value.trim();
+      var nt=document.getElementById('mc-nota').value.trim();
+      if(!n) return alert('Escribe el nombre del cliente');
+      if(!state.clientes) state.clientes={};
+      state.clientes[n.toLowerCase()]={nombre:n,tel:t,nota:nt};
+      if(document.getElementById('g-cli')) document.getElementById('g-cli').value=n;
+      if(document.getElementById('g-tel')) document.getElementById('g-tel').value=t;
+      if(document.getElementById('g-nota')) document.getElementById('g-nota').value=nt;
+      document.getElementById('cli-modal').style.display='none';
+      if(typeof saveLocal==='function') saveLocal();
+      if(typeof toast==='function') toast('✅ Cliente guardado');
+    })()">💾 Guardar Cliente</button>
+  </div>
+</div>
 <nav id="main-nav" class="bottom-nav no-print">
   <button type="button" class="nav-btn" id="nav-galpon" onclick="setRol('galpon')"><span style="font-size:18px;">🌾</span><span>Galpón</span></button>
   <button type="button" class="nav-btn active" id="nav-planta" onclick="setRol('planta')"><span style="font-size:18px;">⚖️</span><span>Planta</span></button>
@@ -447,7 +484,7 @@ input:focus,select:focus{outline:none;border-color:#15803d}
 <script>
 
 
-const K_BIN="$2a$10$672cR0CkCXw5jpyj7OP6iuQwu4txDB3s8163B04DNsima.GxxQNga",PIN="1401",SK="macrina_pro_state",BK="macrina_pro_bin_id";
+let K_BIN=(new URLSearchParams(location.search)).get("key")||localStorage.getItem("macrina_custom_key")||"$2a$10$672cR0CkCXw5jpyj7OP6iuQwu4txDB3s8163B04DNsima.GxxQNga",PIN="1401",SK="macrina_pro_state",BK="macrina_pro_bin_id";
 let ROL=localStorage.getItem("macrina_rol_activo")||(new URLSearchParams(location.search)).get("rol")||"gerencia";
 let state=JSON.parse(localStorage.getItem(SK))||{fecha:new Date().toLocaleDateString("es-VE"),tasaBCV:52,tandas:[],pedidos:[],historial:[],clientes:{}};
 let indPollos=[],pedLogId=null,pagoLog="VERIFICAR",fGer="TODOS",_ts=0;
@@ -521,13 +558,13 @@ function fetchBCV(){
 function setPedAves(n){$("g-aves").value=n;$("g-sacos").value=Math.max(1,Math.ceil(n/10));}
 function verificarDeudaCliente(v){const b=$("g-deuda-aviso"),n=(v||"").trim().toLowerCase();let d=0;state.pedidos.forEach(p=>{if(p.cli.toLowerCase()===n&&p.estadoPedido==="ENTREGADO")d+=Math.max(0,p.usd-(p.pagado||0));});if(n&&d>0.01){b.textContent="⚠ Saldo pendiente: $"+d.toFixed(2);b.classList.remove("hide");}else b.classList.add("hide");}
 function alEscribirCliente(v){verificarDeudaCliente(v);const c=state.clientes?.[(v||"").trim().toLowerCase()];if(c){if(c.tel)$("g-tel").value=c.tel;if(c.nota)$("g-nota").value=c.nota;}}
-async function asignarPedido(){const cli=$("g-cli").value.trim(),aves=+$("g-aves").value||0,precio=+$("g-precio").value||0,sacos=+$("g-sacos").value||0,tel=$("g-tel").value.trim(),nota=$("g-nota").value.trim();if(!cli||aves<=0||precio<=0)return toast("⚠ Completa los datos");await pullCloud(false);if(!state.clientes)state.clientes={};state.clientes[cli.toLowerCase()]={nombre:cli,tel,nota};state.pedidos.unshift({id:Date.now(),num:"P-"+String(state.pedidos.length+1).padStart(3,"0"),cli,aves,precio,sacos,tel,nota,estadoPedido:"ASIGNADO",kg:0,usd:0,bs:0,tasa:state.tasaBCV,estadoPago:"PENDIENTE",pagado:0,metodo:"",ref:""});$("g-cli").value="";$("g-deuda-aviso").classList.add("hide");sonarAlerta("camion");animarTema("camion");localStorage.setItem(SK,JSON.stringify(state));renderAll();await pushCloud();toast("🚚 Orden enviada y sincronizada");}
+async function asignarPedido(){const cli=$("g-cli").value.trim(),aves=+$("g-aves").value||0,precio=+$("g-precio").value||0,sacos=+$("g-sacos").value||0,tel=$("g-tel").value.trim(),nota=$("g-nota").value.trim();if(!cli||aves<=0||precio<=0)return toast("⚠ Completa los datos");await pullCloud(false);if(!state.clientes)state.clientes={};state.clientes[cli.toLowerCase()]={nombre:cli,tel,nota};state.pedidos.unshift({id:Date.now(),num:"P-"+String(Math.max(0,...state.pedidos.map(x=>parseInt((x.num||"").replace(/\D/g,""))||0))+1).padStart(3,"0"),cli,aves,precio,sacos,tel,nota,estadoPedido:"ASIGNADO",kg:0,usd:0,bs:0,tasa:state.tasaBCV,estadoPago:"PENDIENTE",pagado:0,metodo:"",ref:""});$("g-cli").value="";$("g-deuda-aviso").classList.add("hide");sonarAlerta("camion");animarTema("camion");localStorage.setItem(SK,JSON.stringify(state));renderAll();await pushCloud();toast("🚚 Orden enviada y sincronizada");}
 function confirmarPagoGerencia(id){const p=state.pedidos.find(x=>x.id==id);if(p){p.estadoPago="CONFIRMADO";p.pagado=p.usd;sonarAlerta("caja");animarTema("pago");saveLocal();toast("💰 Pago aprobado");}}
 function registrarAbonoGerencia(id){const p=state.pedidos.find(x=>x.id==id);if(!p)return;const r=Math.max(0,p.usd-(p.pagado||0)),m=prompt("Saldo: $"+r.toFixed(2)+" (D=Dolares, B=Bs):","D");if(!m)return;const esBs=m.trim().toUpperCase().startsWith("B"),v=+prompt(esBs?"Monto en Bs:":"Monto en $:")||0;if(v<=0)return;p.pagado=+((p.pagado||0)+(esBs?v/state.tasaBCV:v)).toFixed(2);if(p.pagado>=p.usd-0.01){p.pagado=p.usd;p.estadoPago="CONFIRMADO";}else p.estadoPago="ABONADO";sonarAlerta("caja");animarTema("pago");saveLocal();toast("💵 Abono registrado");}
 function borrarPedido(id){if(confirm("¿Eliminar pedido?")){state.pedidos=state.pedidos.filter(x=>x.id!==id);saveLocal();}}
 function setFiltroGer(f){fGer=f;["TODOS","VERIFICAR","DEUDA","CONFIRMADO"].forEach(k=>$("ft-"+k)?.classList.toggle("act",k===f));renderAll();}
 function verTicket(id){const p=state.pedidos.find(x=>x.id==id);if(!p)return;window._tid=id;const r=Math.max(0,p.usd-(p.pagado||0)),ok=p.estadoPago==="CONFIRMADO";$("ticket-body").innerHTML=`<div class="recibo-box"><div class="recibo-hdr"><div><h3>AVÍCOLA LA MACRINA</h3><p>El Merey de Amana • Maturín</p></div><span class="recibo-num">${p.num}</span></div><div class="recibo-grid"><div><span>Cliente</span><strong>${p.cli}</strong></div><div><span>Fecha</span><strong>${state.fecha}</strong></div><div><span>Cantidad</span><strong>${p.aves} pollos (${p.sacos} sacos)</strong></div><div><span>Peso</span><strong>${p.kg.toFixed(2)} kg</strong></div><div><span>Precio/kg</span><strong>$${p.precio.toFixed(2)}</strong></div><div><span>Pago</span><strong>${p.metodo||"Pend."}</strong></div></div><div class="recibo-tot"><div class="recibo-row"><span>Total Bs:</span><strong>Bs ${p.bs.toLocaleString("es-VE",{minimumFractionDigits:2})}</strong></div><div class="recibo-row"><span>Abonado:</span><strong>$${(p.pagado||0).toFixed(2)}</strong></div>${r>0.01?`<div class="recibo-row"><span>Resta:</span><strong style="color:#dc2626;">$${r.toFixed(2)}</strong></div>`:""}<div class="recibo-row big"><span>TOTAL USD:</span><span>$${p.usd.toFixed(2)}</span></div><div style="text-align:center;margin-top:8px;"><span style="background:${ok?"#15803d":"#d97706"};color:#fff;padding:4px 12px;border-radius:99px;font-size:11px;font-weight:800;">${ok?"✓ PAGO CONFIRMADO":p.estadoPago}</span></div></div></div><button type="button" class="btn btn-wa" style="margin-top:12px;" onclick="enviarComprobanteWa()">📲 Enviar Comprobante por WhatsApp</button>`;$("ticket-modal").classList.remove("hide");}
-function enviarComprobanteWa(){const p=state.pedidos.find(x=>x.id===window._tid);if(!p)return;const r=Math.max(0,p.usd-(p.pagado||0)),t="*COMPROBANTE - AVÍCOLA LA MACRINA*\nNota: "+p.num+"\nCliente: "+p.cli+"\nFecha: "+state.fecha+"\nDetalle: "+p.aves+" pollos • "+p.kg.toFixed(2)+" kg\nTotal: $"+p.usd.toFixed(2)+" (Bs "+p.bs.toLocaleString("es-VE",{minimumFractionDigits:2})+")\nPagado: $"+(p.pagado||0).toFixed(2)+" | Resta: $"+r.toFixed(2)+"\nEstatus: "+p.estadoPago;abrirWA(t, x.tel);}
+function enviarComprobanteWa(){const p=state.pedidos.find(x=>x.id===window._tid);if(!p)return;const r=Math.max(0,p.usd-(p.pagado||0)),t="*COMPROBANTE - AVÍCOLA LA MACRINA*\nNota: "+p.num+"\nCliente: "+p.cli+"\nFecha: "+state.fecha+"\nDetalle: "+p.aves+" pollos • "+p.kg.toFixed(2)+" kg\nTotal: $"+p.usd.toFixed(2)+" (Bs "+p.bs.toLocaleString("es-VE",{minimumFractionDigits:2})+")\nPagado: $"+(p.pagado||0).toFixed(2)+" | Resta: $"+r.toFixed(2)+"\nEstatus: "+p.estadoPago;abrirWA(t, p.tel);}
 function enviarResumenWA(){const a=state.tandas.reduce((s,x)=>s+x.aves,0),e=state.pedidos.filter(p=>p.estadoPedido==="ENTREGADO"),u=e.reduce((s,x)=>s+x.usd,0),c=e.filter(x=>x.estadoPago==="CONFIRMADO").reduce((s,x)=>s+x.pagado,0);const t="*RESUMEN LA MACRINA* ("+state.fecha+")\n• Planta: "+a+" pollos\n• Facturado: $"+u.toFixed(2)+"\n• Confirmado: $"+c.toFixed(2);abrirWA(t, "584249258061");}
 function cerrarJornada(){if(!confirm("¿Cerrar jornada?"))return;const e=state.pedidos.filter(p=>p.estadoPedido==="ENTREGADO");state.historial.unshift({fecha:state.fecha,aves:state.tandas.reduce((s,x)=>s+x.aves,0),kgPlanta:state.tandas.reduce((s,x)=>s+x.neto,0),kg:e.reduce((s,x)=>s+x.kg,0),usd:e.reduce((s,x)=>s+x.usd,0),tandas:state.tandas,detalle:state.pedidos});state.tandas=[];state.pedidos=[];state.fecha=new Date().toLocaleDateString("es-VE");saveLocal();}
 function exportarRespaldo(){navigator.clipboard.writeText(JSON.stringify(state)).then(()=>toast("📋 Copiado"));}
@@ -2115,7 +2152,300 @@ window.lanzarNotificacionSistema = function(titulo, cuerpo) {
   };
 })();
 </script>
+
+<script>
+(function(){
+  // Respaldo garantizado: mover modales al <body> raíz al cargar para que nunca queden ocultos por #view-gerencia
+  ["log-modal", "ticket-modal", "sheet-modal"].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el && el.parentElement !== document.body) {
+      document.body.appendChild(el);
+    }
+  });
+
+  // Limpiar imágenes Base64 pesadas del state antes de subir a JSONBin (para que 4G responda rápido)
+  const _origStringify = JSON.stringify;
+  const _origFetch = window.fetch;
+  window.fetch = function(url, opts) {
+    if (typeof url === "string" && url.includes("api.jsonbin.io") && opts && opts.method === "PUT" && typeof opts.body === "string") {
+      try {
+        const obj = JSON.parse(opts.body);
+        if (obj && obj.logo && obj.logo.length > 500) delete obj.logo;
+        if (obj && obj.brand && obj.brand.logo && obj.brand.logo.length > 500) delete obj.brand.logo;
+        opts.body = _origStringify(obj);
+      } catch(e){}
+    }
+    return _origFetch.apply(this, arguments);
+  };
+
+  // Sincronizar al instante cuando el usuario desbloquea el teléfono o vuelve a la pestaña
+  document.addEventListener("visibilitychange", function() {
+    if (!document.hidden && typeof pullCloud === "function") {
+      pullCloud(false);
+    }
+  });
+  window.addEventListener("focus", function() {
+    if (typeof pullCloud === "function") pullCloud(false);
+  });
+})();
+</script>
+
+<script>
+(function(){
+  // Sello maestro de Cierre de Jornada
+  const _origCerrar = window.cerrarJornada;
+  window.cerrarJornada = function() {
+    const antes = Array.isArray(state.historial) ? state.historial.length : 0;
+    if (typeof _origCerrar === "function") _origCerrar.apply(this, arguments);
+    if (Array.isArray(state.historial) && state.historial.length > antes) {
+      state._jornadaCerradaAt = Date.now();
+      state._borrados = [];
+      if (typeof saveLocal === "function") saveLocal();
+    }
+  };
+
+  // Verificar en pullCloud si la nube cerró jornada más recientemente que este teléfono
+  const _origPullCierre = window.pullCloud;
+  window.pullCloud = async function(m) {
+    const localCierre = state._jornadaCerradaAt || 0;
+    if (typeof _origPullCierre === "function") await _origPullCierre(m);
+    if ((state._jornadaCerradaAt || 0) > localCierre) {
+      localStorage.setItem(SK, JSON.stringify(state));
+      if (typeof renderAll === "function") renderAll();
+    }
+  };
+})();
+</script>
+
+<script>
+(function(){
+  // 1. Cola de sincronización offline: marca si quedó algo sin subir por falta de 4G
+  const _origPushCola = window.pushCloud;
+  window.pushCloud = async function() {
+    localStorage.setItem("macrina_pending_sync", "1");
+    window._turboHasta = Date.now() + 20000; // Activar modo turbo 20s tras cualquier cambio
+    if (typeof _origPushCola === "function") {
+      await _origPushCola.apply(this, arguments);
+    }
+    const pill = document.getElementById("sync-pill");
+    if (pill && pill.textContent.includes("En línea")) {
+      localStorage.removeItem("macrina_pending_sync");
+    }
+  };
+
+  // 2. Antes de cada pullCloud, si había cambios pendientes sin red, subirlos primero
+  const _origPullCola = window.pullCloud;
+  window.pullCloud = async function(m) {
+    if (localStorage.getItem("macrina_pending_sync") === "1" && navigator.onLine) {
+      if (typeof window.pushCloud === "function") await window.pushCloud();
+    }
+    if (typeof _origPullCola === "function") {
+      return await _origPullCola.apply(this, arguments);
+    }
+  };
+
+  // 3. Reintentar apenas el teléfono recupere señal 4G/WiFi
+  window.addEventListener("online", function() {
+    if (localStorage.getItem("macrina_pending_sync") === "1" && typeof window.pushCloud === "function") {
+      window.pushCloud();
+    }
+  });
+
+  // 4. Modo Turbo inteligente (consulta cada 1.5s solo durante 20s tras actividad)
+  setInterval(function() {
+    if (Date.now() < (window._turboHasta || 0) && !document.hidden && typeof window.pullCloud === "function") {
+      window.pullCloud(false);
+    }
+  }, 1500);
+})();
+</script>
+
+<script>
+(function(){
+  const uKey = (new URLSearchParams(location.search)).get("key");
+  if (uKey && uKey.trim()) {
+    localStorage.setItem("macrina_custom_key", uKey.trim());
+    K_BIN = uKey.trim();
+  }
+  const _origMarca = window.guardarMarcaBlanca;
+  window.guardarMarcaBlanca = function() {
+    const kEl = document.getElementById("mb-key");
+    if (kEl && kEl.value.trim()) {
+      localStorage.setItem("macrina_custom_key", kEl.value.trim());
+      K_BIN = kEl.value.trim();
+    }
+    if (typeof _origMarca === "function") return _origMarca.apply(this, arguments);
+  };
+})();
+</script>
+
+<script>
+(function(){
+  const _origRenderMerma = window.renderAll;
+  window.renderAll = function() {
+    if (typeof _origRenderMerma === "function") _origRenderMerma.apply(this, arguments);
+    try {
+      const kgPlanta = (state.tandas || []).reduce((s, t) => s + (Number(t.neto) || 0), 0);
+      const entregados = (state.pedidos || []).filter(p => p.estadoPedido === "ENTREGADO");
+      const kgRuta = entregados.reduce((s, p) => s + (Number(p.kg) || 0), 0);
+      const dif = kgPlanta - kgRuta;
+      const pct = kgPlanta > 0 ? ((dif / kgPlanta) * 100) : 0;
+
+      const elP = document.getElementById("gm-planta");
+      const elR = document.getElementById("gm-ruta");
+      const elD = document.getElementById("gm-dif");
+      const elPct = document.getElementById("gm-pct");
+      const box = document.getElementById("ger-merma-box");
+
+      if (elP) elP.textContent = kgPlanta.toFixed(2) + " kg";
+      if (elR) elR.textContent = kgRuta.toFixed(2) + " kg";
+      if (elD) {
+        elD.textContent = dif.toFixed(2) + " kg";
+        elD.style.color = (kgPlanta > 0 && pct > 3 && entregados.length > 0) ? "#dc2626" : "#06241a";
+      }
+      if (elPct) {
+        elPct.textContent = pct.toFixed(1) + "% dif.";
+        elPct.style.background = (kgPlanta > 0 && pct > 3 && entregados.length > 0) ? "#fee2e2" : "";
+        elPct.style.color = (kgPlanta > 0 && pct > 3 && entregados.length > 0) ? "#991b1b" : "";
+      }
+      if (box) {
+        box.style.borderLeftColor = (kgPlanta > 0 && pct > 3 && entregados.length > 0) ? "#dc2626" : "#0284c7";
+      }
+    } catch(e){}
+  };
+})();
+</script>
+
+<script>
+window.forzarActualizacionApp = async function() {
+  if (typeof toast === "function") toast("🔄 Buscando versión nueva...");
+  try {
+    if ("serviceWorker" in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      for (let r of regs) await r.unregister();
+    }
+    if ("caches" in window) {
+      const keys = await caches.keys();
+      for (let k of keys) await caches.delete(k);
+    }
+  } catch(e){}
+  setTimeout(function() {
+    window.location.reload(true);
+  }, 600);
+};
+</script>
+
+<script>
+(function(){
+  if (window._gestoAtrasActivo) return;
+  window._gestoAtrasActivo = true;
+
+  // Empujar un estado inicial al historial para interceptar el gesto/botón Atrás de Android
+  try { history.pushState({ appAvicola: true }, ""); } catch(e){}
+
+  let ultimoAtras = 0;
+
+  window.addEventListener("popstate", function() {
+    let cerroAlgo = false;
+
+    // 1. Verificar si está abierta una planilla (#sheet-modal)
+    const sm = document.getElementById("sheet-modal");
+    if (sm && !sm.classList.contains("hide")) {
+      sm.classList.add("hide");
+      const sc = document.getElementById("sheet-content");
+      if (sc) sc.innerHTML = "";
+      cerroAlgo = true;
+    }
+
+    // 2. Verificar si está abierto el modal de entrega (#log-modal) o recibo (#ticket-modal)
+    ["log-modal", "ticket-modal"].forEach(function(id) {
+      const el = document.getElementById(id);
+      if (el && !el.classList.contains("hide")) {
+        el.classList.add("hide");
+        cerroAlgo = true;
+      }
+    });
+
+    // 3. Verificar si está abierto el modal de clientes (#cli-modal)
+    const cm = document.getElementById("cli-modal");
+    if (cm && cm.style.display !== "none" && !cm.classList.contains("hide")) {
+      cm.style.display = "none";
+      cerroAlgo = true;
+    }
+
+    if (cerroAlgo) {
+      try { history.pushState({ appAvicola: true }, ""); } catch(e){}
+      return;
+    }
+
+    // 4. Si no había modales abiertos, pedir doble toque para salir y evitar cierres accidentales
+    const ahora = Date.now();
+    if (ahora - ultimoAtras < 2000) {
+      history.back();
+    } else {
+      ultimoAtras = ahora;
+      if (typeof toast === "function") toast("⬅ Presiona Atrás otra vez para salir");
+      try { history.pushState({ appAvicola: true }, ""); } catch(e){}
+    }
+  });
+})();
+</script>
+
+<script>
+(function(){
+  // Capturar URL de Firebase desde enlace (?fb=...) o desde Marca Blanca
+  const uFb = (new URLSearchParams(location.search)).get("fb");
+  if (uFb && uFb.trim()) localStorage.setItem("macrina_fb_url", uFb.trim().replace(/\/$/, ""));
+
+  window.getFirebaseUrl = function() {
+    const u = (localStorage.getItem("macrina_fb_url") || "").trim().replace(/\/$/, "");
+    if (!u) return "";
+    const cli = (localStorage.getItem("macrina_custom_bin") || "principal").replace(/[^a-zA-Z0-9_-]/g, "_");
+    return u + "/granjas/" + cli + ".json";
+  };
+
+  // Guardar URL de Firebase cuando se presione Guardar Marca Blanca
+  const _origMarcaFb = window.guardarMarcaBlanca;
+  window.guardarMarcaBlanca = function() {
+    const fbEl = document.getElementById("mb-fb");
+    if (fbEl) {
+      const val = fbEl.value.trim().replace(/\/$/, "");
+      if (val) localStorage.setItem("macrina_fb_url", val);
+      else localStorage.removeItem("macrina_fb_url");
+    }
+    if (typeof _origMarcaFb === "function") return _origMarcaFb.apply(this, arguments);
+  };
+
+  // Cargar valor guardado en el input al abrir
+  const fbInput = document.getElementById("mb-fb");
+  if (fbInput) fbInput.value = localStorage.getItem("macrina_fb_url") || "";
+
+  // Interceptar llamadas a JSONBin para redirigirlas a Firebase si hay URL configurada
+  const _origFetchFb = window.fetch;
+  window.fetch = async function(url, opts) {
+    const fbEndpoint = window.getFirebaseUrl();
+    if (fbEndpoint && typeof url === "string" && url.includes("api.jsonbin.io/v3/b/")) {
+      const esLectura = !opts || !opts.method || opts.method.toUpperCase() === "GET";
+      const fbOpts = esLectura
+        ? { method: "GET", cache: "no-store" }
+        : { method: "PUT", headers: { "Content-Type": "application/json" }, body: opts.body };
+      const resp = await _origFetchFb(fbEndpoint, fbOpts);
+      if (!resp.ok) return resp;
+      const data = await resp.json();
+      // Adaptar respuesta al formato { record: ... } que espera la app
+      return new Response(JSON.stringify({ record: data || {} }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" }
+      });
+    }
+    return _origFetchFb.apply(this, arguments);
+  };
+})();
+</script>
 </body>
+
+
+
 
 
 
