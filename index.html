@@ -1103,6 +1103,8 @@ window.renderAll = function(){
   const pctM = g.inicial > 0 ? ((g.mort / g.inicial) * 100).toFixed(1) : "0.0";
   const dias = g.fechaInicio ? Math.max(1, Math.floor((Date.now() - new Date(g.fechaInicio).getTime()) / 86400000) + 1) : 0;
   const fase = dias === 0 ? "SIN LOTE" : (dias <= 14 ? "DÍA " + dias + " • INICIADOR" : (dias <= 28 ? "DÍA " + dias + " • CRECIMIENTO" : "DÍA " + dias + " • ENGORDE"));
+  g.sacosBodega = Number(g.sacosBodega ?? g.sacos ?? 0) || 0;
+  g.sacosConsumidos = Number(g.sacosConsumidos ?? 0) || 0;
   const kgAlim = g.sacosConsumidos * 40;
   const kgCarne = state.tandas.reduce((s,x)=>s+x.neto,0) + state.historial.reduce((s,h)=>s+(h.kgPlanta||h.kg||0),0);
   const conv = kgCarne > 0 ? (kgAlim / kgCarne).toFixed(2) : "0.00";
@@ -2336,7 +2338,7 @@ window.forzarActualizacionApp = async function() {
 
 // === GESTOR SAAS: ACTUALIZACIÓN AUTOMÁTICA Y SUSCRIPCIÓN MENSUAL ===
 (function(){
-  const APP_VERSION = "1.0";
+  const APP_VERSION = "1.1";
   const FB_BASE = "https://firebaseio.com";
 
   function obtenerClienteId() {
