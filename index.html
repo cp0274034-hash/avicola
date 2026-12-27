@@ -2333,6 +2333,129 @@ window.forzarActualizacionApp = async function() {
     window.location.reload(true);
   }, 600);
 };
+
+// === GESTOR SAAS: ACTUALIZACIÓN AUTOMÁTICA Y SUSCRIPCIÓN MENSUAL ===
+(function(){
+  const APP_VERSION = "1.0";
+  const FB_BASE = "https://firebaseio.com";
+
+  function obtenerClienteId() {
+    return (localStorage.getItem("macrina_custom_bin") || "principal").replace(/[^a-zA-Z0-9_-]/g, "_");
+  }
+
+  function mostrarBotonActualizacion(nuevaVer) {
+    if (document.getElementById("saas-update-banner")) return;
+    const btn = document.createElement("button");
+    btn.id = "saas-update-banner";
+    btn.type = "button";
+    btn.onclick = function() { window.forzarActualizacionApp(); };
+    btn.style.cssText = "position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9998;background:linear-gradient(135deg,#f59e0b,#d97706);color:#06241a;border:2px solid #fef3c7;border-radius:999px;padding:10px 18px;font-size:12px;font-weight:900;box-shadow:0 8px 20px rgba(0,0,0,.35);cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;";
+    btn.innerHTML = "✨ Nueva versión " + nuevaVer + " • Toca para actualizar";
+    document.body.appendChild(btn);
+  }
+
+  function mostrarAvisoVencimiento(diasRestantes, fechaStr) {
+    if (document.getElementById("saas-warn-banner")) return;
+    const bar = document.createElement("div");
+    bar.id = "saas-warn-banner";
+    bar.style.cssText = "background:#fef3c7;color:#92400e;border-bottom:1px solid #f59e0b;padding:6px 12px;font-size:11px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px;";
+    const texto = diasRestantes === 0
+      ? "⚠️ Tu suscripción vence HOY (" + fechaStr + "). Renueva para evitar cortes."
+      : "⚠️ Tu suscripción vence en " + diasRestantes + " día(s) (" + fechaStr + ").";
+    bar.innerHTML = "<span>" + texto + "</span><button type='button' onclick='this.parentElement.remove()' style='background:transparent;border:none;font-weight:900;color:#92400e;font-size:14px;cursor:pointer;'>✕</button>";
+    const header = document.querySelector("header");
+    if (header && header.parentNode) header.parentNode.insertBefore(bar, header);
+    else document.body.prepend(bar);
+  }
+
+  function bloquearPorSuscripcion(motivo, detalle) {
+    let lock = document.getElementById("saas-paywall");
+    if (!lock) {
+      lock = document.createElement("div");
+      lock.id = "saas-paywall";
+      lock.style.cssText = "position:fixed;inset:0;z-index:9990;background:rgba(4,29,21,.96);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;";
+      document.body.appendChild(lock);
+    }
+    lock.innerHTML = `
+      <div style="background:#fff;border:2px solid #d97706;border-radius:18px;max-width:360px;width:100%;padding:24px 20px;box-shadow:0 20px 40px rgba(0,0,0,.5);">
+        <div style="font-size:42px;margin-bottom:8px;">🔒</div>
+        <h3 style="color:#06241a;font-size:18px;font-weight:900;margin-bottom:6px;">${motivo}</h3>
+        <p style="color:#475569;font-size:13px;line-height:1.45;margin-bottom:16px;">${detalle}</p>
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;font-size:11px;color:#64748b;margin-bottom:16px;">
+          Tus registros y datos de granja están respaldados y seguros en la nube.
+        </div>
+        <button type="button" onclick="window.verificarLicenciaSaas(true)" style="width:100%;background:#06241a;color:#fcd34d;border:none;border-radius:10px;padding:12px;font-size:13px;font-weight:900;cursor:pointer;">
+          🔄 Ya realicé el pago • Verificar ahora
+        </button>
+      </div>`;
+  }
+
+  function desbloquearSuscripcion() {
+    const lock = document.getElementById("saas-paywall");
+    if (lock) lock.remove();
+  }
+
+  function evaluarLicencia(lic) {
+    if (!lic || typeof lic !== "object") return;
+    if (lic.activo === false) {
+      bloquearPorSuscripcion("Servicio Suspendido", lic.mensaje || "Tu suscripción mensual de AvícolaPRO se encuentra inactiva. Contacta a soporte para reactivar.");
+      return;
+    }
+    if (lic.vence) {
+      const hoy = new Date();
+      hoy.setHours(0, 0, 0, 0);
+      const partes = String(lic.vence).split("-");
+      if (partes.length === 3) {
+        const fechaVence = new Date(Number(partes[0]), Number(partes[1]) - 1, Number(partes[2]));
+        const diffDias = Math.ceil((fechaVence - hoy) / 86400000);
+        if (diffDias < 0) {
+          bloquearPorSuscripcion("Membresía Vencida", lic.mensaje || ("Tu plan venció el " + lic.vence + ". Renueva tu suscripción mensual para continuar operando."));
+          return;
+        }
+        if (diffDias <= 3) {
+          mostrarAvisoVencimiento(diffDias, lic.vence);
+        }
+      }
+    }
+    desbloquearSuscripcion();
+  }
+
+  window.verificarLicenciaSaas = async function(manual) {
+    const cli = obtenerClienteId();
+    // 1. Revisar caché local primero (por si no hay internet)
+    try {
+      const cacheLic = JSON.parse(localStorage.getItem("macrina_licencia_cache") || "null");
+      if (cacheLic) evaluarLicencia(cacheLic);
+    } catch(e){}
+
+    // 2. Consultar Firebase en segundo plano
+    try {
+      const [resCfg, resLic] = await Promise.all([
+        fetch(FB_BASE + "/saas/config.json", { cache: "no-store" }),
+        fetch(FB_BASE + "/saas/licencias/" + cli + ".json", { cache: "no-store" })
+      ]);
+      if (resCfg.ok) {
+        const cfg = await resCfg.json();
+        if (cfg && cfg.version && String(cfg.version).trim() !== APP_VERSION) {
+          mostrarBotonActualizacion(String(cfg.version).trim());
+        }
+      }
+      if (resLic.ok) {
+        const lic = await resLic.json();
+        if (lic) {
+          localStorage.setItem("macrina_licencia_cache", JSON.stringify(lic));
+          evaluarLicencia(lic);
+          if (manual && typeof toast === "function") toast("✅ Estado de suscripción verificado");
+        }
+      }
+    } catch(e) {
+      if (manual && typeof toast === "function") toast("⚠️ Sin conexión para verificar licencia");
+    }
+  };
+
+  setTimeout(function() { window.verificarLicenciaSaas(false); }, 1500);
+  setInterval(function() { window.verificarLicenciaSaas(false); }, 300000);
+})();
 </script>
 
 <script>
@@ -2398,7 +2521,7 @@ window.forzarActualizacionApp = async function() {
   if (uFb && uFb.trim()) localStorage.setItem("macrina_fb_url", uFb.trim().replace(/\/$/, ""));
 
   window.getFirebaseUrl = function() {
-    const u = (localStorage.getItem("macrina_fb_url") || "").trim().replace(/\/$/, "");
+    const u = (localStorage.getItem("macrina_fb_url") || "https://firebaseio.com").trim().replace(/\/$/, "");
     if (!u) return "";
     const cli = (localStorage.getItem("macrina_custom_bin") || "principal").replace(/[^a-zA-Z0-9_-]/g, "_");
     return u + "/granjas/" + cli + ".json";
@@ -2418,7 +2541,7 @@ window.forzarActualizacionApp = async function() {
 
   // Cargar valor guardado en el input al abrir
   const fbInput = document.getElementById("mb-fb");
-  if (fbInput) fbInput.value = localStorage.getItem("macrina_fb_url") || "";
+  if (fbInput) fbInput.value = localStorage.getItem("macrina_fb_url") || "https://firebaseio.com";
 
   // Interceptar llamadas a JSONBin para redirigirlas a Firebase si hay URL configurada
   const _origFetchFb = window.fetch;
