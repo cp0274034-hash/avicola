@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Avícola La Macrina • Gestión Integral</title>
+<title>AvícolaPRO • Gestión Integral</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:#eef3f0;color:#0f172a;padding-bottom:84px;min-height:100vh;position:relative}
@@ -120,7 +120,7 @@ input:focus,select:focus{outline:none;border-color:#15803d}
     @page { size: portrait; margin: 10mm; }
     body { background: #fff !important; padding: 0 !important; }
     header, .container, .bottom-nav, .modal-backdrop, #toast, .no-print { display: none !important; }
-    #sheet-modal { position: static !important; display: block !important; padding: 0 !important; background: #fff !important; }
+    /* sheet-modal corregido */
     .doc-corp { border: 1.5px solid #06241a !important; box-shadow: none !important; }
     * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   }
@@ -267,7 +267,43 @@ input:focus,select:focus{outline:none;border-color:#15803d}
 <meta name="theme-color" content="#06241a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+
+<style>
+/* fix-sheet-modal-top */
+#sheet-modal:not(.hide) {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 999999 !important;
+  background: #f8fafc !important;
+  overflow-y: auto !important;
+  padding: 0 12px 24px 12px !important;
+  display: block !important;
+}
+#sheet-modal.hide {
+  display: none !important;
+}
+#sheet-modal .sheet-bar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000000 !important;
+  background: #06241a !important;
+  padding: 12px 14px !important;
+  margin: 0 -12px 14px -12px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  border-bottom: 2px solid #fbbf24 !important;
+}
+@media print {
+  #sheet-modal .sheet-bar { display: none !important; }
+  #sheet-modal { position: static !important; padding: 0 !important; }
+}
+</style>
 </head>
+
 <body>
 
 <div id="station-modal" class="modal-backdrop hide" style="z-index:2500;background:rgba(4,29,21,0.92);">
@@ -317,7 +353,7 @@ input:focus,select:focus{outline:none;border-color:#15803d}
 </div>
 
 <div id="toast" class="hide"></div>
-<header><img src="" class="brand-logo" class="brand-logo" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #fbbf24;flex-shrink:0;"><div class="t"><h1 class="h">Granja Avícola La Macrina</h1><p>El Merey de Amana • Maturín</p></div><div class="pills"><div class="pill" id="sync-pill" onclick="pullCloud(true)"><span style="color:#4ade80;margin-right:3px;">●</span>En línea</div><div class="pill" id="save-pill">Guardado</div></div></header>
+<header><img src="'+(document.querySelector('header img')?.src||window._LOGO_DATA||'')+'" class="brand-logo" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #fbbf24;flex-shrink:0;"><div class="t"><h1 class="h">Granja Avícola La Macrina</h1><p>El Merey de Amana • Maturín</p></div><div class="pills"><div class="pill" id="sync-pill" onclick="pullCloud(true)"><span style="color:#4ade80;margin-right:3px;">●</span>En línea</div><div class="pill" id="save-pill">Guardado</div></div></header>
 
 <div id="radar-bar" class="no-print" style="background:#041d15;color:#e2e8f0;padding:6px 12px;display:flex;justify-content:center;gap:16px;font-size:11px;font-weight:800;border-bottom:1px solid rgba(251,191,36,.3);">
   <span id="st-galpon">○ Galpón</span>
@@ -401,11 +437,7 @@ input:focus,select:focus{outline:none;border-color:#15803d}
       <button type="button" class="btn btn-outline" style="margin-top:8px;border-color:#0284c7;color:#0369a1;" onclick="generarPlanillaGalpon()">🌾 Planilla Galpón e Insumos (PDF)</button><button type="button" class="btn btn-wa" onclick="enviarResumenWA()">📲 Enviar Resumen por WhatsApp</button><button type="button" class="btn btn-primary" onclick="cerrarJornada()">🔒 Cerrar Jornada y Archivar</button></div><div class="field" style="margin-top:12px;"><label>📅 Buscar Jornada por Fecha</label><div style="display:flex;gap:8px;"><input type="text" id="h-fecha-busq" placeholder="DD/MM/AAAA"><button type="button" class="btn btn-outline btn-sm" onclick="imprimirPDF('fecha')">🖨️ Ver</button></div><div id="lista-historial" style="margin-top:8px;"><div class="empty-state">Sin historial</div></div></div><div style="margin-top:10px;padding-top:10px;border-top:1px dashed #cbd5e1;"><label>🛠️ Respaldo de Seguridad</label><div class="grid-2"><button type="button" class="btn btn-outline btn-sm" onclick="exportarRespaldo()">📤 Copiar</button><button type="button" class="btn btn-outline btn-sm" onclick="importarRespaldo()">📥 Restaurar</button></div></div></div>
     <div id="log-modal" class="modal-backdrop hide"><div class="modal-card"><div class="card-head"><div class="card-title" id="lm-titulo">Entregar Pedido</div><button type="button" class="btn btn-outline btn-sm" onclick="cerrarModalLog()">✕</button></div><div id="lm-info" style="background:#f0fdf4;padding:10px;border-radius:10px;font-size:13px;margin-bottom:10px;"></div><div class="field"><label>1. Kilos Pesados en Destino</label><input type="number" step="0.01" id="lm-kg" placeholder="0.00" oninput="calcModalLog()" style="font-size:20px;text-align:center;"></div><div class="preview-box"><span class="x">TOTAL A COBRAR</span><div style="text-align:right;"><div id="lm-tot-usd" style="font-size:18px;">$ 0.00</div><div id="lm-tot-bs" style="font-size:12px;">Bs 0,00</div></div></div><label>2. Forma de Pago</label><div id="opt-VERIFICAR" class="pay-opt sel" onclick="selPagoLog('VERIFICAR')">Pago Completo al Momento</div><div id="opt-ABONADO" class="pay-opt" onclick="selPagoLog('ABONADO')">Abono / Pago Parcial</div><div id="opt-CREDITO" class="pay-opt" onclick="selPagoLog('CREDITO')">Crédito Autorizado</div><div id="lm-abono-box" class="hide" style="margin-top:8px;"><div class="grid-2"><div class="field"><label>Moneda</label><select id="lm-abono-mon" onchange="calcAbonoLog()"><option value="USD">Dólares ($)</option><option value="BS">Bolívares (Bs)</option></select></div><div class="field"><label>Monto</label><input type="number" step="0.01" id="lm-pagado" oninput="calcAbonoLog()"></div></div><div id="lm-abono-conv" style="font-size:12px;font-weight:800;color:#2563eb;margin-bottom:8px;">Equivale: $0.00 | Resta: $0.00</div></div><div id="lm-pago-extra" class="grid-2" style="margin-top:8px;"><div class="field"><label>Método</label><select id="lm-metodo"><option>Pago Móvil</option><option>Dólares Efectivo</option><option>Transferencia</option><option>Bolívares Efectivo</option></select></div><div class="field"><label>Ref. (4 dígitos)</label><input type="text" id="lm-ref" placeholder="4829"></div></div><button type="button" class="btn btn-primary" style="margin-top:10px;" onclick="confirmarEntregaLog()">✅ LISTO: GUARDAR Y AVISAR</button></div></div>
 <div id="ticket-modal" class="modal-backdrop hide"><div class="modal-card"><div id="ticket-body"></div><button type="button" class="btn btn-primary" style="margin-top:10px;" onclick="document.getElementById('ticket-modal').classList.add('hide')">Cerrar Comprobante</button></div></div>
-<div id="sheet-modal" class="hide"><div class="sheet-bar no-print"><button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('sheet-modal').classList.add('hide')">← Volver</button><strong style="font-size:12px;">PLANILLA OFICIAL</strong><button type="button" class="btn btn-primary btn-sm" onclick="window.print()">🖨️ PDF</button></div><div id="sheet-content"></div>
-
-
-
-
+<div id="sheet-modal" class="hide"><div class="sheet-bar no-print" style="position:sticky;top:0;z-index:100001;background:#06241a;padding:12px 14px;margin:-14px -14px 14px -14px;display:flex !important;justify-content:space-between;align-items:center;border-bottom:2px solid #fbbf24;"><button type="button" style="display:inline-block !important;background:#1e293b !important;color:#ffffff !important;border:1px solid #94a3b8 !important;padding:8px 14px !important;border-radius:8px !important;font-weight:800 !important;font-size:13px !important;" onclick="document.getElementById('sheet-modal').classList.add('hide');document.getElementById('sheet-content').innerHTML='';">⬅ Atrás</button><strong style="font-size:12px;color:#fbbf24 !important;">PLANILLA OFICIAL</strong><button type="button" style="display:inline-block !important;background:#fbbf24 !important;color:#06241a !important;border:none !important;padding:8px 14px !important;border-radius:8px !important;font-weight:900 !important;font-size:13px !important;" onclick="window.print()">📄 Generar PDF</button></div><div id="sheet-content"></div>
 <nav id="main-nav" class="bottom-nav no-print">
   <button type="button" class="nav-btn" id="nav-galpon" onclick="setRol('galpon')"><span style="font-size:18px;">🌾</span><span>Galpón</span></button>
   <button type="button" class="nav-btn active" id="nav-planta" onclick="setRol('planta')"><span style="font-size:18px;">⚖️</span><span>Planta</span></button>
@@ -416,7 +448,7 @@ input:focus,select:focus{outline:none;border-color:#15803d}
 
 
 const K_BIN="$2a$10$672cR0CkCXw5jpyj7OP6iuQwu4txDB3s8163B04DNsima.GxxQNga",PIN="1401",SK="macrina_pro_state",BK="macrina_pro_bin_id";
-const ROL=(new URLSearchParams(location.search)).get("rol")||"gerencia";
+let ROL=localStorage.getItem("macrina_rol_activo")||(new URLSearchParams(location.search)).get("rol")||"gerencia";
 let state=JSON.parse(localStorage.getItem(SK))||{fecha:new Date().toLocaleDateString("es-VE"),tasaBCV:52,tandas:[],pedidos:[],historial:[],clientes:{}};
 let indPollos=[],pedLogId=null,pagoLog="VERIFICAR",fGer="TODOS",_ts=0;
 const $=id=>document.getElementById(id);
@@ -427,7 +459,18 @@ async function getBin(){return "6b2fa01e20bef432c7463839";}
 async function pushCloud(){const p=$("sync-pill"),b=await getBin();if(!b)return;try{const r=await fetch("https://" + "api.jsonbin.io/v3/b/"+b,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K_BIN},body:JSON.stringify(state)});if(r.ok&&p)p.textContent="● En línea";}catch(e){if(p)p.textContent="● Sin red";}}
 async function pullCloud(m){const b=await getBin();if(!b)return;try{const r=await fetch("https://" + "api.jsonbin.io/v3/b/"+b+"/latest",{headers:{"X-Master-Key":K_BIN}});if(r.ok){const d=await r.json();if(d?.record?.fecha){const pP=state.pedidos.length,pC=state.pedidos.filter(x=>x.estadoPago==="CONFIRMADO").length,pV=state.pedidos.filter(x=>x.estadoPedido==="ENTREGADO"&&(x.estadoPago==="VERIFICAR"||x.estadoPago==="ABONADO")).length;state=d.record;localStorage.setItem(SK,JSON.stringify(state));if(state.pedidos.length>pP&&(ROL==="planta"||ROL==="logistica")){sonarAlerta("pedido");toast("🔔 Nuevo pedido");lanzarNotificacionSistema("Avícola La Macrina", "🔔 Nuevo pedido asignado en el sistema");}if(state.pedidos.filter(x=>x.estadoPago==="VERIFICAR"||x.estadoPago==="ABONADO").length>pV&&ROL==="gerencia"){sonarAlerta("pedido");toast("💰 Cobro por aprobar");lanzarNotificacionSistema("Avícola La Macrina • Gerencia", "💰 Nuevo cobro pendiente por aprobar");}if(state.pedidos.filter(x=>x.estadoPago==="CONFIRMADO").length>pC&&ROL==="logistica"){sonarAlerta("caja");toast("✅ Pago confirmado");}renderAll();if(m)toast("✅ Sincronizado");}}}catch(e){}}
 function saveLocal(){localStorage.setItem(SK,JSON.stringify(state));renderAll();pushCloud();}
-function setRol(r){["galpon","planta","logistica","gerencia"].forEach(x=>{$("view-"+x)?.classList.toggle("hide",x!==r);$("nav-"+x)?.classList.toggle("active",x===r);});renderAll();}
+function setRol(r){
+  window.ROL = r;
+  try { ROL = r; localStorage.setItem("macrina_rol_activo", r); } catch(e){}
+  if ("Notification" in window && Notification.permission === "default") {
+    try { Notification.requestPermission(); } catch(e){}
+  }
+  ["galpon","planta","logistica","gerencia"].forEach(x=>{
+    $("view-"+x)?.classList.toggle("hide",x!==r);
+    $("nav-"+x)?.classList.toggle("active",x===r);
+  });
+  renderAll();
+}
 function desbloquearGerencia(){if($("ger-pin")?.value===PIN){$("ger-lock").classList.add("hide");$("ger-panel").classList.remove("hide");renderAll();}else toast("❌ PIN incorrecto");$("ger-pin").value="";}
 function cambiarBascula(){const d=$("p-bascula")?.value==="Digital 50kg";$("box-romana")?.classList.toggle("hide",d);$("box-digital")?.classList.toggle("hide",!d);$("modo-lbl").textContent=d?"POLLO POR POLLO":"POR LOTES";}
 function setAves(n){$("r-aves").value=n;calcPrev();}
@@ -437,14 +480,27 @@ function addPollo(){const i=$("d-peso"),p=+i.value||0;if(p<=0)return;indPollos.p
 function delInd(i){indPollos.splice(i,1);renderInd();}
 function renderInd(){$("ind-cnt").textContent="Pollo #"+(indPollos.length+1);$("ind-list").innerHTML=indPollos.map((w,i)=>`<span class="chip-btn" onclick="delInd(${i})">#${i+1}: ${w.toFixed(2)}kg ×</span>`).join("");$("ind-res").style.display=indPollos.length?"flex":"none";$("btn-cerrar-ind").style.display=indPollos.length?"flex":"none";$("ind-tot-a").textContent=indPollos.length+" aves";$("ind-tot-k").textContent=indPollos.reduce((s,x)=>s+x,0).toFixed(2)+" kg";}
 function cerrarIndividual(){if(!indPollos.length)return;state.tandas.unshift({id:Date.now(),turno:$("p-turno").value,bascula:"Digital 50 kg",aves:indPollos.length,neto:+indPollos.reduce((s,x)=>s+x,0).toFixed(2),hora:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})});indPollos=[];renderInd();animarTema("pesaje");saveLocal();toast("✅ Tanda sumada");}
-function despacharDePlanta(id){const p=state.pedidos.find(x=>x.id===id);if(p){p.estadoPedido="EN_RUTA";animarTema("camion");saveLocal();toast("🚚 Despachado");}}
+function despacharDePlanta(id){const p=state.pedidos.find(x=>x.id==id);if(p){p.estadoPedido="EN_RUTA";animarTema("camion");saveLocal();toast("🚚 Despachado");}}
 function marcarEnRutaLog(id){despacharDePlanta(id);}
-function abrirModalLog(id){const p=state.pedidos.find(x=>x.id===id);if(!p)return;pedLogId=id;$("lm-titulo").textContent="Entregar "+p.num+" • "+p.cli;$("lm-info").textContent="Lleva: "+p.aves+" pollos ("+p.sacos+" sacos) • $"+p.precio.toFixed(2)+"/kg";$("lm-kg").value="";$("lm-pagado").value="";$("lm-ref").value="";selPagoLog("VERIFICAR");calcModalLog();$("log-modal").classList.remove("hide");}
+function abrirModalLog(id){
+  const p=state.pedidos.find(x=>x.id==id);
+  if(!p){alert("Pedido no encontrado: "+id);return;}
+  pedLogId=p.id;
+  if($("lm-titulo")) $("lm-titulo").textContent="Entregar "+p.num+" • "+p.cli;
+  if($("lm-info")) $("lm-info").textContent="Lleva: "+p.aves+" pollos ("+p.sacos+" sacos) • $"+Number(p.precio||0).toFixed(2)+"/kg";
+  if($("lm-kg")) $("lm-kg").value="";
+  if($("lm-pagado")) $("lm-pagado").value="";
+  if($("lm-ref")) $("lm-ref").value="";
+  selPagoLog("VERIFICAR");
+  calcModalLog();
+  if($("log-modal")) $("log-modal").classList.remove("hide");
+  else alert("Error: Falta el bloque HTML id='log-modal'");
+}
 function cerrarModalLog(){$("log-modal").classList.add("hide");pedLogId=null;}
 function selPagoLog(t){pagoLog=t;["VERIFICAR","ABONADO","CREDITO"].forEach(k=>$("opt-"+k)?.classList.toggle("sel",k===t));$("lm-pago-extra")?.classList.toggle("hide",t==="CREDITO");$("lm-abono-box")?.classList.toggle("hide",t!=="ABONADO");calcAbonoLog();}
-function calcModalLog(){const p=state.pedidos.find(x=>x.id===pedLogId);if(!p)return;const u=(+$("lm-kg").value||0)*p.precio;$("lm-tot-usd").textContent="$ "+u.toFixed(2);$("lm-tot-bs").textContent="Bs "+(u*state.tasaBCV).toLocaleString("es-VE",{minimumFractionDigits:2});calcAbonoLog();}
-function calcAbonoLog(){const p=state.pedidos.find(x=>x.id===pedLogId);if(!p)return;const tot=(+$("lm-kg").value||0)*p.precio,m=+$("lm-pagado").value||0,ab=$("lm-abono-mon").value==="BS"?m/state.tasaBCV:m;$("lm-abono-conv").textContent="Equivale: $"+ab.toFixed(2)+" | Resta: $"+Math.max(0,tot-ab).toFixed(2);}
-function confirmarEntregaLog(){const p=state.pedidos.find(x=>x.id===pedLogId);if(!p)return;const kg=+$("lm-kg").value||0;if(kg<=0)return toast("⚠ Escribe los kilos");const u=+(kg*p.precio).toFixed(2),m=+$("lm-pagado").value||0;p.kg=kg;p.usd=u;p.bs=+(u*state.tasaBCV).toFixed(2);p.tasa=state.tasaBCV;p.estadoPedido="ENTREGADO";p.estadoPago=pagoLog;p.pagado=pagoLog==="VERIFICAR"?u:(pagoLog==="ABONADO"?+($("lm-abono-mon").value==="BS"?m/state.tasaBCV:m).toFixed(2):0);p.metodo=pagoLog==="CREDITO"?"Crédito":$("lm-metodo").value;p.ref=$("lm-ref").value.trim();cerrarModalLog();sonarAlerta("pedido");saveLocal();toast("✅ Entrega enviada");const t="*ENTREGA - LA MACRINA*\n"+p.num+" • "+p.cli+"\n"+p.aves+" pollos • "+p.kg.toFixed(2)+" kg\nTotal: $"+p.usd.toFixed(2)+" ("+p.estadoPago+")";abrirWA(t, "584249258061");}
+function calcModalLog(){const p=state.pedidos.find(x=>x.id==pedLogId);if(!p)return;const u=(+$("lm-kg").value||0)*p.precio;$("lm-tot-usd").textContent="$ "+u.toFixed(2);$("lm-tot-bs").textContent="Bs "+(u*state.tasaBCV).toLocaleString("es-VE",{minimumFractionDigits:2});calcAbonoLog();}
+function calcAbonoLog(){const p=state.pedidos.find(x=>x.id==pedLogId);if(!p)return;const tot=(+$("lm-kg").value||0)*p.precio,m=+$("lm-pagado").value||0,ab=$("lm-abono-mon").value==="BS"?m/state.tasaBCV:m;$("lm-abono-conv").textContent="Equivale: $"+ab.toFixed(2)+" | Resta: $"+Math.max(0,tot-ab).toFixed(2);}
+function confirmarEntregaLog(){const p=state.pedidos.find(x=>x.id==pedLogId);if(!p)return;const kg=+$("lm-kg").value||0;if(kg<=0)return toast("⚠ Escribe los kilos");const u=+(kg*p.precio).toFixed(2),m=+$("lm-pagado").value||0;p.kg=kg;p.usd=u;p.bs=+(u*state.tasaBCV).toFixed(2);p.tasa=state.tasaBCV;p.estadoPedido="ENTREGADO";p.estadoPago=pagoLog;p.pagado=pagoLog==="VERIFICAR"?u:(pagoLog==="ABONADO"?+($("lm-abono-mon").value==="BS"?m/state.tasaBCV:m).toFixed(2):0);p.metodo=pagoLog==="CREDITO"?"Crédito":$("lm-metodo").value;p.ref=$("lm-ref").value.trim();cerrarModalLog();sonarAlerta("pedido");saveLocal();toast("✅ Entrega enviada");const t="*ENTREGA - LA MACRINA*\n"+p.num+" • "+p.cli+"\n"+p.aves+" pollos • "+p.kg.toFixed(2)+" kg\nTotal: $"+p.usd.toFixed(2)+" ("+p.estadoPago+")";abrirWA(t, "584249258061");}
 function cambiarTasa(v){if(+v>0){state.tasaBCV=+v;saveLocal();}}
 function fetchBCV(){
   const pt = String.fromCharCode(46), sl = String.fromCharCode(47);
@@ -466,11 +522,11 @@ function setPedAves(n){$("g-aves").value=n;$("g-sacos").value=Math.max(1,Math.ce
 function verificarDeudaCliente(v){const b=$("g-deuda-aviso"),n=(v||"").trim().toLowerCase();let d=0;state.pedidos.forEach(p=>{if(p.cli.toLowerCase()===n&&p.estadoPedido==="ENTREGADO")d+=Math.max(0,p.usd-(p.pagado||0));});if(n&&d>0.01){b.textContent="⚠ Saldo pendiente: $"+d.toFixed(2);b.classList.remove("hide");}else b.classList.add("hide");}
 function alEscribirCliente(v){verificarDeudaCliente(v);const c=state.clientes?.[(v||"").trim().toLowerCase()];if(c){if(c.tel)$("g-tel").value=c.tel;if(c.nota)$("g-nota").value=c.nota;}}
 async function asignarPedido(){const cli=$("g-cli").value.trim(),aves=+$("g-aves").value||0,precio=+$("g-precio").value||0,sacos=+$("g-sacos").value||0,tel=$("g-tel").value.trim(),nota=$("g-nota").value.trim();if(!cli||aves<=0||precio<=0)return toast("⚠ Completa los datos");await pullCloud(false);if(!state.clientes)state.clientes={};state.clientes[cli.toLowerCase()]={nombre:cli,tel,nota};state.pedidos.unshift({id:Date.now(),num:"P-"+String(state.pedidos.length+1).padStart(3,"0"),cli,aves,precio,sacos,tel,nota,estadoPedido:"ASIGNADO",kg:0,usd:0,bs:0,tasa:state.tasaBCV,estadoPago:"PENDIENTE",pagado:0,metodo:"",ref:""});$("g-cli").value="";$("g-deuda-aviso").classList.add("hide");sonarAlerta("camion");animarTema("camion");localStorage.setItem(SK,JSON.stringify(state));renderAll();await pushCloud();toast("🚚 Orden enviada y sincronizada");}
-function confirmarPagoGerencia(id){const p=state.pedidos.find(x=>x.id===id);if(p){p.estadoPago="CONFIRMADO";p.pagado=p.usd;sonarAlerta("caja");animarTema("pago");saveLocal();toast("💰 Pago aprobado");}}
-function registrarAbonoGerencia(id){const p=state.pedidos.find(x=>x.id===id);if(!p)return;const r=Math.max(0,p.usd-(p.pagado||0)),m=prompt("Saldo: $"+r.toFixed(2)+" (D=Dolares, B=Bs):","D");if(!m)return;const esBs=m.trim().toUpperCase().startsWith("B"),v=+prompt(esBs?"Monto en Bs:":"Monto en $:")||0;if(v<=0)return;p.pagado=+((p.pagado||0)+(esBs?v/state.tasaBCV:v)).toFixed(2);if(p.pagado>=p.usd-0.01){p.pagado=p.usd;p.estadoPago="CONFIRMADO";}else p.estadoPago="ABONADO";sonarAlerta("caja");animarTema("pago");saveLocal();toast("💵 Abono registrado");}
+function confirmarPagoGerencia(id){const p=state.pedidos.find(x=>x.id==id);if(p){p.estadoPago="CONFIRMADO";p.pagado=p.usd;sonarAlerta("caja");animarTema("pago");saveLocal();toast("💰 Pago aprobado");}}
+function registrarAbonoGerencia(id){const p=state.pedidos.find(x=>x.id==id);if(!p)return;const r=Math.max(0,p.usd-(p.pagado||0)),m=prompt("Saldo: $"+r.toFixed(2)+" (D=Dolares, B=Bs):","D");if(!m)return;const esBs=m.trim().toUpperCase().startsWith("B"),v=+prompt(esBs?"Monto en Bs:":"Monto en $:")||0;if(v<=0)return;p.pagado=+((p.pagado||0)+(esBs?v/state.tasaBCV:v)).toFixed(2);if(p.pagado>=p.usd-0.01){p.pagado=p.usd;p.estadoPago="CONFIRMADO";}else p.estadoPago="ABONADO";sonarAlerta("caja");animarTema("pago");saveLocal();toast("💵 Abono registrado");}
 function borrarPedido(id){if(confirm("¿Eliminar pedido?")){state.pedidos=state.pedidos.filter(x=>x.id!==id);saveLocal();}}
 function setFiltroGer(f){fGer=f;["TODOS","VERIFICAR","DEUDA","CONFIRMADO"].forEach(k=>$("ft-"+k)?.classList.toggle("act",k===f));renderAll();}
-function verTicket(id){const p=state.pedidos.find(x=>x.id===id);if(!p)return;window._tid=id;const r=Math.max(0,p.usd-(p.pagado||0)),ok=p.estadoPago==="CONFIRMADO";$("ticket-body").innerHTML=`<div class="recibo-box"><div class="recibo-hdr"><div><h3>AVÍCOLA LA MACRINA</h3><p>El Merey de Amana • Maturín</p></div><span class="recibo-num">${p.num}</span></div><div class="recibo-grid"><div><span>Cliente</span><strong>${p.cli}</strong></div><div><span>Fecha</span><strong>${state.fecha}</strong></div><div><span>Cantidad</span><strong>${p.aves} pollos (${p.sacos} sacos)</strong></div><div><span>Peso</span><strong>${p.kg.toFixed(2)} kg</strong></div><div><span>Precio/kg</span><strong>$${p.precio.toFixed(2)}</strong></div><div><span>Pago</span><strong>${p.metodo||"Pend."}</strong></div></div><div class="recibo-tot"><div class="recibo-row"><span>Total Bs:</span><strong>Bs ${p.bs.toLocaleString("es-VE",{minimumFractionDigits:2})}</strong></div><div class="recibo-row"><span>Abonado:</span><strong>$${(p.pagado||0).toFixed(2)}</strong></div>${r>0.01?`<div class="recibo-row"><span>Resta:</span><strong style="color:#dc2626;">$${r.toFixed(2)}</strong></div>`:""}<div class="recibo-row big"><span>TOTAL USD:</span><span>$${p.usd.toFixed(2)}</span></div><div style="text-align:center;margin-top:8px;"><span style="background:${ok?"#15803d":"#d97706"};color:#fff;padding:4px 12px;border-radius:99px;font-size:11px;font-weight:800;">${ok?"✓ PAGO CONFIRMADO":p.estadoPago}</span></div></div></div><button type="button" class="btn btn-wa" style="margin-top:12px;" onclick="enviarComprobanteWa()">📲 Enviar Comprobante por WhatsApp</button>`;$("ticket-modal").classList.remove("hide");}
+function verTicket(id){const p=state.pedidos.find(x=>x.id==id);if(!p)return;window._tid=id;const r=Math.max(0,p.usd-(p.pagado||0)),ok=p.estadoPago==="CONFIRMADO";$("ticket-body").innerHTML=`<div class="recibo-box"><div class="recibo-hdr"><div><h3>AVÍCOLA LA MACRINA</h3><p>El Merey de Amana • Maturín</p></div><span class="recibo-num">${p.num}</span></div><div class="recibo-grid"><div><span>Cliente</span><strong>${p.cli}</strong></div><div><span>Fecha</span><strong>${state.fecha}</strong></div><div><span>Cantidad</span><strong>${p.aves} pollos (${p.sacos} sacos)</strong></div><div><span>Peso</span><strong>${p.kg.toFixed(2)} kg</strong></div><div><span>Precio/kg</span><strong>$${p.precio.toFixed(2)}</strong></div><div><span>Pago</span><strong>${p.metodo||"Pend."}</strong></div></div><div class="recibo-tot"><div class="recibo-row"><span>Total Bs:</span><strong>Bs ${p.bs.toLocaleString("es-VE",{minimumFractionDigits:2})}</strong></div><div class="recibo-row"><span>Abonado:</span><strong>$${(p.pagado||0).toFixed(2)}</strong></div>${r>0.01?`<div class="recibo-row"><span>Resta:</span><strong style="color:#dc2626;">$${r.toFixed(2)}</strong></div>`:""}<div class="recibo-row big"><span>TOTAL USD:</span><span>$${p.usd.toFixed(2)}</span></div><div style="text-align:center;margin-top:8px;"><span style="background:${ok?"#15803d":"#d97706"};color:#fff;padding:4px 12px;border-radius:99px;font-size:11px;font-weight:800;">${ok?"✓ PAGO CONFIRMADO":p.estadoPago}</span></div></div></div><button type="button" class="btn btn-wa" style="margin-top:12px;" onclick="enviarComprobanteWa()">📲 Enviar Comprobante por WhatsApp</button>`;$("ticket-modal").classList.remove("hide");}
 function enviarComprobanteWa(){const p=state.pedidos.find(x=>x.id===window._tid);if(!p)return;const r=Math.max(0,p.usd-(p.pagado||0)),t="*COMPROBANTE - AVÍCOLA LA MACRINA*\nNota: "+p.num+"\nCliente: "+p.cli+"\nFecha: "+state.fecha+"\nDetalle: "+p.aves+" pollos • "+p.kg.toFixed(2)+" kg\nTotal: $"+p.usd.toFixed(2)+" (Bs "+p.bs.toLocaleString("es-VE",{minimumFractionDigits:2})+")\nPagado: $"+(p.pagado||0).toFixed(2)+" | Resta: $"+r.toFixed(2)+"\nEstatus: "+p.estadoPago;abrirWA(t, x.tel);}
 function enviarResumenWA(){const a=state.tandas.reduce((s,x)=>s+x.aves,0),e=state.pedidos.filter(p=>p.estadoPedido==="ENTREGADO"),u=e.reduce((s,x)=>s+x.usd,0),c=e.filter(x=>x.estadoPago==="CONFIRMADO").reduce((s,x)=>s+x.pagado,0);const t="*RESUMEN LA MACRINA* ("+state.fecha+")\n• Planta: "+a+" pollos\n• Facturado: $"+u.toFixed(2)+"\n• Confirmado: $"+c.toFixed(2);abrirWA(t, "584249258061");}
 function cerrarJornada(){if(!confirm("¿Cerrar jornada?"))return;const e=state.pedidos.filter(p=>p.estadoPedido==="ENTREGADO");state.historial.unshift({fecha:state.fecha,aves:state.tandas.reduce((s,x)=>s+x.aves,0),kgPlanta:state.tandas.reduce((s,x)=>s+x.neto,0),kg:e.reduce((s,x)=>s+x.kg,0),usd:e.reduce((s,x)=>s+x.usd,0),tandas:state.tandas,detalle:state.pedidos});state.tandas=[];state.pedidos=[];state.fecha=new Date().toLocaleDateString("es-VE");saveLocal();}
@@ -481,7 +537,7 @@ function imprimirPlantaPDF(m){let l=state.tandas,f=state.fecha;if(m==="fecha"){c
 function imprimirPDF(m){let l=state.pedidos,f=state.fecha;if(m==="fecha"){const h=state.historial.find(x=>x.fecha===$("h-fecha-busq").value.trim());if(!h)return toast("⚠ No encontrado");l=h.detalle||[];f=h.fecha;}const u=l.reduce((s,x)=>s+(x.usd||0),0);const r=l.map(p=>`<tr><td>${p.num}</td><td>${p.cli}</td><td>${p.aves}</td><td>${(p.kg||0).toFixed(2)}</td><td>$${(p.usd||0).toFixed(2)}</td><td>${p.estadoPago}</td></tr>`).join("");abrirPlanillaNativa(`<div class="doc-corp"><h2>AVÍCOLA LA MACRINA - REPORTE VENTAS (<small>${f}</small>)</h2><p>Tasa BCV: Bs ${state.tasaBCV}</p><table class="excel-table"><thead><tr><th>Doc</th><th>Cliente</th><th>Aves</th><th>Kilos</th><th>Total $</th><th>Estatus</th></tr></thead><tbody>${r}<tr class="tot-row"><td colspan="4">TOTAL</td><td>$${u.toFixed(2)}</td><td>-</td></tr></tbody></table></div>`);}
 
 function confirmarPagoGerencia(id){
-  const x = state.pedidos.find(a => a.id === id);
+  const x = state.pedidos.find(a => a.id == id);
   if(!x) return;
   x.estadoPago = "CONFIRMADO"; x.pagado = x.usd;
   sonarAlerta("caja"); animarTema("pago");
@@ -489,7 +545,7 @@ function confirmarPagoGerencia(id){
 }
 function borrarPedido(id){
   if(confirm("Eliminar pedido?")){
-    state.pedidos = state.pedidos.filter(a => a.id !== id);
+    state.pedidos = state.pedidos.filter(a => a.id != id);
     saveLocal();
   }
 }
@@ -524,7 +580,7 @@ function importarRespaldo(){
 }
 
 function registrarAbonoGerencia(id){
-  const x = state.pedidos.find(a => a.id === id);
+  const x = state.pedidos.find(a => a.id == id);
   if(!x) return;
   const r = Math.max(0, x.usd - (x.pagado || 0));
   const m = prompt("Resta: $"+r.toFixed(2)+" (D=USD, B=Bs):", "D");
@@ -540,7 +596,7 @@ function registrarAbonoGerencia(id){
   saveLocal(); toast("Abono registrado");
 }
 function enviarComprobanteWa(){
-  const x = state.pedidos.find(a => a.id === window._tid);
+  const x = state.pedidos.find(a => a.id == window._tid);
   if(!x) return;
   const r = Math.max(0, x.usd - (x.pagado || 0));
   const t = [
@@ -638,7 +694,7 @@ window.imprimirPlantaPDF = function(m){
   const a = l.reduce((s,x)=>s+x.aves,0), k = l.reduce((s,x)=>s+x.neto,0);
   const prom = (a>0 ? k/a : 0).toFixed(2);
   let r = l.map((t,i) => '<tr><td>'+(i+1)+'</td><td><b>'+t.turno+'</b></td><td>'+t.bascula+'</td><td>'+t.aves+'</td><td><b>'+t.neto.toFixed(2)+'</b></td><td>'+t.hora+'</td></tr>').join("");
-  let d = '<div class="doc-corp"><div class="doc-top"><div style="display:flex;align-items:center;"><img src="" class="brand-logo" class="brand-logo" style="width:44px;height:44px;border-radius:50%;border:2px solid #d97706;margin-right:10px;object-fit:cover;">';
+  let d = '<div class="doc-corp"><div class="doc-top"><div style="display:flex;align-items:center;"><img src="'+(document.querySelector('header img')?.src||window._LOGO_DATA||'')+'" class="brand-logo" style="width:44px;height:44px;border-radius:50%;border:2px solid #d97706;margin-right:10px;object-fit:cover;">';
   d += '<div><h2>AVÍCOLA LA MACRINA</h2><p style="font-size:11px;color:#475569;">Planilla Oficial de Planta • '+fTxt+'</p></div></div>';
   d += '<span class="doc-badge">PLANTA</span></div>';
   d += '<div class="doc-kpis"><div class="doc-kpi"><span>BENEFICIADO</span><strong>'+a+' aves</strong></div>';
@@ -664,7 +720,7 @@ window.imprimirPDF = function(m){
   const totU = l.reduce((s,x)=>s+(x.usd||0),0);
   const cob = l.filter(x=>x.estadoPago==="CONFIRMADO").reduce((s,x)=>s+(x.pagado||0),0);
   let r = l.map(x => '<tr><td><b>'+x.num+'</b></td><td>'+x.cli+'</td><td>'+x.aves+'</td><td>'+(x.kg?x.kg.toFixed(2):'0.00')+'</td><td><b>$'+(x.usd||0).toFixed(2)+'</b></td><td><span class="st-pill '+(x.estadoPago==='CONFIRMADO'?'st-ok':'st-warn')+'">'+x.estadoPago+'</span></td></tr>').join("");
-  let d = '<div class="doc-corp"><div class="doc-top"><div style="display:flex;align-items:center;"><img src="" class="brand-logo" class="brand-logo" style="width:44px;height:44px;border-radius:50%;border:2px solid #d97706;margin-right:10px;object-fit:cover;">';
+  let d = '<div class="doc-corp"><div class="doc-top"><div style="display:flex;align-items:center;"><img src="'+(document.querySelector('header img')?.src||window._LOGO_DATA||'')+'" class="brand-logo" style="width:44px;height:44px;border-radius:50%;border:2px solid #d97706;margin-right:10px;object-fit:cover;">';
   d += '<div><h2>AVÍCOLA LA MACRINA</h2><p style="font-size:11px;color:#475569;">Reporte Ejecutivo de Ventas • '+fTxt+'</p></div></div>';
   d += '<span class="doc-badge">BCV Bs '+state.tasaBCV.toFixed(2)+'</span></div>';
   d += '<div class="doc-kpis"><div class="doc-kpi"><span>PLANTA / DESP</span><strong>'+totAP+' / '+totAD+'</strong></div>';
@@ -764,7 +820,7 @@ renderAll();
 
 
 window.cobrarDeudaWa = function(id){
-  const x = state.pedidos.find(a => a.id === id);
+  const x = state.pedidos.find(a => a.id == id);
   if(!x) return;
   const r = Math.max(0, x.usd - (x.pagado || 0));
   const rBs = (r * state.tasaBCV).toLocaleString("es-VE", {minimumFractionDigits:2});
@@ -1940,4 +1996,128 @@ window.lanzarNotificacionSistema = function(titulo, cuerpo) {
   }
 };
 </script>
-</body></html>
+
+
+
+<script>
+(function(){
+  var rolGuardado = localStorage.getItem("macrina_rol_activo");
+  if (rolGuardado) window.ROL = rolGuardado;
+
+  document.addEventListener("touchstart", function desbloquear() {
+    try {
+      var c = new (window.AudioContext || window.webkitAudioContext)();
+      if (c.state === "suspended") c.resume();
+    } catch(e){}
+    if ("Notification" in window && Notification.permission === "default") {
+      try { Notification.requestPermission(); } catch(e){}
+    }
+    document.removeEventListener("touchstart", desbloquear);
+  }, { once: true });
+
+  var origAbrir = window.abrirPlanillaNativa;
+  window.abrirPlanillaNativa = function(h) {
+    var logoSrc = (document.querySelector("header img") && document.querySelector("header img").src) || window._LOGO_DATA || "";
+    if (logoSrc && typeof h === "string") {
+      h = h.replace(/src=""/g, 'src="' + logoSrc + '"');
+    }
+    if (typeof origAbrir === "function") {
+      origAbrir(h);
+    } else {
+      var sc = document.getElementById("sheet-content");
+      var sm = document.getElementById("sheet-modal");
+      if (sc) sc.innerHTML = h;
+      if (sm) sm.classList.remove("hide");
+    }
+  };
+})();
+</script>
+
+<script>
+(function(){
+  // Protección anti-colisión para 4 teléfonos simultáneos (Galpón, Planta, Chofer, Gerencia)
+  const _origPush = window.pushCloud;
+  let subiendo = false;
+
+  // Registrar IDs eliminados para que no resuciten al sincronizar
+  const _origBorrar = window.borrarPedido;
+  window.borrarPedido = function(id) {
+    if (!Array.isArray(state._borrados)) state._borrados = [];
+    state._borrados.push(String(id));
+    if (typeof _origBorrar === "function") return _origBorrar.apply(this, arguments);
+  };
+
+  window.pushCloud = async function() {
+    if (subiendo) return;
+    subiendo = true;
+    try {
+      const b = await getBin();
+      if (b) {
+        const apiUrl = "https://" + "api.jsonbin.io/v3/b/" + b + "/latest";
+        const r = await fetch(apiUrl, { headers: { "X-Master-Key": K_BIN } });
+        if (r.ok) {
+          const d = await r.json();
+          const nube = d && d.record;
+          if (nube && nube.fecha === state.fecha) {
+            // 1. Fusionar Tandas de Planta
+            const mapTandas = new Map();
+            (nube.tandas || []).forEach(t => mapTandas.set(String(t.id), t));
+            (state.tandas || []).forEach(t => mapTandas.set(String(t.id), t));
+            state.tandas = Array.from(mapTandas.values());
+
+            // 2. Fusionar Pedidos respetando borrados y estado más avanzado
+            const borrados = new Set([...(nube._borrados || []), ...(state._borrados || [])].map(String));
+            state._borrados = Array.from(borrados);
+            const ordenEstado = { "ASIGNADO": 1, "EN_RUTA": 2, "ENTREGADO": 3 };
+            const ordenPago = { "PENDIENTE": 1, "VERIFICAR": 2, "ABONADO": 3, "CREDITO": 3, "CONFIRMADO": 4 };
+            const mapPed = new Map();
+            (nube.pedidos || []).forEach(p => { if (!borrados.has(String(p.id))) mapPed.set(String(p.id), p); });
+            (state.pedidos || []).forEach(p => {
+              if (borrados.has(String(p.id))) return;
+              const prev = mapPed.get(String(p.id));
+              if (!prev) {
+                mapPed.set(String(p.id), p);
+              } else {
+                const epNube = ordenEstado[prev.estadoPedido] || 0;
+                const epLocal = ordenEstado[p.estadoPedido] || 0;
+                const pgNube = ordenPago[prev.estadoPago] || 0;
+                const pgLocal = ordenPago[p.estadoPago] || 0;
+                if (epLocal > epNube || pgLocal > pgNube || (p.kg > 0 && !prev.kg)) {
+                  mapPed.set(String(p.id), p);
+                }
+              }
+            });
+            state.pedidos = Array.from(mapPed.values());
+
+            // 3. Fusionar Galpón sin duplicar movimientos
+            if (nube.galpon || state.galpon) {
+              const gNube = nube.galpon || { inicial: 0, mort: 0, sacos: 0, movs: [] };
+              const gLocal = state.galpon || { inicial: 0, mort: 0, sacos: 0, movs: [] };
+              const mapMovs = new Map();
+              (gNube.movs || []).forEach(m => mapMovs.set((m.fecha||"")+"|"+(m.tipo||"")+"|"+(m.desc||""), m));
+              (gLocal.movs || []).forEach(m => mapMovs.set((m.fecha||"")+"|"+(m.tipo||"")+"|"+(m.desc||""), m));
+              state.galpon = {
+                inicial: Math.max(gNube.inicial || 0, gLocal.inicial || 0),
+                mort: Math.max(gNube.mort || 0, gLocal.mort || 0),
+                sacos: (window.ROL === "galpon") ? (gLocal.sacos ?? gNube.sacos) : (gNube.sacos ?? gLocal.sacos),
+                movs: Array.from(mapMovs.values())
+              };
+            }
+          }
+        }
+      }
+      if (typeof _origPush === "function") {
+        await _origPush();
+      }
+    } catch(e) {} finally {
+      subiendo = false;
+    }
+  };
+})();
+</script>
+</body>
+
+
+
+
+</html>
