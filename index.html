@@ -302,6 +302,14 @@ input:focus,select:focus{outline:none;border-color:#15803d}
   #sheet-modal { position: static !important; padding: 0 !important; }
 }
 </style>
+<script>
+window.onerror = function(msg, url, line) {
+  console.error("Error capturado:", msg, "Línea:", line);
+  var t = document.getElementById("toast");
+  if (t) { t.textContent = "⚠ Ajuste interno: " + msg; t.style.opacity = "1"; }
+  return false;
+};
+</script>
 </head>
 
 <body>
@@ -493,26 +501,38 @@ function toast(m){const t=$("toast");if(!t)return;t.textContent=m;t.classList.re
 function animarTema(tp){const el=document.createElement("div");if(tp==="pago"){[25,50,75].forEach((p,i)=>setTimeout(()=>{const m=document.createElement("div");m.className="fx-money";m.style.left=p+"%";m.textContent=i%2?"💵":"💰";document.body.appendChild(m);setTimeout(()=>m.remove(),1500);},i*120));return;}el.className=tp==="camion"?"fx-truck":"fx-pop";el.textContent=tp==="camion"?"🚚💨":"🐔⚖️";document.body.appendChild(el);setTimeout(()=>el.remove(),1800);}
 function sonarAlerta(tp){if(Date.now()-_ts<600)return;_ts=Date.now();if(navigator.vibrate)navigator.vibrate([180,70,300]);try{const c=new(window.AudioContext||window.webkitAudioContext)();if(c.state==="suspended")c.resume();if(tp==="camion"){const f=c.createBiquadFilter();f.type="lowpass";f.frequency.setValueAtTime(220,c.currentTime);f.connect(c.destination);const o=c.createOscillator(),l=c.createOscillator(),lg=c.createGain(),g=c.createGain();o.type="sawtooth";o.frequency.setValueAtTime(38,c.currentTime);o.frequency.exponentialRampToValueAtTime(92,c.currentTime+0.65);l.type="sine";l.frequency.setValueAtTime(18,c.currentTime);lg.gain.setValueAtTime(14,c.currentTime);l.connect(lg);lg.connect(o.frequency);g.gain.setValueAtTime(0.01,c.currentTime);g.gain.linearRampToValueAtTime(0.85,c.currentTime+0.12);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+1.15);o.connect(g);g.connect(f);o.start();l.start();o.stop(c.currentTime+1.18);l.stop(c.currentTime+1.18);}else if(tp==="caja"){[2637,3951,5274].forEach((fr,i)=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.setValueAtTime(fr,c.currentTime+0.05);g.gain.setValueAtTime(0.6/(i+1),c.currentTime+0.05);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+1.1);o.connect(g);g.connect(c.destination);o.start(c.currentTime+0.05);o.stop(c.currentTime+1.12);});}else{[523.25,392].forEach((fr,i)=>{const o=c.createOscillator(),g=c.createGain();o.type="triangle";const t0=c.currentTime+i*0.16;o.frequency.setValueAtTime(fr,t0);g.gain.setValueAtTime(0.7,t0);g.gain.exponentialRampToValueAtTime(0.001,t0+1.2);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+1.22);});}}catch(e){}}
 async function getBin(){return "6b2fa01e20bef432c7463839";}
-async function pushCloud(){const p=$("sync-pill"),b=await getBin();if(!b)return;try{const r=await fetch("https://" + "api.jsonbin.io/v3/b/"+b,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":K_BIN},body:JSON.stringify(state)});if(r.ok&&p)p.textContent="● En línea";}catch(e){if(p)p.textContent="● Sin red";}}
-async function pullCloud(m){const b=await getBin();if(!b)return;try{const r=await fetch("https://" + "api.jsonbin.io/v3/b/"+b+"/latest",{headers:{"X-Master-Key":K_BIN}});if(r.ok){const d=await r.json();if(d?.record?.fecha){const pP=state.pedidos.length,pC=state.pedidos.filter(x=>x.estadoPago==="CONFIRMADO").length,pV=state.pedidos.filter(x=>x.estadoPedido==="ENTREGADO"&&(x.estadoPago==="VERIFICAR"||x.estadoPago==="ABONADO")).length;state=d.record;localStorage.setItem(SK,JSON.stringify(state));if(state.pedidos.length>pP&&(ROL==="planta"||ROL==="logistica")){sonarAlerta("pedido");toast("🔔 Nuevo pedido");lanzarNotificacionSistema("Avícola La Macrina", "🔔 Nuevo pedido asignado en el sistema");}if(state.pedidos.filter(x=>x.estadoPago==="VERIFICAR"||x.estadoPago==="ABONADO").length>pV&&ROL==="gerencia"){sonarAlerta("pedido");toast("💰 Cobro por aprobar");lanzarNotificacionSistema("Avícola La Macrina • Gerencia", "💰 Nuevo cobro pendiente por aprobar");}if(state.pedidos.filter(x=>x.estadoPago==="CONFIRMADO").length>pC&&ROL==="logistica"){sonarAlerta("caja");toast("✅ Pago confirmado");}renderAll();if(m)toast("✅ Sincronizado");}}}catch(e){}}
-function saveLocal(){localStorage.setItem(SK,JSON.stringify(state));renderAll();pushCloud();}
-function setRol(r){
-  window.ROL = r;
-  try { ROL = r; localStorage.setItem("macrina_rol_activo", r); } catch(e){}
-  if ("Notification" in window && Notification.permission === "default") {
-    try { Notification.requestPermission(); } catch(e){}
+async function pushCloud(){
+  const p=$("sync-pill");
+  try{
+    sanearState();
+    const r=await fetch("https://avicolapro-cloud-default-rtdb.firebaseio.com/macrina_state.json",{
+      method:"PUT",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(state)
+    });
+    if(r.ok&&p)p.innerHTML='<span style="color:#4ade80;margin-right:3px;">●</span>En línea (FB)';
+  }catch(e){
+    if(p)p.innerHTML='<span style="color:#f87171;margin-right:3px;">●</span>Sin red';
   }
-  ["galpon","planta","logistica","gerencia"].forEach(x=>{
-    $("view-"+x)?.classList.toggle("hide",x!==r);
-    $("nav-"+x)?.classList.toggle("active",x===r);
-  });
-  renderAll();
 }
 function desbloquearGerencia(){if($("ger-pin")?.value===PIN){$("ger-lock").classList.add("hide");$("ger-panel").classList.remove("hide");renderAll();}else toast("❌ PIN incorrecto");$("ger-pin").value="";}
 function cambiarBascula(){const d=$("p-bascula")?.value==="Digital 50kg";$("box-romana")?.classList.toggle("hide",d);$("box-digital")?.classList.toggle("hide",!d);$("modo-lbl").textContent=d?"POLLO POR POLLO":"POR LOTES";}
 function setAves(n){$("r-aves").value=n;calcPrev();}
 function calcPrev(){const a=+$("r-aves").value||0,b=+$("r-bruto").value||0;$("prev-neto").textContent=b.toFixed(2)+" kg";$("prev-prom").textContent=(a>0?b/a:0).toFixed(2)+" kg/ave";}
-function guardarTanda(){const t=$("p-turno").value,a=+$("r-aves").value||0,n=+$("r-bruto").value||0;if(a<=0||n<=0)return toast("⚠ Verifica datos");state.tandas.unshift({id:Date.now(),turno:t,bascula:"Romana 300 kg",aves:a,neto:n,hora:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})});$("r-bruto").value="";calcPrev();animarTema("pesaje");saveLocal();toast("✅ Registrado");}
+
+function sanearState() {
+  if (!state || typeof state !== "object") state = {};
+  if (!Array.isArray(state.tandas)) state.tandas = [];
+  if (!Array.isArray(state.pedidos)) state.pedidos = [];
+  if (!Array.isArray(state.clientes)) state.clientes = [];
+  if (!Array.isArray(state.gastos)) state.gastos = [];
+  if (!state.galpon || typeof state.galpon !== "object") {
+    state.galpon = { inicial: 0, fechaInicio: "", mort: 0, sacosBodega: 0, sacosConsumidos: 0, movs: [] };
+  }
+  if (!Array.isArray(state.galpon.movs)) state.galpon.movs = [];
+}
+
+function guardarTanda(){sanearState();const t=$("p-turno").value,a=+$("r-aves").value||0,n=+$("r-bruto").value||0;if(a<=0||n<=0)return toast("⚠ Verifica datos");state.tandas.unshift({id:Date.now(),turno:t,bascula:"Romana 300 kg",aves:a,neto:n,hora:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})});$("r-bruto").value="";calcPrev();animarTema("pesaje");saveLocal();toast("✅ Registrado");}
 function addPollo(){const i=$("d-peso"),p=+i.value||0;if(p<=0)return;indPollos.push(p);i.value="";renderInd();}
 function delInd(i){indPollos.splice(i,1);renderInd();}
 function renderInd(){$("ind-cnt").textContent="Pollo #"+(indPollos.length+1);$("ind-list").innerHTML=indPollos.map((w,i)=>`<span class="chip-btn" onclick="delInd(${i})">#${i+1}: ${w.toFixed(2)}kg ×</span>`).join("");$("ind-res").style.display=indPollos.length?"flex":"none";$("btn-cerrar-ind").style.display=indPollos.length?"flex":"none";$("ind-tot-a").textContent=indPollos.length+" aves";$("ind-tot-k").textContent=indPollos.reduce((s,x)=>s+x,0).toFixed(2)+" kg";}
@@ -1048,7 +1068,7 @@ function initGalpon(){
 }
 window.sumarInputGal = function(id, v){ const el = $(id); if(el) el.value = (+el.value || 0) + v; };
 window.abrirLoteGalpon = function(){
-  initGalpon();
+  sanearState();initGalpon();
   const cant = +$("gal-nuevo-lote")?.value || 0;
   if(cant <= 0) return toast("⚠ Escribe cantidad de pollitos");
   if(state.galpon.inicial > 0 && !confirm("¿Iniciar nuevo lote de " + cant + " pollos?")) return;
@@ -1060,7 +1080,7 @@ window.abrirLoteGalpon = function(){
   $("gal-nuevo-lote").value = ""; animarTema("pesaje"); saveLocal(); toast("🐣 Lote iniciado");
 };
 window.sumarSacosGalpon = function(){
-  initGalpon();
+  sanearState();initGalpon();
   const s = +$("gal-add-sacos")?.value || 0;
   if(s <= 0) return toast("⚠ Escribe cuántos sacos");
   state.galpon.sacosBodega += s;
@@ -1068,7 +1088,7 @@ window.sumarSacosGalpon = function(){
   $("gal-add-sacos").value = ""; saveLocal(); toast("📦 +" + s + " sacos sumados");
 };
 window.registrarParteGalpon = function(){
-  initGalpon();
+  sanearState();initGalpon();
   const s = +$("gal-in-sacos")?.value || 0, m = +$("gal-in-mort")?.value || 0;
   const alim = $("gal-tipo-alim")?.value || "Engorde";
   if(s <= 0 && m <= 0) return toast("⚠ Anota sacos o bajas");
@@ -1083,7 +1103,7 @@ window.registrarParteGalpon = function(){
   sonarAlerta("pesaje"); animarTema("pesaje"); saveLocal(); toast("✅ Parte diario guardado");
 };
 window.enviarParteGalponWA = function(){
-  initGalpon(); const g = state.galpon;
+  sanearState();initGalpon(); const g = state.galpon;
   const benef = state.tandas.reduce((s,x)=>s+x.aves,0) + state.historial.reduce((s,h)=>s+(h.aves||0),0);
   const vivos = Math.max(0, g.inicial - g.mort - benef);
   const msg = [
@@ -1097,7 +1117,7 @@ window.enviarParteGalponWA = function(){
 };
 const _rGal = window.renderAll;
 window.renderAll = function(){
-  _rGal(); initGalpon(); const g = state.galpon;
+  _rGal(); sanearState();initGalpon(); const g = state.galpon;
   const benef = state.tandas.reduce((s,x)=>s+x.aves,0) + state.historial.reduce((s,h)=>s+(h.aves||0),0);
   const vivos = Math.max(0, g.inicial - g.mort - benef);
   const pctM = g.inicial > 0 ? ((g.mort / g.inicial) * 100).toFixed(1) : "0.0";
@@ -1340,7 +1360,7 @@ window.setRol = function(r){
 const _origPlanilla = window.abrirPlanilla;
 window.abrirPlanilla = function(tipo){
   if(tipo !== "galpon") return _origPlanilla(tipo);
-  initGalpon();
+  sanearState();initGalpon();
   const g = state.galpon;
   const benef = state.tandas.reduce((s,x)=>s+x.aves,0) + state.historial.reduce((s,h)=>s+(h.aves||0),0);
   const vivos = Math.max(0, g.inicial - g.mort - benef);
@@ -1381,7 +1401,7 @@ if($("main-nav")){ $("main-nav").classList.remove("hide"); $("main-nav").style.d
 const _origPl = window.abrirPlanilla;
 window.abrirPlanilla = function(tipo){
   if(tipo !== "galpon") return _origPl(tipo);
-  initGalpon();
+  sanearState();initGalpon();
   const g = state.galpon;
   const benef = state.tandas.reduce((s,x)=>s+x.aves,0) + state.historial.reduce((s,h)=>s+(h.aves||0),0);
   const vivos = Math.max(0, g.inicial - g.mort - benef);
@@ -2339,7 +2359,7 @@ window.forzarActualizacionApp = async function() {
 // === GESTOR SAAS: ACTUALIZACIÓN AUTOMÁTICA Y SUSCRIPCIÓN MENSUAL ===
 (function(){
   const APP_VERSION = "1.1";
-  const FB_BASE = "https://firebaseio.com";
+  const FB_BASE = "https://avicolapro-cloud-default-rtdb.firebaseio.com";
 
   function obtenerClienteId() {
     return (localStorage.getItem("macrina_custom_bin") || "principal").replace(/[^a-zA-Z0-9_-]/g, "_");
@@ -2523,7 +2543,7 @@ window.forzarActualizacionApp = async function() {
   if (uFb && uFb.trim()) localStorage.setItem("macrina_fb_url", uFb.trim().replace(/\/$/, ""));
 
   window.getFirebaseUrl = function() {
-    const u = (localStorage.getItem("macrina_fb_url") || "https://firebaseio.com").trim().replace(/\/$/, "");
+    const u = (localStorage.getItem("macrina_fb_url") || "https://avicolapro-cloud-default-rtdb.firebaseio.com").trim().replace(/\/$/, "");
     if (!u) return "";
     const cli = (localStorage.getItem("macrina_custom_bin") || "principal").replace(/[^a-zA-Z0-9_-]/g, "_");
     return u + "/granjas/" + cli + ".json";
@@ -2543,7 +2563,7 @@ window.forzarActualizacionApp = async function() {
 
   // Cargar valor guardado en el input al abrir
   const fbInput = document.getElementById("mb-fb");
-  if (fbInput) fbInput.value = localStorage.getItem("macrina_fb_url") || "https://firebaseio.com";
+  if (fbInput) fbInput.value = localStorage.getItem("macrina_fb_url") || "https://avicolapro-cloud-default-rtdb.firebaseio.com";
 
   // Interceptar llamadas a JSONBin para redirigirlas a Firebase si hay URL configurada
   const _origFetchFb = window.fetch;
